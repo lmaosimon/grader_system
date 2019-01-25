@@ -1,10 +1,12 @@
 class Main
+
   class Card
     def initialize(number, symbol, shading, colors)
       @number = number.to_s
       @symbol = symbol.to_s
       @shade = shading.to_s
       @color = colors.to_s
+      @object
     end
     def number
       @number
@@ -13,27 +15,75 @@ class Main
       @symbol
     end
     def shade
-      @shading
+      @shade
     end
     def color
       @color
     end
+    def produce_object
+      case @symbol
+      when "diamond"
 
+        case @shade
+        when "solid"
+          @object = "♦"
+        when "striped"
+          @object = "⬙"
+        when "open"
+          @object = "◇"
+        end
+      when "squiggle"
+        case @shade
+        when "solid"
+          @object = "■"
+        when "striped"
+          @object = "⬓"
+        when "open"
+          @object = "□"
+        end
+      when "oval"
+        case @shade
+        when "solid"
+          @object = "●"
+        when "striped"
+          @object = "◒"
+        when "open"
+          @object = "○"
+        end
+      else
+        @object = "error"
+      end
+
+
+    end
     def to_s
-      @number.to_s + ' ' + @symbol.to_s + ' ' + @shade.to_s + ' ' + @color.to_s
+      self.produce_object
+      #@number.to_s + ' ' + @symbol.to_s + ' ' + @shade.to_s + ' ' + @color.to_s + @object.to_s
+      String output = ''
+      _number = @number.to_i
+      while _number > 0
+        output += @object + ' '
+        _number -= 1
+      end
+      case @color
+      when "red"
+        output = "\033[91m#{output}\033[00m"
+
+      when "green"
+        output = "\033[92m#{output}\033[00m"
+      when "purple"
+        output = "\033[95m#{output}\033[00m"
+      end
+
+
     end
     def set?(card_b, card_c)
-      isSet = false
-      #three of a kind
-      isSet |= (@number == card_b.number && card_b.number == card_c.number)
-      isSet |= (@symbol == card_b.symbol && card_b.symbol == card_c.symbol)
-      isSet |= (@shade == card_b.shade && card_b.shade == card_c.shade)
-      isSet |= (@color == card_b.color && card_b.color == card_c.color)
-      #nothing in common
-      isSet |= (@color != card_b.color && card_b.color != card_c.color && @color != card_c.color)
-      isSet |= (@shade != card_b.shade && card_b.shade != card_c.shade && @shade != card_c.shade)
-      isSet |= (@symbol != card_b.symbol && card_b.symbol != card_c.symbol && @symbol != card_c.symbol)
-      isSet |= (@number != card_b.number && card_b.number != card_c.number && @number != card_c.number)
+      isSet = true
+      #assume it's a set until proven otherwise
+      isSet &= ((@number == card_b.number && card_b.number == card_c.number) || (@number != card_b.number && card_b.number != card_c.number && @number != card_c.number))
+      isSet &= ((@symbol == card_b.symbol && card_b.symbol == card_c.symbol) || (@symbol != card_b.symbol && card_b.symbol != card_c.symbol && @symbol != card_c.symbol))
+      isSet &= ((@shade == card_b.shade && card_b.shade == card_c.shade) || (@shade != card_b.shade && card_b.shade != card_c.shade && @shade != card_c.shade))
+      isSet &= ((@color == card_b.color && card_b.color == card_c.color) || (@color != card_b.color && card_b.color != card_c.color && @color != card_c.color))
       return isSet
     end
   end
@@ -43,7 +93,7 @@ class Main
   deck = Array.new
   current_cards = Array.new
   numbers = [1,2,3]
-  symbols = ["diamond","Squiggle","oval"]
+  symbols = ["diamond","squiggle", "oval"]
   shading = ["solid", "striped", "open"]
   colors = ["red", "green", "purple"]
   puts"Let's play Set!"
