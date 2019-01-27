@@ -78,16 +78,16 @@ class GameSave
     #Takes the save_data object and fills the newly created save file
     private
     def populate_save_file (save_file)
-      @save_file.write("#{save_data[:points]}")
-      @save_file.write("#{save_data[:cards_in_deck]}")
-      @save_file.write("#{save_data[:cards_layed_out]}")
+      @save_file.write("Points: #{save_data[:points]}\n")
+      @save_file.write("Cards in deck: #{save_data[:cards_in_deck]}\n")
+      @save_file.write("Cards layed out: #{save_data[:cards_layed_out]}\n")
     end
 
     #Given a string loads the designated save file
     def self.load(saveName)
       begin
         load_file = File.open("./saves/#{saveName}",'r')
-        points = /(\d+)/.match(load_file.gets)
+        points = /(-?\d+)/.match(load_file.gets)
 
         #removes extra characters from save file strings with Regex and places them in an array.
         deck = load_file.gets.scan(/"."|"\w*"/)#Any string surrounded by quotation marks
