@@ -1,38 +1,122 @@
 require './GameSave.rb'
 require './Card.rb'
 
+
+
 class Main
-  point_counter = 0
-  deck = Array.new
-  current_cards = Array.new
+  set_display = ["        _            _          _       "]
+  set_display.push "       / /\\         /\\ \\       /\\ \\     "
+  set_display.push "      / /  \\       /  \\ \\      \\_\\ \\    "
+  set_display.push "     / / /\\ \\__   / /\\ \\ \\     /\\__ \\   "
+  set_display.push "    / / /\\ \\___\\ / / /\\ \\_\\   / /_ \\ \\  "
+  set_display.push "    \\ \\ \\ \\/___// /_/_ \\/_/  / / /\\ \\ \\ "
+  set_display.push "     \\ \\ \\     / /____/\\    / / /  \\/_/ "
+  set_display.push " _    \\ \\ \\   / /\\____\\/   / / /        "
+  set_display.push "/_/\\__/ / /  / / /______  / / /         "
+  set_display.push "\\ \\/___/ /  / / /_______\\/_/ /          "
+  set_display.push " \\_____\\/   \\/__________/\\_\\/           "
+  set_display.push "\n"
+  
+  for line in set_display
+    puts line
+  end
+
+  @load_data = nil
+  new_game = true
   numbers = [1,2,3]
   symbols = ["diamond","squiggle", "oval"]
   shading = ["solid", "striped", "open"]
   colors = ["red", "green", "purple"]
-  puts"Let's play Set!"
+  point_counter = 0
+  deck = Array.new
+  current_cards = Array.new
   sleep(1)
-  puts "Current Points: #{point_counter} \n"
-  sleep(1)
+  saves_dir_created = File.directory? './saves'
+  if saves_dir_created
+    print "Would you like to load a save file [y/n]? "
+    load_game_choice = gets.chomp.downcase
+    load_choice_valid = (load_game_choice === 'y' || load_game_choice === 'n' ? true : false)
+    #prevents an invalid option for whether to load a game
+    while (!load_choice_valid)
+      puts ""
+      puts "#{load_game_choice} is an invalid choice try again!"
+      print "Would you like to load a save file [y/n]? "
+      load_game_choice = gets.chomp.downcase
+      load_choice_valid = (load_game_choice === 'y' || load_game_choice === 'n' ? true : false)
+    end
 
-  #fills deck with cards
-  numbers.each do |number|
-    symbols.each do |symbol|
-      shading.each do |shade|
-        colors.each do |color|
-          deck.push(Card.new(number, symbol, shade, color))
+    if load_game_choice === 'y'
+      print "Enter the name of the save file: "
+      save_name = gets.chomp
+      save_pathway = "./saves/#{save_name}"
+      created_already = File.file?(save_pathway)
+      failed_attempts = -1;
+
+      if !created_already
+        failed_attempts = 1
+      end
+      #prevents from a nonexistant save file as input and if too many attempts will start a new game
+      while((failed_attempts < 3) && (failed_attempts >= 0))
+        puts "\nThe #{save_name} save file does not exist:"
+        print "Please enter the name of a valid save file: "
+        save_name = gets.chomp
+        save_pathway = "./saves/#{save_name}"
+        created_already = File.file?(save_pathway)
+        if !created_already
+          failed_attempts += 1
+        else
+          failed_attempts = -1
         end
+      end
+
+      if failed_attempts < 3
+        @load_data = GameSave.load(save_name)
+        new_game = false
+      else
+        puts "Too many failed attempts to load a save file, starting a new game...\n\n"
       end
     end
   end
-  for i in 1..12 do
-    #adds 12 random cards to current hand while removing them from the deck
-    current_cards.push(deck.delete_at(rand(deck.length)))
-  end
 
-=begin
-  yo = {points: point_counter, cards_in_deck: deck, cards_layed_out: current_cards}
-  save_file = GameSave.new(yo)
-=end
+  if(!new_game)
+    point_counter = @load_data[:load_points]
+    deck_data = @load_data[:load_deck]
+    #reloads the save deck
+    while(deck_data.size > 0)
+      number = deck_data.shift
+      symbol = deck_data.shift
+      shade = deck_data.shift
+      color = deck_data.shift
+      deck.push(Card.new(number, symbol, shade, color))
+    end
+    hand_data = @load_data[:load_hand]
+    #reloads options available for player at the time of saving
+    while(hand_data.size > 0)
+      number = hand_data.shift
+      symbol = hand_data.shift
+      shade = hand_data.shift
+      color = hand_data.shift
+      hand_data.shift #uneeded object entry
+      current_cards.push(Card.new(number, symbol, shade, color))
+    end
+  else
+    #fills deck with cards
+    numbers.each do |number|
+      symbols.each do |symbol|
+        shading.each do |shade|
+          colors.each do |color|
+            deck.push(Card.new(number, symbol, shade, color))
+          end
+        end
+      end
+    end
+    for i in 1..12 do
+      #adds 12 random cards to current hand while removing them from the deck
+      current_cards.push(deck.delete_at(rand(deck.length)))
+    end
+  end
+  puts "\n\nCurrent Points: #{point_counter} \n"
+  sleep(1)
 
   #game loop continues until deck is empty or game is ended
   continue_game = true
@@ -94,33 +178,32 @@ class Main
     else
       continue_game = false
     end
-
-
   end
+
   puts ' '
   if deck.size <= 0
     puts "No more cards, the game is now over"
-  end
-
-  print "Would you like to save your current process [y/n]? "
-  save_game_choice = gets.chomp.downcase
-  save_choice_valid = (save_game_choice === 'y' || save_game_choice === 'n' ? true : false)
-  while (!save_choice_valid)
-    puts ""
-    puts "#{save_game_choice} is an invalid choice try again!"
+  else
     print "Would you like to save your current process [y/n]? "
     save_game_choice = gets.chomp.downcase
     save_choice_valid = (save_game_choice === 'y' || save_game_choice === 'n' ? true : false)
-  end
-
-  if save_game_choice === 'y'
-    game_data = {points: point_counter, cards_in_deck: deck, cards_layed_out: current_cards}
-    save_file = GameSave.new(game_data)
-    save_file.create()
-  else
-    puts "Thanks for playing!"
-    puts "Final Score: #{point_counter}"
-  end
+    #will keep prompting user until they respond with 'y' or 'n'
+    while (!save_choice_valid)
+      puts ""
+      puts "#{save_game_choice} is an invalid choice try again!"
+      print "Would you like to save your current process [y/n]? "
+      save_game_choice = gets.chomp.downcase
+      save_choice_valid = (save_game_choice === 'y' || save_game_choice === 'n' ? true : false)
+    end
   
+    if save_game_choice === 'y'
+      game_data = {points: point_counter, cards_in_deck: deck, cards_layed_out: current_cards}
+      save_file = GameSave.new(game_data)
+      save_file.create()
+    else
+      puts "Thanks for playing!"
+      puts "Final Score: #{point_counter}"
+    end
+  end
 end
 
