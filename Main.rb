@@ -1,95 +1,8 @@
+require './GameSave.rb'
+require './Card.rb'
+
 class Main
-
-  class Card
-    def initialize(number, symbol, shading, colors)
-      @number = number.to_s
-      @symbol = symbol.to_s
-      @shade = shading.to_s
-      @color = colors.to_s
-      @object
-    end
-    def number
-      @number
-    end
-    def symbol
-      @symbol
-    end
-    def shade
-      @shade
-    end
-    def color
-      @color
-    end
-    def produce_object
-      case @symbol
-      when "diamond"
-
-        case @shade
-        when "solid"
-          @object = "♦"
-        when "striped"
-          @object = "⬙"
-        when "open"
-          @object = "◇"
-        end
-      when "squiggle"
-        case @shade
-        when "solid"
-          @object = "■"
-        when "striped"
-          @object = "⬓"
-        when "open"
-          @object = "□"
-        end
-      when "oval"
-        case @shade
-        when "solid"
-          @object = "●"
-        when "striped"
-          @object = "◒"
-        when "open"
-          @object = "○"
-        end
-      else
-        @object = "error"
-      end
-
-
-    end
-    def to_s
-      self.produce_object
-      #@number.to_s + ' ' + @symbol.to_s + ' ' + @shade.to_s + ' ' + @color.to_s + @object.to_s
-      String output = ''
-      _number = @number.to_i
-      while _number > 0
-        output += @object + ' '
-        _number -= 1
-      end
-      case @color
-      when "red"
-        output = "\033[91m#{output}\033[00m"
-
-      when "green"
-        output = "\033[92m#{output}\033[00m"
-      when "purple"
-        output = "\033[95m#{output}\033[00m"
-      end
-
-
-    end
-    def set?(card_b, card_c)
-      isSet = true
-      #assume it's a set until proven otherwise
-      isSet &= ((@number == card_b.number && card_b.number == card_c.number) || (@number != card_b.number && card_b.number != card_c.number && @number != card_c.number))
-      isSet &= ((@symbol == card_b.symbol && card_b.symbol == card_c.symbol) || (@symbol != card_b.symbol && card_b.symbol != card_c.symbol && @symbol != card_c.symbol))
-      isSet &= ((@shade == card_b.shade && card_b.shade == card_c.shade) || (@shade != card_b.shade && card_b.shade != card_c.shade && @shade != card_c.shade))
-      isSet &= ((@color == card_b.color && card_b.color == card_c.color) || (@color != card_b.color && card_b.color != card_c.color && @color != card_c.color))
-      return isSet
-    end
-  end
-
   point_counter = 0
-
   deck = Array.new
   current_cards = Array.new
   numbers = [1,2,3]
@@ -115,6 +28,11 @@ class Main
     #adds 12 random cards to current hand while removing them from the deck
     current_cards.push(deck.delete_at(rand(deck.length)))
   end
+
+=begin
+  yo = {points: point_counter, cards_in_deck: deck, cards_layed_out: current_cards}
+  save_file = GameSave.new(yo)
+=end
 
   #game loop continues until deck is empty or game is ended
   continue_game = true
@@ -183,7 +101,26 @@ class Main
   if deck.size <= 0
     puts "No more cards, the game is now over"
   end
-  puts "Thanks for playing!"
-  puts "Final Score: #{point_counter}"
+
+  print "Would you like to save your current process [y/n]? "
+  save_game_choice = gets.chomp.downcase
+  save_choice_valid = (save_game_choice === 'y' || save_game_choice === 'n' ? true : false)
+  while (!save_choice_valid)
+    puts ""
+    puts "#{save_game_choice} is an invalid choice try again!"
+    print "Would you like to save your current process [y/n]? "
+    save_game_choice = gets.chomp.downcase
+    save_choice_valid = (save_game_choice === 'y' || save_game_choice === 'n' ? true : false)
+  end
+
+  if save_game_choice === 'y'
+    game_data = {points: point_counter, cards_in_deck: deck, cards_layed_out: current_cards}
+    save_file = GameSave.new(game_data)
+    save_file.create()
+  else
+    puts "Thanks for playing!"
+    puts "Final Score: #{point_counter}"
+  end
+  
 end
 
