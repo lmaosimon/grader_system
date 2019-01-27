@@ -1,15 +1,21 @@
 require 'fileutils'
+=begin
+  GameSave class contains methods that are necessary to load and save games of Set.
+=end
 class GameSave
-    def initialize(saveData)
-      @saveData = saveData
+
+    #save_data is a hash with the keys -> points, cards_in_deck, cards_layed_out
+    def initialize(save_data)
+      @save_data = save_data
     end
 
     def save_data
-      @saveData
+      @save_data
     end
 
-    def test
-      puts("hello World!")
+    #File type variable of the save file
+    def save_file
+      @save_file
     end
 
     #Creates save file
@@ -59,19 +65,53 @@ class GameSave
         end
       end
 
+      @save_file = File.open(save_pathway,'w')
+      populate_save_file(@save_file)
+      @save_file.close
       puts "\n"
       puts "Successfully created save file."
       puts "Thanks for playing, don't stay away for too long!"
-      puts "Current Score: #{point_counter}"
+      puts "Current Score: #{@save_data[:points]}"
       
     end
 
-    #Given a string loads the designated save file
-    def load(saveName)
+    #Takes the save_data object and fills the newly created save file
+    private
+    def populate_save_file (save_file)
+      @save_file.write("#{save_data[:points]}")
+      @save_file.write("#{save_data[:cards_in_deck]}")
+      @save_file.write("#{save_data[:cards_layed_out]}")
     end
 
-    #will output saves the user has
-    def list_saves
+    #Given a string loads the designated save file
+    def self.load(saveName)
+      begin
+        load_file = File.open("./saves/#{saveName}",'r')
+        points = /(\d+)/.match(load_file.gets)
 
+        #removes extra characters from save file strings with Regex and places them in an array.
+        deck = load_file.gets.scan(/"."|"\w*"/)#Any string surrounded by quotation marks
+        i = 0
+        #removes quotations from values
+        while(i < deck.size)
+          deck[i].gsub!(/"/, '')
+          i += 1
+        end
+        
+        #removes extra characters from save file strings with Regex and places them in an array.
+        load_current_hand = load_file.gets.scan(/"."|"\w*"/)#Any string surrounded by quotation marks
+        j = 0
+        #removes quotations from values
+        while(j < load_current_hand.size)
+          load_current_hand[j].gsub!(/"/, '')
+          j += 1
+        end
+  
+        load_data = {load_points: points,load_deck: deck, load_hand: load_current_hand}
+        return load_data
+
+      rescue => exception
+        puts exception
+      end
     end
 end
