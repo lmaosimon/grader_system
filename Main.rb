@@ -139,7 +139,7 @@ class Main
       puts 'Please pick a number between 1 and 12'
       first = gets.chomp.to_i - 1
     end
-
+    first < 0 ? break: {}
     #sets second to input, forced to be 12 or under
     print "second: "
     second = gets.chomp.to_i - 1
