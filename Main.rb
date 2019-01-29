@@ -1,120 +1,122 @@
+require './GameSave.rb'
+require './Card.rb'
+
+
+
 class Main
-
-  class Card
-    def initialize(number, symbol, shading, colors)
-      @number = number.to_s
-      @symbol = symbol.to_s
-      @shade = shading.to_s
-      @color = colors.to_s
-      @object
-    end
-    def number
-      @number
-    end
-    def symbol
-      @symbol
-    end
-    def shade
-      @shade
-    end
-    def color
-      @color
-    end
-    def produce_object
-      case @symbol
-      when "diamond"
-
-        case @shade
-        when "solid"
-          @object = "♦"
-        when "striped"
-          @object = "⬙"
-        when "open"
-          @object = "◇"
-        end
-      when "squiggle"
-        case @shade
-        when "solid"
-          @object = "■"
-        when "striped"
-          @object = "⬓"
-        when "open"
-          @object = "□"
-        end
-      when "oval"
-        case @shade
-        when "solid"
-          @object = "●"
-        when "striped"
-          @object = "◒"
-        when "open"
-          @object = "○"
-        end
-      else
-        @object = "error"
-      end
-
-
-    end
-    def to_s
-      self.produce_object
-      #@number.to_s + ' ' + @symbol.to_s + ' ' + @shade.to_s + ' ' + @color.to_s + @object.to_s
-      String output = ''
-      _number = @number.to_i
-      while _number > 0
-        output += @object + ' '
-        _number -= 1
-      end
-      case @color
-      when "red"
-        output = "\033[91m#{output}\033[00m"
-
-      when "green"
-        output = "\033[92m#{output}\033[00m"
-      when "purple"
-        output = "\033[95m#{output}\033[00m"
-      end
-
-
-    end
-    def set?(card_b, card_c)
-      isSet = true
-      #assume it's a set until proven otherwise
-      isSet &= ((@number == card_b.number && card_b.number == card_c.number) || (@number != card_b.number && card_b.number != card_c.number && @number != card_c.number))
-      isSet &= ((@symbol == card_b.symbol && card_b.symbol == card_c.symbol) || (@symbol != card_b.symbol && card_b.symbol != card_c.symbol && @symbol != card_c.symbol))
-      isSet &= ((@shade == card_b.shade && card_b.shade == card_c.shade) || (@shade != card_b.shade && card_b.shade != card_c.shade && @shade != card_c.shade))
-      isSet &= ((@color == card_b.color && card_b.color == card_c.color) || (@color != card_b.color && card_b.color != card_c.color && @color != card_c.color))
-      return isSet
-    end
+  set_display = ["        _            _          _       "]
+  set_display.push "       / /\\         /\\ \\       /\\ \\     "
+  set_display.push "      / /  \\       /  \\ \\      \\_\\ \\    "
+  set_display.push "     / / /\\ \\__   / /\\ \\ \\     /\\__ \\   "
+  set_display.push "    / / /\\ \\___\\ / / /\\ \\_\\   / /_ \\ \\  "
+  set_display.push "    \\ \\ \\ \\/___// /_/_ \\/_/  / / /\\ \\ \\ "
+  set_display.push "     \\ \\ \\     / /____/\\    / / /  \\/_/ "
+  set_display.push " _    \\ \\ \\   / /\\____\\/   / / /        "
+  set_display.push "/_/\\__/ / /  / / /______  / / /         "
+  set_display.push "\\ \\/___/ /  / / /_______\\/_/ /          "
+  set_display.push " \\_____\\/   \\/__________/\\_\\/           "
+  set_display.push "\n"
+  
+  for line in set_display
+    puts line
   end
 
-  point_counter = 0
-
-  deck = Array.new
-  current_cards = Array.new
+  @load_data = nil
+  new_game = true
   numbers = [1,2,3]
   symbols = ["diamond","squiggle", "oval"]
   shading = ["solid", "striped", "open"]
   colors = ["red", "green", "purple"]
-  puts"Let's play Set!"
+  point_counter = 0
+  deck = Array.new
+  current_cards = Array.new
   sleep(1)
-  puts "Current Points: #{point_counter} \n"
-  sleep(1)
+  saves_dir_created = File.directory? './saves'
+  if saves_dir_created
+    print "Would you like to load a save file [y/n]? "
+    load_game_choice = gets.chomp.downcase
+    load_choice_valid = (load_game_choice === 'y' || load_game_choice === 'n' ? true : false)
+    #prevents an invalid option for whether to load a game
+    while (!load_choice_valid)
+      puts ""
+      puts "#{load_game_choice} is an invalid choice try again!"
+      print "Would you like to load a save file [y/n]? "
+      load_game_choice = gets.chomp.downcase
+      load_choice_valid = (load_game_choice === 'y' || load_game_choice === 'n' ? true : false)
+    end
 
-  #fills deck with cards
-  numbers.each do |number|
-    symbols.each do |symbol|
-      shading.each do |shade|
-        colors.each do |color|
-          deck.push(Card.new(number, symbol, shade, color))
+    if load_game_choice === 'y'
+      print "Enter the name of the save file: "
+      save_name = gets.chomp
+      save_pathway = "./saves/#{save_name}"
+      created_already = File.file?(save_pathway)
+      failed_attempts = -1;
+
+      if !created_already
+        failed_attempts = 1
+      end
+      #prevents from a nonexistant save file as input and if too many attempts will start a new game
+      while((failed_attempts < 3) && (failed_attempts >= 0))
+        puts "\nThe #{save_name} save file does not exist:"
+        print "Please enter the name of a valid save file: "
+        save_name = gets.chomp
+        save_pathway = "./saves/#{save_name}"
+        created_already = File.file?(save_pathway)
+        if !created_already
+          failed_attempts += 1
+        else
+          failed_attempts = -1
         end
+      end
+
+      if failed_attempts < 3
+        @load_data = GameSave.load(save_name)
+        new_game = false
+      else
+        puts "Too many failed attempts to load a save file, starting a new game...\n\n"
       end
     end
   end
-  for i in 1..12 do
-    #adds 12 random cards to current hand while removing them from the deck
-    current_cards.push(deck.delete_at(rand(deck.length)))
+
+  if(!new_game)
+    point_counter = @load_data[:load_points]
+    deck_data = @load_data[:load_deck]
+    #reloads the save deck
+    while(deck_data.size > 0)
+      number = deck_data.shift
+      symbol = deck_data.shift
+      shade = deck_data.shift
+      color = deck_data.shift
+      deck.push(Card.new(number, symbol, shade, color))
+    end
+    hand_data = @load_data[:load_hand]
+    #reloads options available for player at the time of saving
+    while(hand_data.size > 0)
+      number = hand_data.shift
+      symbol = hand_data.shift
+      shade = hand_data.shift
+      color = hand_data.shift
+      hand_data.shift #uneeded object entry
+      current_cards.push(Card.new(number, symbol, shade, color))
+    end
+  else
+    #fills deck with cards
+    numbers.each do |number|
+      symbols.each do |symbol|
+        shading.each do |shade|
+          colors.each do |color|
+            deck.push(Card.new(number, symbol, shade, color))
+          end
+        end
+      end
+    end
+    for i in 1..12 do
+      #adds 12 random cards to current hand while removing them from the deck
+      current_cards.push(deck.delete_at(rand(deck.length)))
+    end
   end
+  puts "\n\nCurrent Points: #{point_counter} \n"
+  sleep(1)
 
   #game loop continues until deck is empty or game is ended
   continue_game = true
@@ -176,14 +178,32 @@ class Main
     else
       continue_game = false
     end
-
-
   end
+
   puts ' '
   if deck.size <= 0
     puts "No more cards, the game is now over"
+  else
+    print "Would you like to save your current process [y/n]? "
+    save_game_choice = gets.chomp.downcase
+    save_choice_valid = (save_game_choice === 'y' || save_game_choice === 'n' ? true : false)
+    #will keep prompting user until they respond with 'y' or 'n'
+    while (!save_choice_valid)
+      puts ""
+      puts "#{save_game_choice} is an invalid choice try again!"
+      print "Would you like to save your current process [y/n]? "
+      save_game_choice = gets.chomp.downcase
+      save_choice_valid = (save_game_choice === 'y' || save_game_choice === 'n' ? true : false)
+    end
+  
+    if save_game_choice === 'y'
+      game_data = {points: point_counter, cards_in_deck: deck, cards_layed_out: current_cards}
+      save_file = GameSave.new(game_data)
+      save_file.create()
+    else
+      puts "Thanks for playing!"
+      puts "Final Score: #{point_counter}"
+    end
   end
-  puts "Thanks for playing!"
-  puts "Final Score: #{point_counter}"
 end
 
