@@ -1,2 +1,2 @@
-# Nexus
-CSE 3901 Web Application
+# team_nexus
+Team Nexus Group Project
