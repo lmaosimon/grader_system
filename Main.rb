@@ -140,6 +140,7 @@ class Main
       first = gets.chomp.to_i - 1
     end
 
+    first < 0 ? break: {}
     #sets second to input, forced to be 12 or under
     print "second: "
     second = gets.chomp.to_i - 1
@@ -147,7 +148,7 @@ class Main
       puts 'Please pick a number between 1 and 12'
       second = gets.chomp.to_i - 1
     end
-
+    second < 0 ? break: {}
     #sets third to input, forced to be 12 or under
     print "third: "
     third = gets.chomp.to_i - 1
@@ -179,7 +180,11 @@ class Main
       continue_game = false
     end
   end
-
+  #only accepts if the game is quit
+  if first < 0 || second < 0 || third < 0
+    puts "now exiting..."
+    sleep(1)
+  end
   puts ' '
   if deck.size <= 0
     puts "No more cards, the game is now over"
