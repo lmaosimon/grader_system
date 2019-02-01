@@ -87,7 +87,7 @@ class GameSave
     def self.load(saveName)
       begin
         load_file = File.open("./saves/#{saveName}",'r')
-        points = /(-?\d+)/.match(load_file.gets)
+        points = /(-?\d+)/.match(load_file.gets).to_s.to_i
 
         #removes extra characters from save file strings with Regex and places them in an array.
         deck = load_file.gets.scan(/"."|"\w*"/)#Any string surrounded by quotation marks
