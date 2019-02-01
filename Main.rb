@@ -27,6 +27,10 @@ class Main
   symbols = ["diamond","squiggle", "oval"]
   shading = ["solid", "striped", "open"]
   colors = ["red", "green", "purple"]
+  num_cards = 11
+  new_cards = false
+  extra_card_one = 0
+  extra_card_two = 0
   point_counter = 0
   deck = Array.new
   current_cards = Array.new
@@ -120,65 +124,135 @@ class Main
 
   #game loop continues until deck is empty or game is ended
   continue_game = true
-  while deck.size > 0 && continue_game
+  while continue_game
 
     #prints out current hand with two different loops for formatting
     puts "#{deck.size} extra cards remaining"
     for i in 0..8 do
     puts "#{i+1}:   #{current_cards[i]}"
     end
-    for i in 9..11 do
+    for i in 9..num_cards do
       puts "#{i+1}:  #{current_cards[i]}"
     end
 
     #sets first to input, forced to be 12 or under
-    puts " \nChoose cards, enter a negative number or 0 to exit"
+    puts " \nChoose cards, enter a negative number to exit or 0 if there are no matches"
     print "first: "
     first = gets.chomp.to_i - 1
-    while first > 11
+    while first > num_cards
       puts 'Please pick a number between 1 and 12'
       first = gets.chomp.to_i - 1
     end
 
-    first < 0 ? break: {}
-    #sets second to input, forced to be 12 or under
-    print "second: "
-    second = gets.chomp.to_i - 1
-    while second > 11
-      puts 'Please pick a number between 1 and 12'
-      second = gets.chomp.to_i - 1
-    end
-    second < 0 ? break: {}
-    #sets third to input, forced to be 12 or under
-    print "third: "
-    third = gets.chomp.to_i - 1
-    while third > 11
-      puts 'Please pick a number between 1 and 12'
-      third = gets.chomp.to_i - 1
-    end
-
-
-    #if any of the inputs are 0 or under, skips if statement, setting continue_game to false and ending the game
-    if first >= 0 && second >= 0 && third >= 0
-      if current_cards[first].set?(current_cards[second],current_cards[third])
-        puts 'It\'s a match!'
-        puts '+1 point'
-        point_counter += 1
-        puts "Current Points: #{point_counter}"
-        current_cards[first] = deck.delete_at(rand(deck.length))
-        current_cards[second] = deck.delete_at(rand(deck.length))
-        current_cards[third] = deck.delete_at(rand(deck.length))
-      else
-        puts 'Not a match!'
-        puts '-1 point'
-        point_counter -= 1
-        puts "Current Points: #{point_counter}"
+    if first + 1 == 0 && deck.size > 0	#checking to see if there is actually a match or not
+      for i in 0..num_cards do
+        for k in 0..num_cards do
+	  if k != i
+	    for m in 0..num_cards do
+	      if m != k || m != i
+		if current_cards[i].set?(current_cards[k],current_cards[m])
+		  new_cards = true
+		end
+	      end
+	    end
+	  end
+        end
       end
-      puts ' '
-      sleep(1)
+      if new_cards
+	new_cards = false
+	puts 'There is a match, look harder.'
+	sleep(1)
+      else
+        num_cards = num_cards + 3
+	current_cards[num_cards - 2] = deck.delete_at(rand(deck.length))
+	current_cards[num_cards - 1] = deck.delete_at(rand(deck.length))
+	current_cards[num_cards] = deck.delete_at(rand(deck.length))
+      end
     else
-      continue_game = false
+
+      first < -1 ? break: {}
+      #sets second to input, forced to be 12 or under
+      print "second: "
+      second = gets.chomp.to_i - 1
+      while second > num_cards || second < 0 || second == first
+        puts "Please pick a number between 1 and #{num_cards + 1} and a number different from your first"
+        second = gets.chomp.to_i - 1
+      end
+
+      #sets third to input, forced to be 12 or under
+      print "third: "
+      third = gets.chomp.to_i - 1
+      while third > num_cards || third < 0 || third == first || third == second
+        puts "Please pick a number between 1 and #{num_cards + 1} and a number different from your first two numbers"
+        third = gets.chomp.to_i - 1
+      end
+
+
+      #if any of the inputs are 0 or under, skips if statement, setting continue_game to false and ending the game
+      if first >= 0 && second >= 0 && third >= 0
+        if current_cards[first].set?(current_cards[second],current_cards[third])
+          puts 'It\'s a match!'
+          puts '+1 point'
+          point_counter += 1
+          puts "Current Points: #{point_counter}"
+	  if  num_cards > 11 #this reduces the showing card size by 3 if the card field is greater than 12
+	    num_cards = num_cards - 3
+	    if first < nun_cards 
+	      if second != num_cards + 1 && third != num_cards + 1
+	        current_cards[first] = current_cards[num_cards + 1]
+		extra_card_one = 1
+	      elsif second != num_cards + 2 && third != num_cards + 2
+		current_cards[first] = current_cards[num_cards + 2]
+		extra_card_one = 2
+	      else
+		current_cards[first] = current_cards[num_cards + 3]
+		extra_card_one = 3
+	      end
+	    end
+
+	    if second < nun_cards 
+	      if first != num_cards + 1 && third != num_cards + 1 && extra_card_one != 1
+	        current_cards[second] = current_cards[num_cards + 1]
+		extra_card_two = 1
+	      elsif first != num_cards + 2 && third != num_cards + 2 && extra_card_one != 2
+		current_cards[second] = current_cards[num_cards + 2]
+		extra_card_two = 2
+	      elsif extra_card_one != 3
+		current_cards[second] = current_cards[num_cards + 3]
+		extra_card_two = 3
+	      end
+	    end
+
+	    if third < nun_cards 
+	      if first != num_cards + 1 && second != num_cards + 1 && extra_card_one != 1 && extra_card_two != 1
+	        current_cards[third] = current_cards[num_cards + 1]
+	      elsif first != num_cards + 2 && second != num_cards + 2 && extra_card_one != 2 && extra_card_two != 2
+		current_cards[third] = current_cards[num_cards + 2]
+	      elsif extra_card_one != 3 && extra_card_two != 3
+		current_cards[third] = current_cards[num_cards + 3]
+	      end
+	    end
+	    extra_card_one = 0		# resetting both values incase this happens again
+	    extra_card_two = 0
+	  elsif deck.size > 0
+            current_cards[first] = deck.delete_at(rand(deck.length))
+            current_cards[second] = deck.delete_at(rand(deck.length))
+            current_cards[third] = deck.delete_at(rand(deck.length))
+	  end
+        else
+          puts 'Not a match!'
+          puts '-1 point'
+          point_counter -= 1
+          puts "Current Points: #{point_counter}"
+        end
+        puts ' '
+        sleep(1)
+      else
+        continue_game = false
+      end
+
     end
+
   end
   #only accepts if the game is quit
   if first < 0 || second < 0 || third < 0
