@@ -118,6 +118,9 @@ class Main
   puts "\n\nCurrent Points: #{point_counter} \n"
   sleep(1)
 
+  #sets up the array to store the each round time
+  each_time = Array.new
+
   #game loop continues until deck is empty or game is ended
   continue_game = true
   while deck.size > 0 && continue_game
@@ -131,6 +134,9 @@ class Main
       puts "#{i+1}:  #{current_cards[i]}"
     end
 
+    #sets up the timer.
+    start_time = Time.now
+
     #sets first to input, forced to be 12 or under
     puts " \nChoose cards, enter a negative number or 0 to exit"
     print "first: "
@@ -140,7 +146,6 @@ class Main
       first = gets.chomp.to_i - 1
     end
 
-    first < 0 ? break: {}
     #sets second to input, forced to be 12 or under
     print "second: "
     second = gets.chomp.to_i - 1
@@ -148,7 +153,7 @@ class Main
       puts 'Please pick a number between 1 and 12'
       second = gets.chomp.to_i - 1
     end
-    second < 0 ? break: {}
+
     #sets third to input, forced to be 12 or under
     print "third: "
     third = gets.chomp.to_i - 1
@@ -157,6 +162,10 @@ class Main
       third = gets.chomp.to_i - 1
     end
 
+    #end of the time.
+    end_time = Time.now
+    time = end_time - start_time
+    
 
     #if any of the inputs are 0 or under, skips if statement, setting continue_game to false and ending the game
     if first >= 0 && second >= 0 && third >= 0
@@ -165,6 +174,8 @@ class Main
         puts '+1 point'
         point_counter += 1
         puts "Current Points: #{point_counter}"
+        puts "Time to find a set: #{time.round(2)} seconds"
+        each_time.push(time)
         current_cards[first] = deck.delete_at(rand(deck.length))
         current_cards[second] = deck.delete_at(rand(deck.length))
         current_cards[third] = deck.delete_at(rand(deck.length))
@@ -173,6 +184,7 @@ class Main
         puts '-1 point'
         point_counter -= 1
         puts "Current Points: #{point_counter}"
+        puts "Time used: #{time.round(2)} seconds"
       end
       puts ' '
       sleep(1)
@@ -180,11 +192,7 @@ class Main
       continue_game = false
     end
   end
-  #only accepts if the game is quit
-  if first < 0 || second < 0 || third < 0
-    puts "now exiting..."
-    sleep(1)
-  end
+
   puts ' '
   if deck.size <= 0
     puts "No more cards, the game is now over"
@@ -208,6 +216,7 @@ class Main
     else
       puts "Thanks for playing!"
       puts "Final Score: #{point_counter}"
+      puts "Total time use: #{each_time.sum.round(2)} seconds"
     end
   end
 end
