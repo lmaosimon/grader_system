@@ -183,6 +183,7 @@ class Main
         puts 'Not a match!'
         puts '-1 point'
         point_counter -= 1
+        each_time.push(time)
         puts "Current Points: #{point_counter}"
         puts "Time used: #{time.round(2)} seconds"
       end
@@ -216,7 +217,7 @@ class Main
     else
       puts "Thanks for playing!"
       puts "Final Score: #{point_counter}"
-      puts "Total time use: #{each_time.sum.round(2)} seconds"
+      puts "Total time: #{each_time.inject(0){|sum,x| sum + x }.round(2)} seconds"
     end
   end
 end
