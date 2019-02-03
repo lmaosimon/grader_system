@@ -30,6 +30,7 @@ class Main
   point_counter = 0
   deck = Array.new
   current_cards = Array.new
+  each_time = Array.new #sets up the array to store the each round time
   sleep(1)
   saves_dir_created = File.directory? './saves'
   if saves_dir_created
@@ -99,6 +100,11 @@ class Main
       hand_data.shift #uneeded object entry
       current_cards.push(Card.new(number, symbol, shade, color))
     end
+    #loads up all the times before the game was saved and exited
+    for save_file_times in @load_data[:load_timer]
+      each_time.push(save_file_times.to_f)#Need to convert string to float format for time
+    end
+
   else
     #fills deck with cards
     numbers.each do |number|
@@ -117,9 +123,6 @@ class Main
   end
   puts "\n\nCurrent Points: #{point_counter} \n"
   sleep(1)
-
-  #sets up the array to store the each round time
-  each_time = Array.new
 
   #game loop continues until deck is empty or game is ended
   continue_game = true
@@ -211,7 +214,7 @@ class Main
     end
   
     if save_game_choice === 'y'
-      game_data = {points: point_counter, cards_in_deck: deck, cards_layed_out: current_cards}
+      game_data = {points: point_counter, cards_in_deck: deck, cards_layed_out: current_cards,timer_array: each_time}
       save_file = GameSave.new(game_data)
       save_file.create()
     else
