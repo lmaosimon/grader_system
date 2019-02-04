@@ -144,14 +144,20 @@ class Main
       first = gets.chomp.to_i - 1
     end
 
-    if first + 1 == 0 && deck.size > 0	#checking to see if there is actually a match or not
+    if first + 1 == 0 	#checking to see if there is actually a match or not
       for i in 0..num_cards do
-        for k in 0..num_cards do
-	  if k != i
-	    for m in 0..num_cards do
-	      if m != k || m != i
-		if current_cards[i].set?(current_cards[k],current_cards[m])
-		  new_cards = true
+	if current_cards[i] != ''
+          for k in 0..num_cards do
+	    if current_cards[k] != ''
+	      if k != i
+	        for m in 0..num_cards do
+		  if current_cards[m] != ''
+	            if m != k || m != i
+		      if current_cards[i].set?(current_cards[k],current_cards[m])
+		        new_cards = true
+		      end
+		    end
+		  end
 		end
 	      end
 	    end
@@ -163,10 +169,15 @@ class Main
 	puts 'There is a match, look harder.'
 	sleep(1)
       else
-        num_cards = num_cards + 3
-	current_cards[num_cards - 2] = deck.delete_at(rand(deck.length))
-	current_cards[num_cards - 1] = deck.delete_at(rand(deck.length))
-	current_cards[num_cards] = deck.delete_at(rand(deck.length))
+	if deck.size <= 0
+	  continue_game = false
+	else
+	  puts 'Correct, 3 more cards will be added'
+          num_cards = num_cards + 3
+	  current_cards[num_cards - 2] = deck.delete_at(rand(deck.length))
+	  current_cards[num_cards - 1] = deck.delete_at(rand(deck.length))
+	  current_cards[num_cards] = deck.delete_at(rand(deck.length))
+        end
       end
     else
 
@@ -197,7 +208,7 @@ class Main
           puts "Current Points: #{point_counter}"
 	  if  num_cards > 11 #this reduces the showing card size by 3 if the card field is greater than 12
 	    num_cards = num_cards - 3
-	    if first < nun_cards 
+	    if first < num_cards 
 	      if second != num_cards + 1 && third != num_cards + 1
 	        current_cards[first] = current_cards[num_cards + 1]
 		extra_card_one = 1
@@ -210,7 +221,7 @@ class Main
 	      end
 	    end
 
-	    if second < nun_cards 
+	    if second < num_cards 
 	      if first != num_cards + 1 && third != num_cards + 1 && extra_card_one != 1
 	        current_cards[second] = current_cards[num_cards + 1]
 		extra_card_two = 1
@@ -223,7 +234,7 @@ class Main
 	      end
 	    end
 
-	    if third < nun_cards 
+	    if third < num_cards 
 	      if first != num_cards + 1 && second != num_cards + 1 && extra_card_one != 1 && extra_card_two != 1
 	        current_cards[third] = current_cards[num_cards + 1]
 	      elsif first != num_cards + 2 && second != num_cards + 2 && extra_card_one != 2 && extra_card_two != 2
@@ -238,6 +249,10 @@ class Main
             current_cards[first] = deck.delete_at(rand(deck.length))
             current_cards[second] = deck.delete_at(rand(deck.length))
             current_cards[third] = deck.delete_at(rand(deck.length))
+	  else 
+	    current_cards[first] = ''
+            current_cards[second] = ''
+            current_cards[third] = ''
 	  end
         else
           puts 'Not a match!'
@@ -261,7 +276,7 @@ class Main
   end
   puts ' '
   if deck.size <= 0
-    puts "No more cards, the game is now over"
+    puts "Congratulations, no more matches, the game is now over!"
   else
     print "Would you like to save your current process [y/n]? "
     save_game_choice = gets.chomp.downcase
