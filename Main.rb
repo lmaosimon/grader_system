@@ -149,25 +149,7 @@ class Main
     end
 
     if first + 1 == 0 #checking to see if there is actually a match or not
-      for i in 0..num_cards
-        if current_cards[i] != ""
-          for k in 0..num_cards
-            if current_cards[k] != ""
-              if k != i
-                for m in 0..num_cards
-                  if current_cards[m] != ""
-                    if m != k || m != i
-                      if current_cards[i].set?(current_cards[k], current_cards[m])
-                        new_cards = true
-                      end
-                    end
-                  end
-                end
-              end
-            end
-          end
-        end
-      end
+      new_cards = Card.set_available?(current_cards)
       if new_cards
         new_cards = false
         puts "There is a match, look harder."
@@ -201,68 +183,64 @@ class Main
         third = gets.chomp.to_i - 1
       end
 
+      #end of the time.
+      end_time = Time.now
+      time = end_time - start_time
       #if any of the inputs are 0 or under, skips if statement, setting continue_game to false and ending the game
       if first >= 0 && second >= 0 && third >= 0
-        if current_cards[first].set?(current_cards[second], current_cards[third])
-          puts 'It\'s a match!'
-          puts "+1 point"
-          point_counter += 1
-          puts "Current Points: #{point_counter}"
-          puts "Time to find a set: #{time.round(2)} seconds"
-          each_time.push(time)
-          if num_cards > 11 #this reduces the showing card size by 3 if the card field is greater than 12
-            num_cards = num_cards - 3
-            if first < num_cards
-              if second != num_cards + 1 && third != num_cards + 1
-                current_cards[first] = current_cards[num_cards + 1]
-                extra_card_one = 1
-              elsif second != num_cards + 2 && third != num_cards + 2
-                current_cards[first] = current_cards[num_cards + 2]
-                extra_card_one = 2
-              else
-                current_cards[first] = current_cards[num_cards + 3]
-                extra_card_one = 3
+        #checks for nil in case user chooses emtpy choice when there is 9 or less in the current hand.
+        if (!current_cards[first].nil? && !current_cards[second].nil? && !current_cards[third].nil?)
+          if current_cards[first].set?(current_cards[second], current_cards[third])
+            puts 'It\'s a match!'
+            puts "+1 point"
+            point_counter += 1
+            current_cards[first] = deck.delete_at(rand(deck.length))
+            current_cards[second] = deck.delete_at(rand(deck.length))
+            current_cards[third] = deck.delete_at(rand(deck.length))
+            puts "Current Points: #{point_counter}"
+            puts "Time to find a set: #{time.round(2)} seconds"
+            each_time.push(time)
+            if num_cards > 11 #this reduces the showing card size by 3 if the card field is greater than 12
+              num_cards = num_cards - 3
+              if first < num_cards
+                if second != num_cards + 1 && third != num_cards + 1
+                  current_cards[first] = current_cards[num_cards + 1]
+                  extra_card_one = 1
+                elsif second != num_cards + 2 && third != num_cards + 2
+                  current_cards[first] = current_cards[num_cards + 2]
+                  extra_card_one = 2
+                else
+                  current_cards[first] = current_cards[num_cards + 3]
+                  extra_card_one = 3
+                end
               end
             end
+          else
+            puts "Not a match!"
+            puts "-1 point"
+            point_counter -= 1
+            each_time.push(time)
+            puts "Current Points: #{point_counter}"
+            puts "Time used: #{time.round(2)} seconds \n"
           end
+        else
+          puts "\n\033[91mPlease try again and choose a non-empty choice!\033[00m\n"
         end
       end
     end
-    #end of the time.
-    end_time = Time.now
-    time = end_time - start_time
-
-    #if any of the inputs are 0 or under, skips if statement, setting continue_game to false and ending the game
-    if first >= 0 && second >= 0 && third >= 0
-      if current_cards[first].set?(current_cards[second], current_cards[third])
-        puts 'It\'s a match!'
-        puts "+1 point"
-        point_counter += 1
-        puts "Current Points: #{point_counter}"
-        puts "Time to find a set: #{time.round(2)} seconds"
-        each_time.push(time)
-        current_cards[first] = deck.delete_at(rand(deck.length))
-        current_cards[second] = deck.delete_at(rand(deck.length))
-        current_cards[third] = deck.delete_at(rand(deck.length))
-      else
-        puts "Not a match!"
-        puts "-1 point"
-        point_counter -= 1
-        each_time.push(time)
-        puts "Current Points: #{point_counter}"
-        puts "Time used: #{time.round(2)} seconds"
-      end
-    end
   end
+
   #only accepts if the game is quit
-  if first < 0 || second < 0 || third < 0
-    puts "now exiting..."
-    sleep(1)
+  if first < 0
   end
   puts " "
-  if deck.size <= 0
+  if deck.size <= 0 && !Card.set_available?(current_cards)
     puts "Congratulations, no more matches, the game is now over!"
+    puts "Final Score: #{point_counter}"
+    puts "Total time: #{each_time.inject(0) { |sum, x| sum + x }.round(2)} seconds\n"
   else
+    puts "now exiting..."
+    sleep(1)
     print "Would you like to save your current process [y/n]? "
     save_game_choice = gets.chomp.downcase
     save_choice_valid = (save_game_choice === "y" || save_game_choice === "n" ? true : false)
