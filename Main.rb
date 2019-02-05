@@ -120,6 +120,9 @@ class Main
   puts "\n\nCurrent Points: #{point_counter} \n"
   sleep(1)
 
+  #sets up the array to store the each round time
+  each_time = Array.new
+
   #game loop continues until deck is empty or game is ended
   continue_game = true
   while continue_game
@@ -132,6 +135,9 @@ class Main
     for i in 9..num_cards
       puts "#{i + 1}:  #{current_cards[i]}"
     end
+
+    #sets up the timer.
+    start_time = Time.now
 
     #sets first to input, forced to be 12 or under
     puts " \nChoose cards, enter a negative number to exit or 0 if there are no matches"
@@ -202,6 +208,8 @@ class Main
           puts "+1 point"
           point_counter += 1
           puts "Current Points: #{point_counter}"
+          puts "Time to find a set: #{time.round(2)} seconds"
+          each_time.push(time)
           if num_cards > 11 #this reduces the showing card size by 3 if the card field is greater than 12
             num_cards = num_cards - 3
             if first < num_cards
@@ -216,50 +224,33 @@ class Main
                 extra_card_one = 3
               end
             end
-
-            if second < num_cards
-              if first != num_cards + 1 && third != num_cards + 1 && extra_card_one != 1
-                current_cards[second] = current_cards[num_cards + 1]
-                extra_card_two = 1
-              elsif first != num_cards + 2 && third != num_cards + 2 && extra_card_one != 2
-                current_cards[second] = current_cards[num_cards + 2]
-                extra_card_two = 2
-              elsif extra_card_one != 3
-                current_cards[second] = current_cards[num_cards + 3]
-                extra_card_two = 3
-              end
-            end
-
-            if third < num_cards
-              if first != num_cards + 1 && second != num_cards + 1 && extra_card_one != 1 && extra_card_two != 1
-                current_cards[third] = current_cards[num_cards + 1]
-              elsif first != num_cards + 2 && second != num_cards + 2 && extra_card_one != 2 && extra_card_two != 2
-                current_cards[third] = current_cards[num_cards + 2]
-              elsif extra_card_one != 3 && extra_card_two != 3
-                current_cards[third] = current_cards[num_cards + 3]
-              end
-            end
-            extra_card_one = 0		# resetting both values incase this happens again
-            extra_card_two = 0
-          elsif deck.size > 0
-            current_cards[first] = deck.delete_at(rand(deck.length))
-            current_cards[second] = deck.delete_at(rand(deck.length))
-            current_cards[third] = deck.delete_at(rand(deck.length))
-          else
-            current_cards[first] = ""
-            current_cards[second] = ""
-            current_cards[third] = ""
           end
-        else
-          puts "Not a match!"
-          puts "-1 point"
-          point_counter -= 1
-          puts "Current Points: #{point_counter}"
         end
-        puts " "
-        sleep(1)
+      end
+    end
+    #end of the time.
+    end_time = Time.now
+    time = end_time - start_time
+
+    #if any of the inputs are 0 or under, skips if statement, setting continue_game to false and ending the game
+    if first >= 0 && second >= 0 && third >= 0
+      if current_cards[first].set?(current_cards[second], current_cards[third])
+        puts 'It\'s a match!'
+        puts "+1 point"
+        point_counter += 1
+        puts "Current Points: #{point_counter}"
+        puts "Time to find a set: #{time.round(2)} seconds"
+        each_time.push(time)
+        current_cards[first] = deck.delete_at(rand(deck.length))
+        current_cards[second] = deck.delete_at(rand(deck.length))
+        current_cards[third] = deck.delete_at(rand(deck.length))
       else
-        continue_game = false
+        puts "Not a match!"
+        puts "-1 point"
+        point_counter -= 1
+        each_time.push(time)
+        puts "Current Points: #{point_counter}"
+        puts "Time used: #{time.round(2)} seconds"
       end
     end
   end
@@ -291,6 +282,7 @@ class Main
     else
       puts "Thanks for playing!"
       puts "Final Score: #{point_counter}"
+      puts "Total time: #{each_time.inject(0) { |sum, x| sum + x }.round(2)} seconds"
     end
   end
 end
