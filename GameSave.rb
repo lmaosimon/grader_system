@@ -4,7 +4,7 @@ require 'fileutils'
 =end
 class GameSave
 
-    #save_data is a hash with the keys -> points, cards_in_deck, cards_layed_out
+    #save_data is a hash with the keys -> points, cards_in_deck, cards_layed_out, timer_array
     def initialize(save_data)
       @save_data = save_data
     end
@@ -81,6 +81,7 @@ class GameSave
       @save_file.write("Points: #{save_data[:points]}\n")
       @save_file.write("Cards in deck: #{save_data[:cards_in_deck]}\n")
       @save_file.write("Cards layed out: #{save_data[:cards_layed_out]}\n")
+      @save_file.write("Times: #{save_data[:timer_array]}\n")
     end
 
     #Given a string loads the designated save file
@@ -97,7 +98,7 @@ class GameSave
           deck[i].gsub!(/"/, '')
           i += 1
         end
-        
+
         #removes extra characters from save file strings with Regex and places them in an array.
         load_current_hand = load_file.gets.scan(/"."|"\w*"/)#Any string surrounded by quotation marks
         j = 0
@@ -106,8 +107,11 @@ class GameSave
           load_current_hand[j].gsub!(/"/, '')
           j += 1
         end
-  
-        load_data = {load_points: points,load_deck: deck, load_hand: load_current_hand}
+
+        #removes extra characters from save file strings with Regex and places them in an array.
+        load_timer_array = load_file.gets.scan(/[\d]*\.[\d]*/)#Grabs floats in the string
+
+        load_data = {load_points: points,load_deck: deck, load_hand: load_current_hand,load_timer: load_timer_array}
         return load_data
 
       rescue => exception
