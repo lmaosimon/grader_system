@@ -93,6 +93,7 @@ class Main
       deck.push(Card.new(number, symbol, shade, color))
     end
     hand_data = @load_data[:load_hand]
+
     #reloads options available for player at the time of saving
     while (hand_data.size > 0)
       number = hand_data.shift
@@ -101,6 +102,7 @@ class Main
       color = hand_data.shift
       hand_data.shift #uneeded object entry
       current_cards.push(Card.new(number, symbol, shade, color))
+      num_cards = current_cards.size - 1
     end
     #loads up all the times before the game was saved and exited
     for save_file_times in @load_data[:load_timer]
