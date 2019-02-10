@@ -54,12 +54,13 @@ class CourseInfo
     file_reader.close()
   end
 
-  #Takes in an array of course numbers and downloads the associated syllabus in the .temp directory (DOES NOT DELETE DOWNLOADED syllabus after completion)
+  #Takes in an ARRAY of course numbers and downloads the associated syllabus in the .temp directory (DOES NOT DELETE DOWNLOADED syllabus after completion)
   #params:
   #course_number = an array of only the number portion of valid classnames ex.) CSE3901 --> 3901
+  #save_directory = A complete pathway to a specified directory, default is a hidden temp directory
   #return:
   #An array with all the pathways to the newly downloaded syllabi
-  def self.get_syllabus(course_number)
+  def self.get_syllabus(course_number, save_directory = "../.temp")
     agent = Mechanize.new
     agent.pluggable_parser.default = Mechanize::Download
     file_pathways = Array.new
@@ -67,7 +68,7 @@ class CourseInfo
       #handles cases if the syllabus is already downloaded
       for course in course_number
         url = "http://coe-portal.cse.ohio-state.edu/pdf-exports/CSE/CSE-#{course}.pdf"
-        file_save_location = File.join("..", ".temp", "Syllabus_CSE#{course}.pdf")
+        file_save_location = File.join(save_directory, "Syllabus_CSE#{course}.pdf")
         file_pathways.push(file_save_location)
         if !File.file?(file_save_location)
           agent.get(url).save(file_save_location) #note temp directory is hidden
