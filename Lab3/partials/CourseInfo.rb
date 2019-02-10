@@ -1,0 +1,81 @@
+require "mechanize"
+require "pdf-reader"
+require "fileutils"
+
+#Helper method to scrap_pdf, converts syllabus pdf to .txt file (DOES NOT DELETE syllabus text file after completion)
+#params:
+#syllabus_pathway = pathways to syllabus pdf
+#return: pathway of text file version of Syllabus
+def pdf_to_text(syllabus_pathway)
+  text_name = File.basename(syllabus_pathway, ".pdf") + ".txt"
+  text_pathway = "../.temp/#{text_name}" #note temp directory is hidden
+  created_already = File.file?(text_pathway)
+  if !created_already
+    FileUtils.touch "#{text_pathway}"
+    text_file = File.open(text_pathway, "w")
+    reader = PDF::Reader.new(syllabus_pathway)
+    reader.pages.each do |page|
+      text_file.write(page.text)
+    end
+    text_file.close()
+  end
+  return text_pathway
+end
+
+#CourseInfo is repsonsible for scraping info from http://coe-portal.cse.ohio-state.edu/pdf-exports/CSE/
+class CourseInfo
+  #Takes a downloaded syllabus and parses course information and prints it.
+  #params:
+  #pdf_location = a location of a syllabus pdf on the PC
+  def self.scrap_pdf(pdf_location)
+    attributes = ["course description", "course offerings", "out-of-class", "student ranks"]
+    text_location = pdf_to_text(pdf_location)
+    file_reader = File.open(text_location)
+    until file_reader.eof?
+      line = file_reader.gets()
+      #course description on multiple lines so special case otherwise just print
+      if line.downcase.include?(attributes[0])
+        print "\033[95m#{line}\033[00m"
+        line = file_reader.gets()
+        while line != "\n"
+          puts line
+          line = file_reader.gets()
+        end
+      else
+        for attr in attributes
+          if line.downcase.include?(attr)
+            substring_attr = line.match(/.*:/) #formatting reasons -> grabs attribute
+            substring_info = line.match(/:.*/).to_s.delete(":") #formatting reasons -> grabs info
+            puts "\033[95m#{substring_attr}\033[00m#{substring_info}"
+          end
+        end
+      end
+    end
+    file_reader.close()
+  end
+
+  #Takes in an array of course numbers and downloads the associated syllabus in the .temp directory (DOES NOT DELETE DOWNLOADED syllabus after completion)
+  #params:
+  #course_number = an array of only the number portion of valid classnames ex.) CSE3901 --> 3901
+  #return:
+  #An array with all the pathways to the newly downloaded syllabi
+  def self.get_syllabus(course_number)
+    agent = Mechanize.new
+    agent.pluggable_parser.default = Mechanize::Download
+    file_pathways = Array.new
+    begin
+      #handles cases if the syllabus is already downloaded
+      for course in course_number
+        url = "http://coe-portal.cse.ohio-state.edu/pdf-exports/CSE/CSE-#{course}.pdf"
+        file_save_location = File.join("..", ".temp", "Syllabus_CSE#{course}.pdf")
+        file_pathways.push(file_save_location)
+        if !File.file?(file_save_location)
+          agent.get(url).save(file_save_location) #note temp directory is hidden
+        end
+      end
+      return file_pathways
+    rescue
+      puts("\033[91mERROR: Cannot download pdf with invalid course name CSE#{course}, subsequent courses will not be downloaded\033[00m")
+    end
+  end
+end
