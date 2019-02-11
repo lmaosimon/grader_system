@@ -1,3 +1,4 @@
+require 'mechanize'
 def classSearch(class_name)
   mechanize = Mechanize.new
   name = class_name
