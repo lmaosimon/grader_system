@@ -2,6 +2,7 @@ require "mechanize"
 require "nokogiri"
 require "pdf-reader"
 require "./partials/CourseInfo.rb"
+require "./partials/classSearch.rb"
 
 class Main
   #hash of valid commands and their descriptions.
