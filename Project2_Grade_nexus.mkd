@@ -1,0 +1,39 @@
+Grade for Project 2 Team nexus
+============================
+95/100
+
+## Implementation ##
+Graded based on how well your project works. Takes into account things such as amount of features, ease of playing the game, and lack of bugs
+
+* Card output looks good with color and shapes
+
+* Save Game functionallity works very well.
+
+* Input is ok, slightly clunky but works well
+
+* Gameplay work well without bugs and looks good
+
+* Game is easy to play
+
+* Only one player
+
+## Style ##
+Includes cleanliness of code, organization of code, and efficient use of the language
+
+* Implementation of set_available is messy
+
+* Main could be split into more functions and formated better to make more readable
+
+* Code is split into logical classes
+
+* Ruby language is used ok could use implicit returns
+
+
+## Documentation ##
+How well your code is documented. Includes things such as comments, file headers describing who wrote what and what the file is, and a useful readme.
+
+* Missing readme
+
+* Main and Card are missing comments detailing the file and author while gamesave is only missing author
+
+* Code is decently commented throughout
