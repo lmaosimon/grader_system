@@ -79,4 +79,42 @@ class CourseInfo
       puts("\033[91mERROR: Cannot download pdf with invalid course name CSE#{course}, subsequent courses will not be downloaded\033[00m")
     end
   end
+
+
+
+  #Takes a course number and puts out Course, Hours, Requisites, and Exclusions
+  #params:
+  #course_num: this is the course number the user has inputed for search and is a string
+  #Received help from Van and Simon
+  def self.course_scrape(course_num)
+    mechanize = Mechanize.new
+    page = mechanize.get('http://coe-portal.cse.ohio-state.edu/pdf-exports/CSE/')
+
+    #refer to the div tag and table tag then group tr tag and then td tag to get all conents of the table
+    table = page.css("div table tr td")
+
+    table_length = table.length
+    count = 0
+    for cell in table
+      if count > 0	# This allows allows the next 5 elements in the css table to be printed
+	if count == 3	# specifically for class hours
+	  puts "Hours:\t\t" + cell.content.strip!
+	end
+	if count == 2	# Specifcally for Requisites
+	  puts "Requisites:\t" + cell.content.strip!
+	end
+	if count == 1	# specifically for Exclusions
+	  puts "Exclusions:\t" + cell.content.strip!
+	end
+	count = count - 1
+	end
+      if cell.content == course_num
+	puts "Course:\t\tCSE" + cell.content.to_s.delete("\n")
+	count = 5
+      end
+    end
+  end
 end
+
+CourseInfo.course_scrape
+
