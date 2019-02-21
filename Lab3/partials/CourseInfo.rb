@@ -97,24 +97,27 @@ class CourseInfo
     #refer to the div tag and table tag then group tr tag and then td tag to get all conents of the table
     table = page.css("div table tr td")
 
-    table_length = table.length
-    count = 0
-    for cell in table
-      if count > 0 # This allows allows the next 5 elements in the css table to be printed
-        if count == 3 # specifically for class hours
-          puts "Hours:\t\t" + cell.content.strip!
+    for course in course_num
+      course.downcase!().delete!("cse")
+      table_length = table.length
+      count = 0
+      for cell in table
+        if count > 0 # This allows allows the next 5 elements in the css table to be printed
+          if count == 3 # specifically for class hours
+            puts "Hours:\t\t" + cell.content.strip!
+          end
+          if count == 2 # Specifcally for Requisites
+            puts "Requisites:\t" + cell.content.strip!
+          end
+          if count == 1 # specifically for Exclusions
+            puts "Exclusions:\t" + cell.content.strip!
+          end
+          count = count - 1
         end
-        if count == 2 # Specifcally for Requisites
-          puts "Requisites:\t" + cell.content.strip!
+        if cell.content == course
+          puts "Course:\t\tCSE" + cell.content.to_s.delete("\n")
+          count = 5
         end
-        if count == 1 # specifically for Exclusions
-          puts "Exclusions:\t" + cell.content.strip!
-        end
-        count = count - 1
-      end
-      if cell.content == course_num
-        puts "Course:\t\tCSE" + cell.content.to_s.delete("\n")
-        count = 5
       end
     end
   end
