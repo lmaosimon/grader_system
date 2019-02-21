@@ -27,7 +27,7 @@ class Main
     when "search"
       classSearch(arguments)
     when "get course"
-      #get course
+      CourseInfo.course_scrape(arguments)
     when "get section"
       ScrapeSpringCSE.get_section(arguments)
     when "get syllabus"
