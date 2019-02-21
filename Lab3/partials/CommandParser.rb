@@ -3,11 +3,11 @@
 class CommandParser
   #hash of valid action and their descriptions.
   @@VALID_ACTIONS = {
-    "get course" => "Grabs info about desired courses ex.) get course->CSE3901 CSE3902 CSE3903",
-    "get syllabus" => "Downloads the syllabus associated with specified class ex.) get syllabus->CSE3901 CSE3902 CSE3903",
-    "search" => "Will look at all the classes with the specified keywords ex.) search->graphics",
-    "get section" => "Grabs all the sections for the specified courses ex.) get section->CSE3901 CSE3902 CSE3903",
-    "quit" => "quits the program",
+    "get course" => "Grabs info about desired courses ex: get course->CSE3901 CSE3902 CSE3903",
+    "get syllabus" => "Downloads the syllabus associated with specified class ex: get syllabus->CSE3901 CSE3902 CSE3903",
+    "search" => "Will look at all the classes with the specified keywords ex: search->graphics",
+    "get section" => "Grabs all the sections for the specified courses ex: get section->CSE3901 CSE3902 CSE3903",
+    "quit" => "quits the program ex: quit",
   }
 
   #A getter for @@VALID_ACTION
@@ -22,7 +22,7 @@ class CommandParser
   def self.valid?(command)
     valid_command = false
     command_seperated = command.partition(/->/)
-    arrow_present = command_seperated[1] == "->"
+    arrow_present = (command_seperated[1] == "->")
 
     #Nested if-else statements first checks if there is an arrow THEN valid action THEN valid arguments
     #if any of them are not valid it will stop checking the rest of the requirements and will return false
