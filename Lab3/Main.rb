@@ -1,9 +1,11 @@
 require "mechanize"
 require "nokogiri"
 require "pdf-reader"
+require "terminal-table"
 require_relative "./partials/CourseInfo.rb"
 require_relative "./partials/classSearch.rb"
 require_relative "./partials/CommandParser.rb"
+require_relative "./partials/ScrapeSpringCSE.rb"
 
 class Main
   puts "Lab 3: Web Scraper"
@@ -27,7 +29,7 @@ class Main
     when "get course"
       #get course
     when "get section"
-      #get section
+      ScrapeSpringCSE.get_section(arguments)
     when "get syllabus"
       #get syllabus
     when "help"
