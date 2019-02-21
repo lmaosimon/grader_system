@@ -1,6 +1,6 @@
 =begin
-Sata structure to represent Sections
-@author: Simon Chen
+  data structure to represent Sections
+  @author: Simon Chen
 =end
 class Section
 

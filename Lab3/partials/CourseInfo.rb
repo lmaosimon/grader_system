@@ -24,8 +24,8 @@ def pdf_to_text(syllabus_pathway)
 end
 
 =begin
-CourseInfo is repsonsible for scraping info from http://coe-portal.cse.ohio-state.edu/pdf-exports/CSE/
-@author: Ben Brucoli & Vannaroth Ngoc
+  CourseInfo is repsonsible for scraping info from http://coe-portal.cse.ohio-state.edu/pdf-exports/CSE/
+  @author: Ben Brucoli & Vannaroth Ngoc
 =end
 class CourseInfo
   #Takes a downloaded syllabus and parses course information and prints it.
