@@ -6,9 +6,10 @@ require "fileutils"
 #params:
 #syllabus_pathway = pathways to syllabus pdf
 #return: pathway of text file version of Syllabus
+#@author: Vannaroth Ngoc
 def pdf_to_text(syllabus_pathway)
   text_name = File.basename(syllabus_pathway, ".pdf") + ".txt"
-  text_pathway = "../.temp/#{text_name}" #note temp directory is hidden
+  text_pathway = "./.temp/#{text_name}" #note temp directory is hidden
   created_already = File.file?(text_pathway)
   if !created_already
     FileUtils.touch "#{text_pathway}"
@@ -22,11 +23,15 @@ def pdf_to_text(syllabus_pathway)
   return text_pathway
 end
 
-#CourseInfo is repsonsible for scraping info from http://coe-portal.cse.ohio-state.edu/pdf-exports/CSE/
+=begin
+  CourseInfo is repsonsible for scraping info from http://coe-portal.cse.ohio-state.edu/pdf-exports/CSE/
+  @author: Ben Brucoli & Vannaroth Ngoc
+=end
 class CourseInfo
   #Takes a downloaded syllabus and parses course information and prints it.
   #params:
   #pdf_location = a location of a syllabus pdf on the PC
+  #@author: Vannaroth Ngoc
   def self.scrap_pdf(pdf_location)
     attributes = ["course description", "course offerings", "out-of-class", "student ranks"]
     text_location = pdf_to_text(pdf_location)
@@ -60,26 +65,29 @@ class CourseInfo
   #save_directory = A complete pathway to a specified directory, default is a hidden temp directory
   #return:
   #An array with all the pathways to the newly downloaded syllabi
-  def self.get_syllabus(course_number, save_directory = "../.temp")
+  #@author: Vannaroth Ngoc
+  def self.get_syllabus(course_number, save_directory = "./.temp")
     agent = Mechanize.new
     agent.pluggable_parser.default = Mechanize::Download
     file_pathways = Array.new
     begin
       #handles cases if the syllabus is already downloaded
       for course in course_number
-        course.downcase!().delete!("cse") #properly formats input for url
+        course.downcase!
+        if course.include?("cse")
+          course.delete!("cse") #properly formats input for url
+        end
         url = "http://coe-portal.cse.ohio-state.edu/pdf-exports/CSE/CSE-#{course}.pdf"
         file_save_location = File.join(save_directory, "Syllabus_CSE#{course}.pdf")
         file_pathways.push(file_save_location)
         if !File.file?(file_save_location)
           agent.get(url).save(file_save_location) #note may download to hidden .temp directory
           #success message if a file pathway was provided by the user
-          if save_directory != "../.temp"
+          if save_directory != "./.temp"
             puts "\033[92mCSE#{course} syllabus successfully downloaded to #{save_directory}\033[00m"
           end
         end
       end
-
       return file_pathways
     rescue
       puts("\033[91mERROR: Cannot download pdf with invalid course name CSE#{course}, subsequent courses will not be downloaded\033[00m")
@@ -89,7 +97,7 @@ class CourseInfo
   #Takes a course number and puts out Course, Hours, Requisites, and Exclusions
   #params:
   #course_num: this is the course number the user has inputed for search and is a string
-  #Received help from Van and Simon
+  #@author: Ben Brucoli --> Received help from Vannaroth Ngoc and Simon Chen
   def self.course_scrape(course_num)
     mechanize = Mechanize.new
     page = mechanize.get("http://coe-portal.cse.ohio-state.edu/pdf-exports/CSE/")
@@ -98,27 +106,33 @@ class CourseInfo
     table = page.css("div table tr td")
 
     for course in course_num
-      course.downcase!().delete!("cse")
+      course.downcase!
+      if course.include?("cse")
+        course.delete!("cse") #properly formats input for url
+      end
       table_length = table.length
       count = 0
       for cell in table
         if count > 0 # This allows allows the next 5 elements in the css table to be printed
           if count == 3 # specifically for class hours
-            puts "Hours:\t\t" + cell.content.strip!
+            puts "\033[95mHours:\033[00m " + cell.content.strip!
           end
           if count == 2 # Specifcally for Requisites
-            puts "Requisites:\t" + cell.content.strip!
+            puts "\033[95mRequisites:\033[00m " + cell.content.strip!
           end
           if count == 1 # specifically for Exclusions
-            puts "Exclusions:\t" + cell.content.strip!
+            puts "\033[95mExclusions:\033[00m " + cell.content.strip!
           end
           count = count - 1
         end
         if cell.content == course
-          puts "Course:\t\tCSE" + cell.content.to_s.delete("\n")
+          puts "\n\n\e[36mCSE#{cell.content.to_s.delete('\n')}\e[0m"
+          puts "_________________________"
           count = 5
         end
       end
+      syllabus_pathway = CourseInfo.get_syllabus([course]) #method needs an array
+      CourseInfo.scrap_pdf(syllabus_pathway[0])
     end
   end
 end

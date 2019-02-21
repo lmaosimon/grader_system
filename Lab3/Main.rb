@@ -7,6 +7,11 @@ require_relative "./partials/classSearch.rb"
 require_relative "./partials/CommandParser.rb"
 require_relative "./partials/ScrapeSpringCSE.rb"
 
+=begin
+  Program scrapes course info from various OSU CSE websites depending on a command by the user
+  @author: Enrique Rosen
+        additions from Vannaroth Ngoc, Simon Chen, Ben Brucoli
+=end
 class Main
   puts "Lab 3: Web Scraper"
   puts "type 'help' for valid commands"
@@ -21,7 +26,6 @@ class Main
   action = CommandParser.action(input)
   arguments = CommandParser.argument(input)
   while action != "quit"
-
     #executes command based on user input
     case action
     when "search"
@@ -43,6 +47,8 @@ class Main
     when "help"
       CommandParser.VALID_ACTIONS.each { |action, description| puts "\e[36m#{action}: \e[0m#{description}" }
     end
+
+    #recieves user input and checks for validity, if not valid repeats prompt
     puts ""
     print "Enter Command:"
     input = gets.chomp
@@ -53,5 +59,6 @@ class Main
     action = CommandParser.action(input)
     arguments = CommandParser.argument(input)
   end
+
   puts "Goodbye!"
 end
