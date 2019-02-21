@@ -1,4 +1,4 @@
-#checks for valid commands inputed by the user, but does not check for valid arguments
+#Checks for valid commands inputted by the user
 #@author: Vannaroth Ngoc
 class CommandParser
   #hash of valid action and their descriptions.
@@ -6,13 +6,20 @@ class CommandParser
     "get course" => "Grabs info about desired courses ex.) get course->CSE3901 CSE3902 CSE3903",
     "get syllabus" => "Downloads the syllabus associated with specified class ex.) get syllabus->CSE3901 CSE3902 CSE3903",
     "search" => "Will look at all the classes with the specified keywords ex.) search->graphics",
+    "get section" => "Grabs all the sections for the specified courses ex.) get section->CSE3901 CSE3902 CSE3903",
+    "quit" => "quits the program",
   }
 
-  #Checks whether a string is a valid command. A valid command is three portions with no spaces between; an action, '->' string, and argument ex.) search->design
+  #A getter for @@VALID_ACTION
+  def self.VALID_ACTIONS
+    return @@VALID_ACTIONS
+  end
+
+  #Checks whether a string is a valid command. A valid command is three portions with no spaces between; an action, '->', and argument ex.) search->design
   #@param:
   #command = the command string inputted by the user
   #@Returns: a boolean whether it is a valid command
-  def valid?(command)
+  def self.valid?(command)
     valid_command = false
     command_seperated = command.partition(/->/)
     arrow_present = command_seperated[1] == "->"
@@ -43,18 +50,37 @@ class CommandParser
   def self.argument?(action, argument)
     valid_argument = false
     counter = 0
+    #search is the only only one to take a differnt input format
     if action == "search"
       valid_argument = true #default true because search will just print "No available classes" with the keywords that don't exist in any classes.
     else
       for arg in argument
-        if arg.match(/(C|c)(S|s)(E|e)[\d]*/)
+        if arg.match(/(C|c)(S|s)(E|e)[0-9]+/)
           counter += 1
         else
-          puts("\033[91mERROR: #{arg} is not a valid command!\033[00m")
+          puts("\033[91mERROR: #{arg} is not a valid argument for '#{action}'!\033[00m")
         end
       end
       valid_argument = counter == argument.size
     end
     return valid_argument
+  end
+
+  #retrieves argument portion of a valid command
+  #@requires: command is a VALID command... action->argument
+  #@param:
+  #command  = a string in format of action->argument
+  #@return: argument portion of the command as an array
+  def self.argument(command)
+    return command.partition(/->/)[2].split(" ")
+  end
+
+  #retrieves action portion of a valid command
+  #@requires: command is a valid command... action->argument
+  #@param:
+  #command  = a string in format of action->argument
+  #@return: action portion of the command
+  def self.action(command)
+    return command.partition(/->/)[0]
   end
 end
