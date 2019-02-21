@@ -29,7 +29,15 @@ class Main
     when "get section"
       #get section
     when "get syllabus"
-      #get syllabus
+      print "\nFull pathway to download syllabus: "
+      pathway = gets.chomp
+      while (pathway == "")
+        puts "\033[91mERROR: empty string is not a valid pathway!\033[00m"
+        print "\nERROR: empty string is not a valid pathway!"
+        print "\nFull pathway to download syllabus: "
+        pathway = gets.chomp
+      end
+      CourseInfo.get_syllabus(arguments, pathway)
     when "help"
       CommandParser.VALID_ACTIONS.each { |action, description| puts "\e[36m#{action}: \e[0m#{description}" }
     end
