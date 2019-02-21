@@ -1,8 +1,8 @@
 require "mechanize"
 require_relative "Section"
-require 'terminal-table'
+require "terminal-table"
 # author: Simon Chen
-
+#         With the helps from Van.
 # This class basicaally to use the get_section function to scrape course
 # information with the course name passed into the function.
 class ScrapeSpringCSE
@@ -12,7 +12,7 @@ class ScrapeSpringCSE
   # Change the parameter into another format and search the course information
   # on the CSE schedule website. Then generate the class number, component, 
   # location, times, instructor, session, topic.
-  def get_section(arguments)
+  def self.get_section(arguments)
     #reformating of parameters.
     formated_args = []
     for arg in arguments
@@ -59,8 +59,3 @@ class ScrapeSpringCSE
     end
   end
 end
-
-#testing purposes
-moo = ScrapeSpringCSE.new
-arguments = ["CSE1110", "CSE1113", "CSE3901"]
-moo.get_section(arguments)
