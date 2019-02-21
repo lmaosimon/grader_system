@@ -86,5 +86,3 @@ class CommandParser
     return command.partition(/->/)[0].downcase
   end
 end
-
-CommandParser.valid?("help")
