@@ -56,7 +56,7 @@ class CourseInfo
 
   #Takes in an ARRAY of course numbers and downloads the associated syllabus in the .temp directory (DOES NOT DELETE DOWNLOADED syllabus after completion)
   #params:
-  #course_number = an array of only the number portion of valid classnames ex.) CSE3901 --> 3901
+  #course_number = an array of only the number portion of valid classnames ex.) CSE3901
   #save_directory = A complete pathway to a specified directory, default is a hidden temp directory
   #return:
   #An array with all the pathways to the newly downloaded syllabi
@@ -67,13 +67,19 @@ class CourseInfo
     begin
       #handles cases if the syllabus is already downloaded
       for course in course_number
+        course.downcase!().delete!("cse") #properly formats input for url
         url = "http://coe-portal.cse.ohio-state.edu/pdf-exports/CSE/CSE-#{course}.pdf"
         file_save_location = File.join(save_directory, "Syllabus_CSE#{course}.pdf")
         file_pathways.push(file_save_location)
         if !File.file?(file_save_location)
-          agent.get(url).save(file_save_location) #note temp directory is hidden
+          agent.get(url).save(file_save_location) #note may download to hidden .temp directory
+          #success message if a file pathway was provided by the user
+          if save_directory != "../.temp"
+            puts "\033[92mCSE#{course} syllabus successfully downloaded to #{save_directory}\033[00m"
+          end
         end
       end
+
       return file_pathways
     rescue
       puts("\033[91mERROR: Cannot download pdf with invalid course name CSE#{course}, subsequent courses will not be downloaded\033[00m")
