@@ -1,5 +1,7 @@
-#Checks for valid commands inputted by the user
-#@author: Vannaroth Ngoc
+=begin
+  Checks for valid commands inputted by the user
+  @author: Vannaroth Ngoc
+=end
 class CommandParser
   #hash of valid action and their descriptions.
   @@VALID_ACTIONS = {
@@ -86,5 +88,3 @@ class CommandParser
     return command.partition(/->/)[0].downcase
   end
 end
-
-CommandParser.valid?("help")
