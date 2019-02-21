@@ -47,6 +47,7 @@ class CommandParser
   #@params:
   #action = a valid action
   #argument = an array of the inputted arguments
+  #@return: a boolean whether the argument is valid
   def self.argument?(action, argument)
     valid_argument = false
     counter = 0
