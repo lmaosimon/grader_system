@@ -2,10 +2,10 @@ require "mechanize"
 require_relative "Section"
 require "terminal-table"
 =begin
-This class basicaally to use the get_section function to scrape course
-information with the course name passed into the function.
-@author: Simon Chen
-        With the help from Vannaroth Ngoc.
+  This class basicaally to use the get_section function to scrape course
+  information with the course name passed into the function.
+  @author: Simon Chen
+          With the help from Vannaroth Ngoc.
 =end
 class ScrapeSpringCSE
 
