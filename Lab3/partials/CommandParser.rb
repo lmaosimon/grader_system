@@ -5,7 +5,7 @@ class CommandParser
   @@VALID_ACTIONS = {
     "get course" => "Grabs info about desired courses ex: get course->CSE3901 CSE3902 CSE3903",
     "get syllabus" => "Downloads the syllabus associated with specified class ex: get syllabus->CSE3901 CSE3902 CSE3903",
-    "search" => "Will look at all the classes with the specified keywords ex: search->graphics",
+    "search" => "Will look at each keyword and prints list of classes with that one specified keyword ex: search->graphics java",
     "get section" => "Grabs all the sections for the specified courses ex: get section->CSE3901 CSE3902 CSE3903",
     "quit" => "quits the program ex: quit",
   }
@@ -23,10 +23,11 @@ class CommandParser
     valid_command = false
     command_seperated = command.partition(/->/)
     arrow_present = (command_seperated[1] == "->")
-
-    #Nested if-else statements first checks if there is an arrow THEN valid action THEN valid arguments
-    #if any of them are not valid it will stop checking the rest of the requirements and will return false
-    if !arrow_present
+    if (command.to_s.downcase == "quit") || (command.to_s.downcase == "help")
+      valid_command = true
+      #Nested if-else statements first checks if there is an arrow THEN valid action THEN valid arguments
+      #if any of them are not valid it will stop checking the rest of the requirements and will return false
+    elsif !arrow_present
       puts "\033[91mERROR: There is no '->' in the command!\033[00m"
     else
       action_valid = @@VALID_ACTIONS.has_key?(command_seperated[0].downcase)
@@ -56,7 +57,7 @@ class CommandParser
       valid_argument = true #default true because search will just print "No available classes" with the keywords that don't exist in any classes.
     else
       for arg in argument
-        if arg.match(/(C|c)(S|s)(E|e)[0-9]+/)
+        if arg.match(/(C|c)(S|s)(E|e)[0-9]+/).to_s.length == arg.length #if the match function return a string of the same size it means they are the same string
           counter += 1
         else
           puts("\033[91mERROR: #{arg} is not a valid argument for '#{action}'!\033[00m")
@@ -80,8 +81,10 @@ class CommandParser
   #@requires: command is a valid command... action->argument
   #@param:
   #command  = a string in format of action->argument
-  #@return: action portion of the command
+  #@return: action portion of the command as all lower case
   def self.action(command)
-    return command.partition(/->/)[0]
+    return command.partition(/->/)[0].downcase
   end
 end
+
+CommandParser.valid?("help")
