@@ -6,4 +6,42 @@ require_relative "./partials/classSearch.rb"
 require_relative "./partials/CommandParser.rb"
 
 class Main
+  puts "Lab 3: Web Scraper"
+  puts "type 'help' for valid commands"
+  #recieves user input and checks for validity, if not valid repeats prompt
+  print "\nEnter Command: "
+  input = gets.chomp
+  while (!CommandParser.valid?(input))
+    print "Enter Command: "
+    input = gets.chomp
+  end
+
+  action = CommandParser.action(input)
+  arguments = CommandParser.argument(input)
+  while action != "quit"
+
+    #executes command based on user input
+    case action
+    when "search"
+      classSearch(arguments)
+    when "get course"
+      #get course
+    when "get section"
+      #get section
+    when "get syllabus"
+      #get syllabus
+    when "help"
+      CommandParser.VALID_ACTIONS.each { |action, description| puts "\e[36m#{action}: \e[0m#{description}" }
+    end
+    puts ""
+    print "Enter Command:"
+    input = gets.chomp
+    while (!CommandParser.valid?(input))
+      print "Enter Command: "
+      input = gets.chomp
+    end
+    action = CommandParser.action(input)
+    arguments = CommandParser.argument(input)
+  end
+  puts "Goodbye!"
 end
