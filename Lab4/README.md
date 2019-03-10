@@ -12,7 +12,7 @@ A redesigned website for [Mike Bond](http://web.cse.ohio-state.edu/~mikebond/) a
 
 4.) Copy the generated url in the yellow box
 
-![image](./source/images/middleman_server_readme.png)
+![image](./source/images/readme_image.png)
 
 5.) Paste and search the copied URL in a browser of your choice
 
