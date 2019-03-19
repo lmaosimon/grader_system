@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Something Short and Sweet</title>
+    <meta charset="utf-8" />
+  </head>
+  <body>
+    <div class="content">
+      <h1 class= "center_text">Sections</h1>
+    </div>
+    <table style="width:100%">
+          <tr>
+            <th>Semester</th>
+            <th>Course Number</th>
+            <th>Name</th>
+            <th># of Sections</th>
+          </tr>
+          <% data.sections.section.each do |s| %>
+            <tr>
+              <td><%= s.semester%></td>
+              <% if s.link == ""%>
+                <td><%= s.course_num %></td>
+              <% else %>
+                <td><a class="table_link" href= <%= s.link %>><%= s.course_num%></a></td>
+              <% end %>
+              <td ><%= s.name%></td>
+              <td class = "center_text"><%= s.num_sections%></td>
+            </tr>
+          <% end %>
+        </table>
+  </body>
+</html>
