@@ -1,0 +1,81 @@
+//Authors: Vannaroth Ngoc, Ben Brucoli, Enrique Rosen
+body {
+  background-color: #ddd;
+  color: #333;
+  font-family: sans-serif;
+}
+
+.center_text{
+  text-align: center;
+}
+.bold{
+  font-weight: bold;
+}
+.center_image {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+}
+
+div.heading_box{
+  text-align: center;
+  text-decoration: underline;
+  border-radius: 10px;
+  background: rgb(203, 204, 201);
+  padding-top: 1px;
+  width: 100%;
+  height: 100%;
+}
+
+
+div.content table, th, td {
+  border: 1px solid black;
+}
+
+div.content a:link{
+  color: #b00
+}
+
+div.content a:visited{
+  color: rgb(110, 110, 110)
+}
+
+div.nav a {
+  color: rgba(#000, 0.7);
+
+  &:focus,
+  &:hover {
+    color: rgba(#000, 0.6);
+  }
+}
+
+div.nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #b00;
+}
+div.nav li.nav  {
+  float: left;
+}
+div.nav li.nav a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 20px 24px;
+  text-decoration: none;
+}
+div.nav li.nav a:hover:not(.active) {
+  color: white;
+  background-color: #555;
+}
+
+#osu_logo{
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 35%;
+  overflow: hidden;
+}
