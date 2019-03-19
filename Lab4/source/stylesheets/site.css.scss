@@ -1,12 +1,19 @@
 body {
   background-color: #ddd;
   color: #333;
-  font-family: -apple-system, BlinkMacSystemFont, "Avenir Next", "Avenir",
-    "Segoe UI", "Lucida Grande", "Helvetica Neue", "Helvetica", "Fira Sans",
-    "Roboto", "Noto", "Droid Sans", "Cantarell", "Oxygen", "Ubuntu",
-    "Franklin Gothic Medium", "Century Gothic", "Liberation Sans", sans-serif;
-  padding: 18vh 1rem;
+  font-family: sans-serif;
+}
+
+.center_text{
   text-align: center;
+}
+
+#osu_logo{
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 35%;
+  overflow: hidden;
 }
 
 a {
@@ -24,23 +31,17 @@ ul {
   overflow: hidden;
   background-color: #b00;
 }
-li {
+li.nav  {
   float: left;
 }
-li a {
+li.nav a {
   display: block;
   color: white;
   text-align: center;
   padding: 20px 24px;
   text-decoration: none;
 }
-li a:hover:not(.active) {
+li.nav a:hover:not(.active) {
   color: white;
   background-color: #555;
-}
-
-
-.middleman-logo {
-  margin-bottom: 1rem;
-  width: 10rem;
 }
