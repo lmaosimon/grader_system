@@ -1,5 +1,5 @@
 body {
-  background-color: #fbc547;
+  background-color: #ddd;
   color: #333;
   font-family: -apple-system, BlinkMacSystemFont, "Avenir Next", "Avenir",
     "Segoe UI", "Lucida Grande", "Helvetica Neue", "Helvetica", "Fira Sans",
@@ -18,24 +18,25 @@ a {
   }
 }
 ul {
-  list-style-type: none:
+  list-style-type: none;
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #aaa;
+  background-color: #b00;
 }
 li {
   float: left;
 }
 li a {
   display: block;
-  color: white
+  color: white;
   text-align: center;
   padding: 20px 24px;
   text-decoration: none;
 }
 li a:hover:not(.active) {
-  background-color: #111;
+  color: white;
+  background-color: #555;
 }
 
 
