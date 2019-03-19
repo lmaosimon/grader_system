@@ -1,0 +1,34 @@
+<!---Author: Vannaroth Ngoc-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+  </head>
+  <body>
+    <div class="heading_box">
+      <h3 class= "center_text">Sections</h3>
+    </div>
+    <div class ="content">
+    <table style="width:100%">
+          <tr>
+            <th>Semester</th>
+            <th>Course Number</th>
+            <th>Name</th>
+            <th># of Sections</th>
+          </tr>
+          <% data.sections.section.each do |s| %>
+            <tr>
+              <td><%= s.semester%></td>
+              <% if s.link == ""%>
+                <td><%= s.course_num %></td>
+              <% else %>
+                <td><a href= <%= s.link %>><%= s.course_num%></a></td>
+              <% end %>
+              <td ><%= s.name%></td>
+              <td class = "center_text"><%= s.num_sections%></td>
+            </tr>
+          <% end %>
+        </table>
+        </div>
+  </body>
+</html>
