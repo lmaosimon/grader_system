@@ -30,18 +30,17 @@ function eventHandler(id)
 
 	if (currentlySelected.length >= 3)
 	{
-		evalSelected(currentlySelected);
-
-
-
 		
-		document.getElementById(currentlySelected[0].toString()).style.borderColor = "transparent";
-		document.getElementById(currentlySelected[1].toString()).style.borderColor = "transparent";
-		document.getElementById(currentlySelected[2].toString()).style.borderColor = "transparent";
+		document.getElementById(currentlySelected[0]).style.borderColor = "transparent";
+		document.getElementById(currentlySelected[1]).style.borderColor = "transparent";
+		document.getElementById(currentlySelected[2]).style.borderColor = "transparent";
+		
 
 		console.log(currentlySelected[0]);
 		console.log(currentlySelected[1]);
 		console.log(currentlySelected[2]);
+
+		evalSelected(currentlySelected);
 
 		currentlySelected = [];
 		aryLength = 0;
