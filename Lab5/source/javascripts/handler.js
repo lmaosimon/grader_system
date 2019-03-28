@@ -10,7 +10,8 @@ function eventHandler(id)
 	}
 	else
 	{
-		console.log("pushing: " + currentlySelected.push(id));
+		currentlySelected.push(id);
+		console.log (currentlySelected.length);
 	}
 	console.log (currentlySelected.length);
 	if (false);
