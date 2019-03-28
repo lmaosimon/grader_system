@@ -1,6 +1,6 @@
 currentlySelected = [];
 
-function EventHandler(id)
+function eventHandler(id)
 {
 	if (!currentlySelected.includes(id))
 	{
