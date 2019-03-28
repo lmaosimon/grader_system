@@ -34,17 +34,15 @@ function eventHandler(id)
 
 
 
-		//clear array and highlight
-		for (i = 0; i < currentlySelected.length; i++)
-		{
-			document.getElementById(currentlySelected[0]).style.borderColor = "transparent";
-		}
 		
+		document.getElementById(currentlySelected[0]).style.borderColor = "transparent";
+		document.getElementById(currentlySelected[1]).style.borderColor = "transparent";
+		document.getElementById(currentlySelected[2]).style.borderColor = "transparent";
 
 		console.log(currentlySelected[0]);
 		console.log(currentlySelected[1]);
 		console.log(currentlySelected[2]);
-		
+
 		currentlySelected = [];
 		aryLength = 0;
 	}
