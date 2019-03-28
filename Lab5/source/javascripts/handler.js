@@ -40,7 +40,7 @@ function eventHandler(id)
 		console.log(currentlySelected[1]);
 		console.log(currentlySelected[2]);
 
-		evalSelected(currentlySelected);
+		//evalSelected(currentlySelected);
 
 		currentlySelected = [];
 		aryLength = 0;
