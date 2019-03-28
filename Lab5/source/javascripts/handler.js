@@ -7,6 +7,7 @@ function eventHandler(id)
 	if (currentlySelected.includes(id))
 	{
 		currentlySelected.splice(currentlySelected.indexOf(id),1);
+		document.getElementById(id).style.border = "thick solid #0000FF";
 	}
 	else
 	{
