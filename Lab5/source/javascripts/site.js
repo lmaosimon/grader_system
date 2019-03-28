@@ -7,6 +7,7 @@ function moo (){
 }
 
 function eventListener (id){
+	console.log(id);
 	alert("test");
     document.getElementById("score").innerHTML = id;
    }
