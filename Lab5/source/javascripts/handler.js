@@ -12,7 +12,7 @@ function eventHandler(id)
 	else
 	{
 		currentlySelected.push(id);
-		document.getElementById(id).style.border = "thick solid #0000FF";
+		document.getElementById(id).style.border = "medium solid #0000FF";
 
 	}
 	console.log (currentlySelected.length);
@@ -31,6 +31,12 @@ function eventHandler(id)
 	if (currentlySelected.length >= 3)
 	{
 		//evalSelected(currentlySelected);
+		for (i = 0; i < currentlySelected.length; i++)
+		{
+			document.getElementById(currentlySelected[0]).style.borderColor = "transparent";
+		}
+		
+		
 		console.log(currentlySelected[0]);
 		console.log(currentlySelected[1]);
 		console.log(currentlySelected[2]);
