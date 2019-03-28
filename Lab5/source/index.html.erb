@@ -1,11 +1,12 @@
+
 <table>
   <%3.times do |i|%>
     <tr>
     <td>
-    <img class = "cards" id = "<%1*(i+1)%>" src = "images/mock_card.jpg">
-    <img class = "cards" id = "<%2*(i+1)%>" src = "images/mock_card.jpg">
-    <img class = "cards" id = "<%3*(i+1)%>" src = "images/mock_card.jpg">
-    <img class = "cards" id = "<%4*(i+1)%>" src = "images/mock_card.jpg">
+    <input type="image" src="images/mock_card.jpg" class = "cards" id = "<%=1*(i+1)%>" onclick = "eventListener($(this).attr('id'))"/>
+    <input type="image" src="images/mock_card.jpg" class = "cards" id = "<%=2*(i+1)%>" onclick = "eventListener($(this).attr('id'))"/>
+    <input type="image" src="images/mock_card.jpg" class = "cards" id = "<%=3*(i+1)%>" onclick = "eventListener($(this).attr('id'))"/>
+    <input type="image" src="images/mock_card.jpg" class = "cards" id = "<%=4*(i+1)%>" onclick = "eventListener($(this).attr('id'))"/>
     </td>
     </tr>
   <%end%>
