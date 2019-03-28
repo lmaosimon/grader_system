@@ -10,12 +10,14 @@ function eventHandler(id)
 	}
 	else
 	{
+		console.log("proper push");
 		currentlySelected.push(id);
 	}
 
-	if (currentlySelected.length == 3);
+	if (currentlySelected.length === 3);
 	{
 		//evalSelected(currentlySelected);
+		alert(currentlySelected.length);
 		alert(currentlySelected[0] + ", " + currentlySelected[1] + ", "+ currentlySelected[2]);
 		currentlySelected = [];
 	}
