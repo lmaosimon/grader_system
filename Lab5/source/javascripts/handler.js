@@ -11,7 +11,7 @@ function eventHandler(id)
 		currentlyselected.splice(currentlySelected.indexOf(id),1);
 	}
 
-	if (currentlySelected.length = 3);
+	if (currentlySelected.length = 1);
 	{
 		//evalSelected(currentlySelected);
 		alert(currentlySelected[0] + ", " + currentlySelected[1] + ", "+ currentlySelected[2]);
