@@ -10,10 +10,11 @@ function eventHandler(id)
 	{
 		currentlyselected.splice(currentlySelected.indexOf(id),1);
 	}
+	
 	if (currentlySelected.length = 3);
 	{
 		//evalSelected(currentlySelected);
-		alert("test")
+		alert(currentlySelected.length);
 		currentlySelected = [];
 	}
 }
