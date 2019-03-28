@@ -7,11 +7,12 @@ function eventHandler(id)
 	if (currentlySelected.includes(id))
 	{
 		currentlySelected.splice(currentlySelected.indexOf(id),1);
-		document.getElementById(id).style.border = "thick solid #0000FF";
+		document.getElementById(id).style.borderColor = "transparent";
 	}
 	else
 	{
 		currentlySelected.push(id);
+		document.getElementById(id).style.border = "thick solid #0000FF";
 
 	}
 	console.log (currentlySelected.length);
