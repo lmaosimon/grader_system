@@ -16,7 +16,7 @@ function eventHandler(id)
 	if (currentlySelected.length === 3);
 	{
 		//evalSelected(currentlySelected);
-		
+		console.log("length 3 detected");
 		currentlySelected = [];
 	}
 }
