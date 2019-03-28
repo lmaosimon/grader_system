@@ -8,6 +8,5 @@ function moo (){
 
 function eventListener (id){
 	console.log(id);
-	alert("test");
-    document.getElementById("score").innerHTML = "Score: " + id;
-   }
+	//kept seperate from event listener for testing purposes
+    eventHandler(id);
