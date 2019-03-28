@@ -14,11 +14,18 @@ function eventHandler(id)
 
 	}
 	console.log (currentlySelected.length);
+
+	//for some reason this has to be done
 	var aryLength = 0;
-	for (idd in currentlySelected)
+	for (var idd in currentlySelected)
 	{
-		if typeof(idd) == typeof(5);
+		if (typeof(idd) == typeof(5))
+		{
+			aryLength +=1;
+		}
 	}
+
+
 	if (if aryLength >= 3);
 	{
 		//evalSelected(currentlySelected);
@@ -26,6 +33,7 @@ function eventHandler(id)
 		console.log(currentlySelected[1]);
 		console.log(currentlySelected[2]);
 		currentlySelected = [];
+		aryLength = 0;
 	}
 }
 
