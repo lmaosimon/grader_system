@@ -2,23 +2,21 @@ currentlySelected = [];
 
 function eventHandler(id)
 {
-	console.log(id);
-	//if (currentlySelected.includes(id))
-	if (false)
+	console.log(typeof(id));
+
+	if (currentlySelected.includes(id))
 	{
 		currentlyselected.splice(currentlySelected.indexOf(id),1);
 	}
 	else
 	{
-		console.log("proper push");
-		currentlySelected.push(id);
+		console.log("pushing: " + currentlySelected.push(id));
 	}
-
+	if 
 	if (currentlySelected.length === 3);
 	{
 		//evalSelected(currentlySelected);
-		alert(currentlySelected.length);
-		alert(currentlySelected[0] + ", " + currentlySelected[1] + ", "+ currentlySelected[2]);
+		
 		currentlySelected = [];
 	}
 }
