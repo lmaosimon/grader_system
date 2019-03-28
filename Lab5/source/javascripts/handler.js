@@ -12,7 +12,7 @@ function eventHandler(id)
 	else
 	{
 		currentlySelected.push(id);
-		document.getElementById(id).style.border = "medium solid #0000FF";
+		document.getElementById(id).style.border = "thin solid #0000FF";
 
 	}
 	console.log (currentlySelected.length);
@@ -36,7 +36,7 @@ function eventHandler(id)
 			document.getElementById(currentlySelected[0]).style.borderColor = "transparent";
 		}
 		
-		
+
 		console.log(currentlySelected[0]);
 		console.log(currentlySelected[1]);
 		console.log(currentlySelected[2]);
