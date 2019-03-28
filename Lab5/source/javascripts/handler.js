@@ -2,6 +2,7 @@ currentlySelected = [];
 
 function eventHandler(id)
 {
+	console.log(id);
 	//if (currentlySelected.includes(id))
 	if (false)
 	{
