@@ -10,7 +10,7 @@ function eventHandler(id)
 	{
 		currentlyselected.splice(currentlySelected.indexOf(id),1);
 	}
-	if (currentlySelected = 3);
+	if (currentlySelected.length = 3);
 	{
 		//evalSelected(currentlySelected);
 		alert("test")
