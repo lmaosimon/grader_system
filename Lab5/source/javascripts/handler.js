@@ -15,18 +15,18 @@ function eventHandler(id)
 	}
 	console.log (currentlySelected.length);
 
-	//for some reason this has to be done
-	var aryLength = 0;
-	for (var idd in currentlySelected)
-	{
-		if (typeof(idd) == typeof(5))
-		{
-			aryLength +=1;
-		}
-	}
-	console.log (aryLength);
+	// //for some reason this has to be done
+	// var aryLength = 0;
+	// for (var idd in currentlySelected)
+	// {
+	// 	if (typeof(idd) == typeof(5))
+	// 	{
+	// 		aryLength +=1;
+	// 	}
+	// }
+	// console.log (aryLength);
 
-	if (aryLength >= 3)
+	if (currentlySelected.length >= 3)
 	{
 		//evalSelected(currentlySelected);
 		console.log(currentlySelected[0]);
