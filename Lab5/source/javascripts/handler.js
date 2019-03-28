@@ -12,7 +12,7 @@ function eventHandler(id)
 	{
 		console.log("pushing: " + currentlySelected.push(id));
 	}
-	if 
+	
 	if (currentlySelected.length === 3);
 	{
 		//evalSelected(currentlySelected);
