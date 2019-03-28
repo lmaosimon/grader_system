@@ -8,7 +8,10 @@ class Card{
     this.color = colors.toString();
     this.object = null;
    }
-  
+  get id()
+  {
+    return this.id;
+  }
 
   produce_object()
   {
