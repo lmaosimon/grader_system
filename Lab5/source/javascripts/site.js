@@ -9,4 +9,5 @@ function moo (){
 function eventListener (id){
 	console.log(id);
 	//kept seperate from event listener for testing purposes
-    EventHandler(id);
+    eventHandler(id);
+}
