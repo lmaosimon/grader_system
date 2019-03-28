@@ -12,8 +12,8 @@ function eventHandler(id)
 	{
 		console.log("pushing: " + currentlySelected.push(id));
 	}
-	
-	if (currentlySelected.length === 3);
+	console.log (currentlySelected.length);
+	if (false);
 	{
 		//evalSelected(currentlySelected);
 		console.log("length 3 detected");
@@ -28,7 +28,7 @@ function drawCards()
 		//draw
 	}
 }
-updateTime(time)
+function updateTime(time)
 {
 	//currently not displayed;
 }
