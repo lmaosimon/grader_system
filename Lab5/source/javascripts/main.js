@@ -158,7 +158,7 @@ function evalSelected(currentlySelected)
         //stores round time
         each_time.push(time);
     } 
-    
+
     else
     {
     	alert("not a match!");
@@ -175,7 +175,7 @@ function evalSelected(currentlySelected)
 }
 
 
-
+/*
 
 
 puts " "
@@ -209,3 +209,4 @@ else
 end
 end
 end
+*/
