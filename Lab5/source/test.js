@@ -13,5 +13,5 @@ document.getElementById("1").addEventListener("click", buttonPress(1));
        
        buttonPress(button_number)
        {
-            document.write("<h1>"+button_number+"</h1>");
+            alert(button_number + ": " + "test!");
        }
