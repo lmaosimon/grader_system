@@ -2,13 +2,14 @@ currentlySelected = [];
 
 function eventHandler(id)
 {
-	if (!currentlySelected.includes(id))
+	//if (currentlySelected.includes(id))
+	if (false)
 	{
-		currentlySelected.push(id);
+		currentlyselected.splice(currentlySelected.indexOf(id),1);
 	}
 	else
 	{
-		currentlyselected.splice(currentlySelected.indexOf(id),1);
+		currentlySelected.push(id);
 	}
 
 	if (currentlySelected.length == 3);
