@@ -30,7 +30,11 @@ function eventHandler(id)
 
 	if (currentlySelected.length >= 3)
 	{
-		//evalSelected(currentlySelected);
+		evalSelected(currentlySelected);
+
+
+
+		//clear array and highlight
 		for (i = 0; i < currentlySelected.length; i++)
 		{
 			document.getElementById(currentlySelected[0]).style.borderColor = "transparent";
@@ -40,6 +44,7 @@ function eventHandler(id)
 		console.log(currentlySelected[0]);
 		console.log(currentlySelected[1]);
 		console.log(currentlySelected[2]);
+		
 		currentlySelected = [];
 		aryLength = 0;
 	}
