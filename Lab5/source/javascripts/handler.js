@@ -11,13 +11,20 @@ function eventHandler(id)
 	else
 	{
 		currentlySelected.push(id);
-		console.log (currentlySelected.length);
+
 	}
 	console.log (currentlySelected.length);
-	if (false);
+	var aryLength = 0;
+	for (idd in currentlySelected)
+	{
+		if typeof(idd) == typeof(5);
+	}
+	if (if aryLength >= 3);
 	{
 		//evalSelected(currentlySelected);
-		console.log("length 3 detected");
+		console.log(currentlySelected[0]);
+		console.log(currentlySelected[1]);
+		console.log(currentlySelected[2]);
 		currentlySelected = [];
 	}
 }
