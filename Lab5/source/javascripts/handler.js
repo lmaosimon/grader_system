@@ -6,7 +6,7 @@ function eventHandler(id)
 
 	if (currentlySelected.includes(id))
 	{
-		currentlyselected.splice(currentlySelected.indexOf(id),1);
+		currentlySelected.splice(currentlySelected.indexOf(id),1);
 	}
 	else
 	{
@@ -24,7 +24,7 @@ function eventHandler(id)
 			aryLength +=1;
 		}
 	}
-
+	console.log (aryLength);
 
 	if (aryLength >= 3)
 	{
