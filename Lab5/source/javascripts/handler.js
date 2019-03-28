@@ -26,7 +26,7 @@ function eventHandler(id)
 	}
 
 
-	if (if aryLength >= 3);
+	if (if aryLength >= 3)
 	{
 		//evalSelected(currentlySelected);
 		console.log(currentlySelected[0]);
