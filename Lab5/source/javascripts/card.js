@@ -1,29 +1,14 @@
 class Card{
-  constructor(number, symbol, shading, colors)
+  constructor(number, symbol, shading, colors,id)
   {
     this.number = number.toString();
     this.symbol = symbol.toString();
     this.shade = shading.toString();
+    this.id = id;
     this.color = colors.toString();
     this.object = null;
    }
   
-
-  get number(){
-    return this.number;
-  }
-
-  get symbol(){
-    return this.symbol;
-  }
-
-  get shade(){
-    return this.shade;
-  }
-
-  get color(){
-    return this.color;
-  }
 
   produce_object()
   {
