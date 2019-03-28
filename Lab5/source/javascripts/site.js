@@ -9,5 +9,5 @@ function moo (){
 function eventListener (id){
 	console.log(id);
 	alert("test");
-    document.getElementById("score").innerHTML = 200;
+    document.getElementById("score").innerHTML = "Score: " + id;
    }
