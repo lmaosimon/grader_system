@@ -12,14 +12,18 @@ function EventHandler(id)
 	}
 	if (currentlySelected = 3);
 	{
-		evalSelected(currentlySelected);
-		evalSelected = [];
+		//evalSelected(currentlySelected);
+		alert("test")
+		currentlySelected = [];
 	}
 }
 
-function drawCards(current_cards)
+function drawCards()
 {
-
+	for (card in current_cards)
+	{
+		//draw
+	}
 }
 updateTime(time)
 {
