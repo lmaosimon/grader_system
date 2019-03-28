@@ -70,7 +70,7 @@ class Card{
   }
 
   //looks at an array of cards and determines if there is a set among them
-  set_available(cards_array){
+  static set_available(cards_array){
     var possible_set = false;
     for (var i = 0; i < cards_array.length; i++){
       if (cards_array[i] != ""){
