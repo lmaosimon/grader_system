@@ -4,10 +4,10 @@ function moo (){
     i++;
     $("#score").html("Score: " + i);
     $("#match-btn").notify("It's a match!",{className:'success', position:"right", autoHideDelay:1500});
-
-    var table = window.getElementById("table");
+    
+    var table = document.getElementById("table1");
     console.log(table.id);
-    window.removeChild(table);
+    document.removeChild(table);
     
 }
 
