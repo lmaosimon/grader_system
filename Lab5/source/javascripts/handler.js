@@ -54,6 +54,7 @@ function drawCards()
 		//draw
 	}
 }
+
 function updateTime(time)
 {
 	//currently not displayed;
