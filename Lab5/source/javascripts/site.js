@@ -6,8 +6,9 @@ function moo (){
     $("#match-btn").notify("It's a match!",{className:'success', position:"right", autoHideDelay:1500});
 
     var table = document.getElementById("table");
-    document.removeChild(table);
     console.log(table.id);
+    document.removeChild(table);
+    
 }
 
 function eventListener (id){
