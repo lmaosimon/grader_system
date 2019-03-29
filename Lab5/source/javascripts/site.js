@@ -4,7 +4,7 @@ function moo (){
     i++;
     $("#score").html("Score: " + i);
     $("#match-btn").notify("It's a match!",{className:'success', position:"right", autoHideDelay:1500});
-    var table = Document..getElementById("table");
+    var table = Document.getElementById("table");
     Document.removeChild(table);
 
 }
