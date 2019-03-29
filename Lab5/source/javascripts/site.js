@@ -7,8 +7,7 @@ function moo (){
     
     var table = document.getElementById("table1");
     console.log(table.id);
-    document.removeChild(table);
-    
+    table.remove();    
 }
 
 function eventListener (id){
