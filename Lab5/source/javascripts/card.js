@@ -9,6 +9,10 @@ class Card{
     this.object = null;
    }
 
+   getId()
+   {
+    return this.id;
+   }
   produce_object()
   {
 	    switch (this.symbol) {
