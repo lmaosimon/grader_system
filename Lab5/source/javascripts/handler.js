@@ -58,21 +58,25 @@ function drawCards()
 	*/
 	clearTable();
 
-	var cardTable = document.getElementById("tableDiv");
+	var element = document.createElement("table");
+	var currentNode = document.getElementById("tableDiv");;
+	var temp;
 
-	var el = document.createElement("table");
-	el.id = "cardTable";
+	element.id = "cardTable";
 
-	cardTable.appendChild(el);
+	currentNode.appendChild(element);
 
-	el2 = document.createElement("tbody");
-	var tBody = el.appendChild(el2);
+	element = document.createElement("tbody");
+	temp  = currentNode.appendChild(element);
+	currentNode = temp;
 	//puts cards in table, 4 in a row
+	element = document.createElement("tr");
+	temp  = currentNode.appendChild(element);
+	currentNode = temp;
 
-	el = document.createElement("tr");
-	el2 = tBody.appendChild(el);
-	el = document.createElement("td");
-	el2 = el.appendChild(el);
+	element = document.createElement("td");
+	temp  = currentNode.appendChild(element);
+	currentNode = temp;
 
 
 	el2.insertAdjacentHTML('beforeend','<input type="image" src="images/mock_card.jpg" class = "cards" id = "' + 0 + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
