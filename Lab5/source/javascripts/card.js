@@ -66,7 +66,7 @@ class Card{
     for (var i = 0; i < cards_array.length; i++){
 
       if (cards_array[i] != ""){
-        console.log(typeof(card_array[i]));
+        console.log(typeof(cards_array[i]));
         for (var k = 0; k < cards_array.length; k++){
 
           if (cards_array[k] != ""){
