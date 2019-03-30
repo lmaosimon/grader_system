@@ -55,22 +55,25 @@ function cardHandler(id)
 		var firstCard;
 		var secondCard;
 		var thirdCard;
+
+
 		for (i = 0; i < current_cards.length; i++)
 		{
-			if (current_cards[i].id == currentlySelected[0])
+			if (current_cards[i].getId() == currentlySelected[0])
 			{
 				
 				firstCard = current_cards[i];
 			}
-			else if (current_cards[i].id == currentlySelected[1])
+			else if (current_cards[i].getId() == currentlySelected[1])
 			{
 				secondCard = current_cards[i];
 			}
-			else if (current_cards[i].id == currentlySelected[2])
+			else if (current_cards[i].getId() == currentlySelected[2])
 			{
 				thirdCard = current_cards[i];
 			}
 		}
+
 		alert(currentlySelected[0] + " " + currentlySelected[1] + " " + currentlySelected[2]);
 		alert(firstCard.id + " " + secondCard.id + " " + thirdCard.id);
 		//evalSelected(currentlySelected);
