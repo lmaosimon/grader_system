@@ -14,18 +14,9 @@ function gameStart (){
     el.remove();
 	init();
     */
-    var id = 1;
-	numbers.forEach(function(number) {
-  		symbols.forEach(function(symbol) {
-    		shading.forEach(function(shade) {
-      			colors.forEach(function(color) {
-          			console.log (id + ": " + color + ", " + symbol + ", " + shade + ", " + number);id += 1;
-      			});
-    		});
- 		});
-	});
+  
 
-    //drawCards();
+    drawCards();
 }
 
 function eventListener (id){
