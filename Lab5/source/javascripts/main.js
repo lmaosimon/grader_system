@@ -61,6 +61,7 @@ function init()
 
 function matchPossible()
 {
+	currentlySelected = [];
 	 new_cards = Card.set_available(current_cards)
 	  if (new_cards)
 	  {

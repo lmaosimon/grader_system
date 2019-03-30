@@ -50,11 +50,11 @@ class Card{
   isSet(card_b, card_c){
     var isSet = true
     //assume it's a set until proven otherwise
-    isSet &= ((this.number == card_b.number && card_b.number == card_c.number) || (this.number != card_b.number && card_b.number != card_c.number && this.number != card_c.number))
-    isSet &= ((this.symbol == card_b.symbol && card_b.symbol == card_c.symbol) || (this.symbol != card_b.symbol && card_b.symbol != card_c.symbol && this.symbol != card_c.symbol))
-    isSet &= ((this.shade == card_b.shade && card_b.shade == card_c.shade) || (this.shade != card_b.shade && card_b.shade != card_c.shade && this.shade != card_c.shade))
-    isSet &= ((this.color == card_b.color && card_b.color == card_c.color) || (this.color != card_b.color && card_b.color != card_c.color && this.color != card_c.color))
-    return isSet
+    isSet &= ((this.number == card_b.number && card_b.number == card_c.number) || (this.number != card_b.number && card_b.number != card_c.number && this.number != card_c.number));
+    isSet &= ((this.symbol == card_b.symbol && card_b.symbol == card_c.symbol) || (this.symbol != card_b.symbol && card_b.symbol != card_c.symbol && this.symbol != card_c.symbol));
+    isSet &= ((this.shade == card_b.shade && card_b.shade == card_c.shade) || (this.shade != card_b.shade && card_b.shade != card_c.shade && this.shade != card_c.shade));
+    isSet &= ((this.color == card_b.color && card_b.color == card_c.color) || (this.color != card_b.color && card_b.color != card_c.color && this.color != card_c.color));
+    return (isSet == 1);
   }
 
   //looks at an array of cards and determines if there is a set among them
