@@ -26,6 +26,7 @@ function init()
     		shading.forEach(function(shade) {
       			colors.forEach(function(color) {
           			deck.push(new Card(number,symbol,shade,color,id));
+          			id += 1;
       			});
     		});
  		});
@@ -39,6 +40,7 @@ function init()
 	  	current_cards.push(rs);
 	 }
 	 console.log(current_cards.length);
+
 	 drawCards();
 }
 
