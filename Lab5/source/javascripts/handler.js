@@ -69,14 +69,6 @@ function drawCards()
 	temp  = currentNode.appendChild(element);
 	currentNode = temp;
 	var tBody = temp;
-	//puts cards in table, 4 in a row
-	element = document.createElement("tr");
-	temp  = currentNode.appendChild(element);
-	currentNode = temp;
-
-	element = document.createElement("td");
-	temp  = currentNode.appendChild(element);
-	currentNode = temp;
 
 
 	
@@ -92,7 +84,7 @@ function drawCards()
 			temp  = currentNode.appendChild(element);
 			currentNode = temp;
 		}
-		currentNode.insertAdjacentHTML('beforeend','<input type="image" src="images/ + ' + (i+1) + '.jpg" class = "cards" id = "' + (i+1) + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
+		currentNode.insertAdjacentHTML('beforeend','<input type="image" src="images/' + (i+1) + '.jpg" class = "cards" id = "' + (i+1) + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
 	}
 
 
