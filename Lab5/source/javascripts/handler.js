@@ -74,16 +74,16 @@ function cardHandler(id)
 			}
 		}
 
-		alert(currentlySelected[0] + " " + currentlySelected[1] + " " + currentlySelected[2]);
-		alert(typeof(firstCard));
-		alert(firstCard.id + " " + secondCard.id + " " + thirdCard.id);
+
+		alert(firstCard.isSet(secondCard,thirdCard));
+
 		//evalSelected(currentlySelected);
-		// alert(currentlySelected[0].isSet(currentlySelected[1],currentlySelected[2]));
 
 		currentlySelected = [];
 	}
 
 }
+
 function drawCards()
 {
 	/*
