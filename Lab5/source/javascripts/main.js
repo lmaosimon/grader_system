@@ -63,11 +63,11 @@ function matchPossible()
 	    }
 	    else
 	    {
-	    	addCardsToHand();
-      		
+	    	//addCardsToHand();
+      		removeCardsFromHand(current_cards[0],current_cards[1],current_cards[2])
     	}
 	  }
-	  alert(current_cards.length);
+	  
 }
 
 function addCardsToHand(){
@@ -110,7 +110,7 @@ function removeCardsFromHand(first,second,third){
 
           	var thirdLoc = current_cards.indexOf(third);
           	current_cards.splice(thirdLoc,1);
-
+          	drawCards();
 
 }
 function evalSelected(currentlySelected)
