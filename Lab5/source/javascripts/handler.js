@@ -79,21 +79,22 @@ function drawCards()
 	currentNode = temp;
 
 
-	el2.insertAdjacentHTML('beforeend','<input type="image" src="images/mock_card.jpg" class = "cards" id = "' + 0 + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
-	for (i = 0; i < current_cards.length; i++)
+	
+
+	for (i = 0; i < 4; i++)
 	{
-		if(i % 4 == 0)
-		{
-			if (i != 0)
-			{
-				cardTable.insertAdjacentHTML('beforeend','</td></tr>');
-			}
-			cardTable.insertAdjacentHTML('beforeend','<tr><td>');
-			//cardTable.insertAdjacentHTML('beforeend','<!-- mod4: ' + i + ' -->');
-		}
-		//cardTable.insertAdjacentHTML('beforeend','<input type="image" src="images/mock_card.jpg" class = "cards" id = "' + i + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
-		//cardTable.insertAdjacentHTML('beforeend','<!-- test: ' + i + ' -->');
-		
+		// if(i % 4 == 0)
+		// {
+		// 	if (i != 0)
+		// 	{
+		// 		cardTable.insertAdjacentHTML('beforeend','</td></tr>');
+		// 	}
+		// 	cardTable.insertAdjacentHTML('beforeend','<tr><td>');
+		// 	//cardTable.insertAdjacentHTML('beforeend','<!-- mod4: ' + i + ' -->');
+		// }
+		// //cardTable.insertAdjacentHTML('beforeend','<input type="image" src="images/mock_card.jpg" class = "cards" id = "' + i + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
+		// //cardTable.insertAdjacentHTML('beforeend','<!-- test: ' + i + ' -->');
+		currentNode.insertAdjacentHTML('beforeend','<input type="image" src="images/mock_card.jpg" class = "cards" id = "' + i + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
 	}
 
 
