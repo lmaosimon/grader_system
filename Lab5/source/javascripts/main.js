@@ -63,8 +63,8 @@ function matchPossible()
 	    }
 	    else
 	    {
-	    	//addCardsToHand();
-      		removeCardsFromHand(current_cards[0],current_cards[1],current_cards[2])
+	    	addCardsToHand();
+      		
     	}
 	  }
 	  
