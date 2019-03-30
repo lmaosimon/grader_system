@@ -12,10 +12,11 @@ function gameStart (){
     
     var el = document.getElementById('start-btn');
     el.remove();
-	init();
+	//init();
     
   
 
+	clearTable();
     drawCards();
 }
 
