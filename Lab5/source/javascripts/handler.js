@@ -52,32 +52,10 @@ function cardHandler(id)
 
 
 		//gets card from card id
-		var firstCard;
-		var secondCard;
-		var thirdCard;
-
-
-		for (i = 0; i < current_cards.length; i++)
-		{
-			if (current_cards[i][0].id == currentlySelected[0])
-			{
-				
-				firstCard = current_cards[i][0];
-			}
-			else if (current_cards[i][0].id == currentlySelected[1])
-			{
-				secondCard = current_cards[i][0];
-			}
-			else if (current_cards[i][0].id == currentlySelected[2])
-			{
-				thirdCard = current_cards[i][0];
-			}
-		}
-
 		
-		alert(firstCard.isSet(secondCard,thirdCard));
 
-		//evalSelected(currentlySelected);
+
+		evalSelected(currentlySelected);
 
 		currentlySelected = [];
 	}
