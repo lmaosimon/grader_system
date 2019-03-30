@@ -56,7 +56,6 @@ function drawCards()
 	}
 
 	*/
-	clearTable();
 
 	var element = document.createElement("table");
 	var currentNode = document.getElementById("tableDiv");;
