@@ -17,7 +17,7 @@ function gameStart (){
   
 
 	clearTable();
-    drawCards();
+    //drawCards();
 }
 
 function eventListener (id){
