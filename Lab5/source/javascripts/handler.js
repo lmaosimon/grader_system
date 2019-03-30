@@ -107,17 +107,18 @@ function drawCards()
 }
 function clearTable()
 {
+	document.getElementById("tableDiv").innerHTML = "";
 
-    var table = document.getElementById("cardTable");
-    console.log(table.id);
-    if (table != null)
-    {
-    	table.remove(); 
-    }
-    else
-    {
-    	drawCards();
-    }
+    // var table = document.getElementById("cardTable");
+    // console.log(table.id);
+    // if (table != null)
+    // {
+    // 	table.remove(); 
+    // }
+    // else
+    // {
+    // 	drawCards();
+    // }
 }
 function updateTime(time)
 {
