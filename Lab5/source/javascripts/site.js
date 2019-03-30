@@ -1,6 +1,6 @@
 i = 0;
 
-function moo (){
+function gameStart (){
 
 
     i++;
@@ -9,9 +9,16 @@ function moo (){
     $("#match-btn").notify("It's a match!",{className:'success', position:"right", autoHideDelay:1500});
     */
 
+    /*
     var el = document.getElementById('start-btn');
     el.remove();
+	init();
+    */
+
+
+    
     drawCards();
+    
 }
 
 function eventListener (id){
