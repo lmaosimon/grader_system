@@ -13,12 +13,12 @@ function gameStarter(){
     el.remove();
 
 
-	//init();
+	init();
 
 	//temp
 	/*
 	currentlySelected = [];
-	clearTable();
+	
     drawCards();
     */
 }
