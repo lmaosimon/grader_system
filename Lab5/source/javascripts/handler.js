@@ -81,7 +81,7 @@ function drawCards()
 
 	
 
-	for (i = 0; i < 12; i++)
+	for (i = 0; i < current_cards.length; i++)
 	{
 		if (i % 4 == 0)
 		{
