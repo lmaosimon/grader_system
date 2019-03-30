@@ -1,3 +1,15 @@
+
+
+
+
+/*
+* Model
+*/
+
+
+
+
+
 var load_data = null;
 var new_game = true;
 var numbers = [1, 2, 3];
@@ -64,7 +76,6 @@ function matchPossible()
 	    else
 	    {
 	    	addCardsToHand();
-      		
     	}
 	  }
 	  
