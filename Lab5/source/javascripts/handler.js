@@ -62,11 +62,11 @@ function cardHandler(id)
 				
 				firstCard = current_cards[i];
 			}
-			if (current_cards[i].id == currentlySelected[1])
+			else if (current_cards[i].id == currentlySelected[1])
 			{
 				secondCard = current_cards[i];
 			}
-			if (current_cards[i].id == currentlySelected[2])
+			else if (current_cards[i].id == currentlySelected[2])
 			{
 				thirdCard = current_cards[i];
 			}
