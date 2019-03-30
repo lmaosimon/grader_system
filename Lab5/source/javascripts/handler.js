@@ -1,3 +1,13 @@
+
+
+
+
+
+/*
+* Model
+*/
+
+
 currentlySelected = [];
 
 function cardHandler(id)
@@ -95,6 +105,14 @@ function drawCards()
 	// cardTable.insertAdjacentHTML('beforeend',"</tbody>");
 	// cardTable.insertAdjacentHTML('beforeend','</table>');
 	
+}
+function setGameStartHTML()
+{
+	var el = document.getElementById('start-btn');
+    el.remove();
+    el = document.getElementsByTagName('body')[0];
+    el.insertAdjacentHTML('beforeend', '<button id = "no-match-btn" onclick = "eventListener($(this).attr(\'id\'))">No Possible Matches</button>');
+    updateScore(0);
 }
 function clearTable()
 {
