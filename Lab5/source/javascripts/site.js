@@ -16,17 +16,7 @@ function gameStart (){
     */
     
 
-    if (i == 1)
-    {
-    	drawCards();
-    }
-    else
-    {
-    	clearTable();
-    }
-    
-    
-    i = 1;
+    drawCards();
 }
 
 function eventListener (id){
