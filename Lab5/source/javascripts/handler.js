@@ -81,7 +81,7 @@ function drawCards()
 		console.log(i);
 		
 	}
-	
+	console.log("end");
 	cardTable.insertAdjacentHTML('beforeend','</td></tr>');
 	//end html table
 	cardTable.insertAdjacentHTML('beforeend',"</tbody>");
