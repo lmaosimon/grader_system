@@ -26,6 +26,10 @@ function eventListener (id){
 	{
 		gameStarter();
 	}
+	else if (id == "no-match-btn")
+	{
+		matchPossible()
+	}
 	else
 	{
 		cardHandler(parseInt(id));
