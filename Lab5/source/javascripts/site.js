@@ -16,9 +16,11 @@ function gameStarter(){
 	//init();
 
 	//temp
+	/*
 	currentlySelected = [];
 	clearTable();
     drawCards();
+    */
 }
 
 function eventListener (id){

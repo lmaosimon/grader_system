@@ -84,7 +84,7 @@ function drawCards()
 			temp  = currentNode.appendChild(element);
 			currentNode = temp;
 		}
-		currentNode.insertAdjacentHTML('beforeend','<input type="image" src="images/' + (i+1) + '.jpg" class = "cards" id = "' + (i+1) + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
+		currentNode.insertAdjacentHTML('beforeend','<input type="image" src="images/' + current_cards[i].getId() + '.jpg" class = "cards" id = "' + current_cards[i].getId() + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
 	}
 
 
