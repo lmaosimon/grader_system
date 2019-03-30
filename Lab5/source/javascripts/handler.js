@@ -74,7 +74,7 @@ function cardHandler(id)
 			}
 		}
 
-
+		
 		alert(firstCard.isSet(secondCard,thirdCard));
 
 		//evalSelected(currentlySelected);
