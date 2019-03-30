@@ -59,31 +59,45 @@ class Card{
 
   //looks at an array of cards and determines if there is a set among them
   static set_available(cards_array){
-  //   var possible_set = false;
-  //   for (var i = 0; i < cards_array.length; i++){
-  //     if (cards_array[i] != ""){
-  //       for (var k = 0; k < cards_array.length; k++){
-  //         if (cards_array[k] != ""){
-  //           if (k != i){
-  //             for (var m = 0; m < cards_array.length; m++){
-  //               if (cards_array[m] != ""){
-  //                 if (m != k && m != i) {
-  //                   if (!(cards_array[i] == null) && !(cards_array[k] == null) && !(cards_array[m] == null)){
-  //                     if (cards_array[i].isSet(cards_array[k], cards_array[m])) {
-  //                       possible_set = true
-  //                       return possible_set
-  //                     }
-  //                   }
-  //                 }
-  //               }
-  //             }
-  //           }
-  //         }
-  //       }
-  //     }
-  //   }
-  //   return possible_set
-    return false;
+
+    var possible_set = false;
+
+
+    for (var i = 0; i < cards_array.length; i++){
+
+      if (cards_array[i] != ""){
+        console.log(typeof(card_array[i]));
+        for (var k = 0; k < cards_array.length; k++){
+
+          if (cards_array[k] != ""){
+
+            if (k != i){
+
+              for (var m = 0; m < cards_array.length; m++){
+
+                if (cards_array[m] != ""){
+
+                  if (m != k && m != i) {
+
+                    if (!(cards_array[i] == null) && !(cards_array[k] == null) && !(cards_array[m] == null)){
+
+                      if (cards_array[i].isSet(cards_array[k], cards_array[m])) {
+
+                        possible_set = true
+                        return possible_set
+
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    return possible_set
+    
    }
 
 }
