@@ -56,8 +56,34 @@ function drawCards()
 	}
 
 	*/
-	var el = document.getElementById("tableDiv")
-	el.insertAdjacentHTML('beforeend','<p>Hello World!</p>');
+	clearTable();
+
+	var cardTable = document.getElementById("cardTable");
+
+
+	cardTable.insertAdjacentHTML("<table id = \"cardTable\">");
+	cardTable.insertAdjacentHTML("<tbody>");
+	//puts cards in table, 4 in a row
+	for (i = 0; i < current_cards.length; i++)
+	{
+		if(i % 4 == 0)
+		{
+			if (i != 0)
+			{
+				cardTable.insertAdjacentHTML('beforeend','</td></tr>');
+			}
+			cardTable.insertAdjacentHTML('beforeend','<tr><td>');
+
+		}
+		cardTable.insertAdjacentHTML('beforeend','<input type="image" src="images/mock_card.jpg" class = "cards" id = "' + i + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
+		
+	}
+	
+	cardTable.insertAdjacentHTML('beforeend','</td></tr>');
+	//end html table
+	cardTable.insertAdjacentHTML("</tbody>");
+	cardTable.insertAdjacentHTML('beforeend','</table>');
+	
 }
 function clearTable()
 {
