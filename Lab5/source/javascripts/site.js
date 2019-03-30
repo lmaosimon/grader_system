@@ -23,7 +23,7 @@ function gameStart (){
 			{
 				for (var color in colors)
 				{
-					console.log (id + ": " + color + ", " + symbol.value + ", " + shade.value + ", " + number.value + ", ");
+					console.log (id + ": " + color + ", " + symbol + ", " + shade + ", " + number);
 					
 					deck.push(new Card(number,symbol,shade,color,id));
 					id += 1;
