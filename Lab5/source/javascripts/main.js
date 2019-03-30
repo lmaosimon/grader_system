@@ -78,7 +78,7 @@ function addCardsToHand(){
           	{
           		num_cards += 1;
 	          	var randCard = Math.floor(Math.random() * Math.floor(deck.length));
-		      	current_cards[num_cards - 1] = deck.splice(randCard,1)[0];	
+		      	current_cards.push(deck.splice(randCard,1)[0]);	
           	}
 	      	
 
@@ -86,14 +86,14 @@ function addCardsToHand(){
           	{
           		num_cards += 1;
 	          	var randCard = Math.floor(Math.random() * Math.floor(deck.length));
-		      	current_cards[num_cards - 1] = deck.splice(randCard,1)[0];	
+		      	current_cards.push(deck.splice(randCard,1)[0]);	
           	}
 
 	      	if (deck.length > 0)
           	{
           		num_cards += 1;
 	          	var randCard = Math.floor(Math.random() * Math.floor(deck.length));
-		      	current_cards[num_cards - 1] = deck.splice(randCard,1)[0];	
+		      	current_cards.push(deck.splice(randCard,1)[0]);	
           	}
 }
 
