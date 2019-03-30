@@ -9,18 +9,27 @@ function gameStart (){
     $("#match-btn").notify("It's a match!",{className:'success', position:"right", autoHideDelay:1500});
     */
 
-    /*
+    
     var el = document.getElementById('start-btn');
     el.remove();
 	init();
-    */
+    
   
 
     drawCards();
 }
 
 function eventListener (id){
-	//console.log(id);
-	//kept seperate from event listener for testing purposes
-    eventHandler(parseInt(id));
+	if (id == "start-btn")
+	{
+		gameStart();
+	}
+	else
+	{
+		cardHandler(parseInt(id));
+	}
+    
 }
+
+
+
