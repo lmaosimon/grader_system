@@ -51,6 +51,7 @@ function cardHandler(id)
 		console.log(currentlySelected[2]);
 
 		//evalSelected(currentlySelected);
+		alert(currentlySelected[0].isSet(currentlySelected[1],currentlySelected[2]));
 
 		currentlySelected = [];
 	}
