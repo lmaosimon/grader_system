@@ -52,7 +52,7 @@ function cardHandler(id)
 
 		for (i = 0; i < current_cards.length; i++)
 		{
-			if (current_cards[i] == currentlySelected[0])
+			if (current_cards[i].id == currentlySelected[0])
 			{
 				console.log(typeof(current_cards[i]));
 				console.log(current_cards[i]);
