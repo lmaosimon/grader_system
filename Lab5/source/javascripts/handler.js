@@ -68,6 +68,7 @@ function drawCards()
 	element = document.createElement("tbody");
 	temp  = currentNode.appendChild(element);
 	currentNode = temp;
+	var tBody = temp;
 	//puts cards in table, 4 in a row
 	element = document.createElement("tr");
 	temp  = currentNode.appendChild(element);
@@ -84,7 +85,7 @@ function drawCards()
 		if (i % 4 == 0)
 		{
 			element = document.createElement("tr");
-			temp  = currentNode.appendChild(element);
+			temp  = tBody.appendChild(element);
 			currentNode = temp;
 
 			element = document.createElement("td");
