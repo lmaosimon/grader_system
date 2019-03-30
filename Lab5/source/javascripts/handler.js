@@ -74,7 +74,7 @@ function drawCards()
 				cardTable.insertAdjacentHTML('beforeend','</td></tr>');
 			}
 			cardTable.insertAdjacentHTML('beforeend','<tr><td>');
-
+			cardTable.insertAdjacentHTML('beforeend','<!-- mod4: ' + i + ' -->');
 		}
 		//cardTable.insertAdjacentHTML('beforeend','<input type="image" src="images/mock_card.jpg" class = "cards" id = "' + i + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
 		cardTable.insertAdjacentHTML('beforeend','<!-- test: ' + i + ' -->');
