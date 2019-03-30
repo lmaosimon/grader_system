@@ -12,7 +12,7 @@ function gameStarter(){
     var el = document.getElementById('start-btn');
     el.remove();
     el = document.getElementsByTagName('body')[0];
-    el.insertAdjacentHTML('afterbegin', '<button id = "no-match-btn" onclick = "eventListener($(this).attr(\'id\'))">No Possible Matches</button>');
+    el.insertAdjacentHTML('beforeend', '<button id = "no-match-btn" onclick = "eventListener($(this).attr(\'id\'))">No Possible Matches</button>');
     
 
 	init();
