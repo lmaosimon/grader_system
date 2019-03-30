@@ -64,7 +64,7 @@ function drawCards()
 
 	cardTable.insertAdjacentHTML('beforeend',"<tbody>");
 	//puts cards in table, 4 in a row
-	console.log(current_cards.length);
+
 	for (i = 0; i < current_cards.length; i++)
 	{
 		if(i % 4 == 0)
@@ -78,6 +78,7 @@ function drawCards()
 		}
 		//cardTable.insertAdjacentHTML('beforeend','<input type="image" src="images/mock_card.jpg" class = "cards" id = "' + i + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
 		//cardTable.insertAdjacentHTML('<!-- test: ' + i + ' -->');
+		console.log(i);
 		
 	}
 	
