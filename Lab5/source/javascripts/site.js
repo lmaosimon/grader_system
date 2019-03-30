@@ -14,11 +14,19 @@ function gameStart (){
     el.remove();
 	init();
     */
-
-
     
-    drawCards();
+
+    if (i == 1)
+    {
+    	drawCards();
+    }
+    else
+    {
+    	clearTable();
+    }
     
+    
+    i = 1;
 }
 
 function eventListener (id){
