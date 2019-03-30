@@ -31,9 +31,9 @@ function cardHandler(id)
 	if (currentlySelected.length >= 3)
 	{
 		
-		document.getElementById(currentlySelected[0]).style.borderColor = "transparent";
-		document.getElementById(currentlySelected[1]).style.borderColor = "transparent";
-		document.getElementById(currentlySelected[2]).style.borderColor = "transparent";
+		document.getElementById(currentlySelected[0]).style.borderColor = "black";
+		document.getElementById(currentlySelected[1]).style.borderColor = "black";
+		document.getElementById(currentlySelected[2]).style.borderColor = "black";
 		
 
 		console.log(currentlySelected[0]);
