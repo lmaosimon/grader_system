@@ -66,13 +66,16 @@ function matchPossible()
 	  if (new_cards)
 	  {
 	  	new_cards = false;
-	    alert("There is a match, look harder.")
+	    alert("There is a match, look harder. -1 point");
+	    point_counter -= 1;
+	    updateScore(point_counter);
 	  }
 	  else
 	  {
 	    if (deck.length<= 0)
 	    {
 	      	alert("No More Matches and no more cards in the deck, Game Over!");
+
 	    }
 	    else
 	    {
@@ -179,7 +182,7 @@ function evalSelected(currentlySelected)
 
   if ( first.isSet(second, third) )
   {
-  		alert("match!");
+  		alert("match! +1 point");
         point_counter += 1;
         removeCardsFromHand(first,second,third);
 
@@ -192,7 +195,7 @@ function evalSelected(currentlySelected)
     } 
     else
     {
-    	alert("not a match!");
+    	alert("not a match! -1 point");
     	point_counter -= 1;
     	
     }
