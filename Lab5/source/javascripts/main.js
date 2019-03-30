@@ -95,6 +95,7 @@ function addCardsToHand(){
 	          	var randCard = Math.floor(Math.random() * Math.floor(deck.length));
 		      	current_cards.push(deck.splice(randCard,1)[0]);	
           	}
+          	drawCards();
 }
 
 function removeCardsFromHand(first,second,third){
