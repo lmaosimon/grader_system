@@ -58,12 +58,12 @@ function drawCards()
 	*/
 	clearTable();
 
-	var cardTable = document.getElementById("tableDiv");
+	var cardTable = document.getElementById('beforeend',"tableDiv");
 
 
-	cardTable.insertAdjacentHTML("<table id = \"cardTable\">");
+	cardTable.insertAdjacentHTML('beforeend',"<table id = \"cardTable\">");
 
-	cardTable.insertAdjacentHTML("<tbody>");
+	cardTable.insertAdjacentHTML('beforeend',"<tbody>");
 	//puts cards in table, 4 in a row
 	for (i = 0; i < current_cards.length; i++)
 	{
@@ -82,7 +82,7 @@ function drawCards()
 	
 	cardTable.insertAdjacentHTML('beforeend','</td></tr>');
 	//end html table
-	cardTable.insertAdjacentHTML("</tbody>");
+	cardTable.insertAdjacentHTML('beforeend',"</tbody>");
 	cardTable.insertAdjacentHTML('beforeend','</table>');
 	
 }
