@@ -54,7 +54,8 @@ function cardHandler(id)
 		{
 			if (current_cards[i] == currentlySelected[0])
 			{
-				console.log(current_cards[i])
+				console.log(typeof(current_cards[i]));
+				console.log(current_cards[i]);
 			}
 		}
 
