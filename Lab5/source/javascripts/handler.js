@@ -25,7 +25,7 @@ function cardHandler(id)
 		document.getElementById(id).style.borderColor = "red";
 
 	}
-	console.log (currentlySelected.length);
+	//console.log (currentlySelected.length);
 
 	// //for some reason this has to be done
 	// var aryLength = 0;
