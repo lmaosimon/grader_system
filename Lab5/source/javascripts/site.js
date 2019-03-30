@@ -1,13 +1,14 @@
 i = 0;
 
 function moo (){
+
+
     i++;
+    /*
     $("#score").html("Score: " + i);
     $("#match-btn").notify("It's a match!",{className:'success', position:"right", autoHideDelay:1500});
-    
-    var table = document.getElementById("table1");
-    console.log(table.id);
-    table.remove();    
+    */
+    clearTable();
 }
 
 function eventListener (id){

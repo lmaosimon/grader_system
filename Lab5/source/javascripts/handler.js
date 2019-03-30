@@ -54,7 +54,12 @@ function drawCards()
 		//draw
 	}
 }
-
+function clearTable()
+{
+    var table = document.getElementById("cardTable");
+    console.log(table.id);
+    table.remove(); 
+}
 function updateTime(time)
 {
 	//currently not displayed;
