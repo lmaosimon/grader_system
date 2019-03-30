@@ -99,11 +99,11 @@ function drawCards()
 
 
 
-	console.log("end");
-	cardTable.insertAdjacentHTML('beforeend','</td></tr>');
-	//end html table
-	cardTable.insertAdjacentHTML('beforeend',"</tbody>");
-	cardTable.insertAdjacentHTML('beforeend','</table>');
+	// console.log("end");
+	// cardTable.insertAdjacentHTML('beforeend','</td></tr>');
+	// //end html table
+	// cardTable.insertAdjacentHTML('beforeend',"</tbody>");
+	// cardTable.insertAdjacentHTML('beforeend','</table>');
 	
 }
 function clearTable()
