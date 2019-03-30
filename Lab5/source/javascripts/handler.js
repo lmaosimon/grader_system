@@ -1,6 +1,6 @@
 currentlySelected = [];
 
-function eventHandler(id)
+function cardHandler(id)
 {
 	console.log(typeof(id));
 
