@@ -11,7 +11,7 @@ function gameStarter(){
     
     var el = document.getElementById('start-btn');
     el.remove();
-    el = document.getElementByTagName('body');
+    el = document.getElementsByTagName('body')[0];
     el.currentNode.insertAdjacentHTML('beforeend', '<button id = "no-match-btn" onclick = "eventListener($(this).attr(\'id\'))">No Possible Matches</button>');
     
 
