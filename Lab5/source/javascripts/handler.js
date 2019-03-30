@@ -58,8 +58,8 @@ function drawCards()
 	*/
 	clearTable();
 
-	var cardTable = document.getElementById('beforeend',"tableDiv");
-
+	var cardTable = document.getElementById("tableDiv");
+	console.log(cardTable.tagName);
 
 	cardTable.insertAdjacentHTML('beforeend',"<table id = \"cardTable\">");
 
