@@ -157,15 +157,15 @@ function evalSelected(currentlySelected)
 		if (current_cards[i][0].id == currentlySelected[0])
 		{
 			
-			firstCard = current_cards[i][0];
+			first = current_cards[i][0];
 		}
 		else if (current_cards[i][0].id == currentlySelected[1])
 		{
-			secondCard = current_cards[i][0];
+			second = current_cards[i][0];
 		}
 		else if (current_cards[i][0].id == currentlySelected[2])
 		{
-			thirdCard = current_cards[i][0];
+			third = current_cards[i][0];
 		}
 	}
 
