@@ -50,9 +50,9 @@ function cardHandler(id)
 		//console.log(currentlySelected[1]);
 		//console.log(currentlySelected[2]);
 
-		for (i = 0; i < current_cards.length)
+		for (i = 0; i < current_cards.length; i++)
 		{
-			if (current_cards[i] == currentlySelected[0]
+			if (current_cards[i] == currentlySelected[0])
 			{
 				console.log(current_cards[i])
 			}
