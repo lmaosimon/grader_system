@@ -2,7 +2,7 @@ currentlySelected = [];
 
 function cardHandler(id)
 {
-	console.log(typeof(id));
+	//console.log(typeof(id));
 
 	if (currentlySelected.includes(id))
 	{
@@ -43,7 +43,6 @@ function cardHandler(id)
 		//evalSelected(currentlySelected);
 
 		currentlySelected = [];
-		aryLength = 0;
 	}
 }
 
