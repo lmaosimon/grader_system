@@ -65,23 +65,23 @@ class Card{
 
     for (var i = 0; i < cards_array.length; i++){
 
-      if (cards_array[i] != ""){
-        console.log(typeof(cards_array[i]));
+      if (cards_array[i][0] != ""){
+
         for (var k = 0; k < cards_array.length; k++){
 
-          if (cards_array[k] != ""){
+          if (cards_array[k][0] != ""){
 
             if (k != i){
 
               for (var m = 0; m < cards_array.length; m++){
 
-                if (cards_array[m] != ""){
+                if (cards_array[m][0] != ""){
 
                   if (m != k && m != i) {
 
-                    if (!(cards_array[i] == null) && !(cards_array[k] == null) && !(cards_array[m] == null)){
+                    if (!(cards_array[i][0] == null) && !(cards_array[k][0] == null) && !(cards_array[m][0] == null)){
 
-                      if (cards_array[i].isSet(cards_array[k], cards_array[m])) {
+                      if (cards_array[i][0].isSet(cards_array[k][0], cards_array[m][0])) {
 
                         possible_set = true
                         return possible_set
