@@ -147,15 +147,35 @@ function evalSelected(currentlySelected)
 	end
 	*/
 
-	first = getCardFromID(currentlySelected[0]);
-	second = currentlySelected[1];
-	third = currentlySelected[2];
+	var first;
+	var second;
+	var third;
+
+
+	for (i = 0; i < current_cards.length; i++)
+	{
+		if (current_cards[i][0].id == currentlySelected[0])
+		{
+			
+			firstCard = current_cards[i][0];
+		}
+		else if (current_cards[i][0].id == currentlySelected[1])
+		{
+			secondCard = current_cards[i][0];
+		}
+		else if (current_cards[i][0].id == currentlySelected[2])
+		{
+			thirdCard = current_cards[i][0];
+		}
+	}
 
 
 	//time
+	/*
 	var end_time = date.getTime();
 	var time = end_time - start_time;
 	updateTime(time);
+	*/
 
   if ( first.isSet(second, third) )
   {
@@ -170,20 +190,19 @@ function evalSelected(currentlySelected)
         //stores round time
         each_time.push(time);
     } 
-
     else
     {
     	alert("not a match!");
     	point_counter -= 1;
-    	updateScore(point_counter);
+    	
     }
-
+    updateScore(point_counter);
 
     
 
   
 
-	start_time = date.getTime();	        
+	//start_time = date.getTime();	        
 }
 
 
