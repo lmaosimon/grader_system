@@ -78,7 +78,7 @@ function cardHandler(id)
 		currentlySelected = [];
 	}
 
-
+}
 function drawCards()
 {
 	/*
