@@ -59,7 +59,6 @@ function drawCards()
 	clearTable();
 
 	var cardTable = document.getElementById("tableDiv");
-	console.log(cardTable.tagName);
 
 	cardTable.insertAdjacentHTML('beforeend',"<table id = \"cardTable\">");
 
@@ -77,6 +76,7 @@ function drawCards()
 
 		}
 		cardTable.insertAdjacentHTML('beforeend','<input type="image" src="images/mock_card.jpg" class = "cards" id = "' + i + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
+		cardTable.insertAdjacentHTML('<!-- test: ' + i + ' -->');
 		
 	}
 	
