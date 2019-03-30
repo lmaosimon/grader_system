@@ -1,6 +1,5 @@
 i = 0;
-
-function gameStart (){
+function gameStarter(){
 
 
     i++;
@@ -16,6 +15,7 @@ function gameStart (){
 
 	//init();
 
+	//temp
 	currentlySelected = [];
 	clearTable();
     drawCards();
@@ -24,7 +24,7 @@ function gameStart (){
 function eventListener (id){
 	if (id == "start-btn")
 	{
-		gameStart();
+		gameStarter();
 	}
 	else
 	{
