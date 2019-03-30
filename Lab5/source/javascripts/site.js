@@ -14,9 +14,25 @@ function gameStart (){
     el.remove();
 	init();
     */
-    
+    var id = 1;
+	for (var number in numbers)
+	{
+		for (var symbol in symbols)
+		{
+			for (var shade in shading)
+			{
+				for (var color in colors)
+				{
+					console.log (id + ": " + color + ", " + symbol + ", " + shade + ", " + number + ", ");
+					
+					deck.push(new Card(number,symbol,shade,color,id));
+					id += 1;
+				}
+			}
+		}
+	}
 
-    drawCards();
+    //drawCards();
 }
 
 function eventListener (id){
