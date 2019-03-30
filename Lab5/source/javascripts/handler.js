@@ -46,7 +46,7 @@ function cardHandler(id)
 		document.getElementById(currentlySelected[2]).style.borderColor = "black";
 		
 
-		console.log(currentlySelected[0]);
+		//console.log(currentlySelected[0]);
 		//console.log(currentlySelected[1]);
 		//console.log(currentlySelected[2]);
 
@@ -71,6 +71,7 @@ function cardHandler(id)
 				thirdCard = current_cards[i];
 			}
 		}
+		alert(currentlySelected[0] + " " + currentlySelected[1] + " " + currentlySelected[2]);
 		alert(firstCard.id + " " + secondCard.id + " " + thirdCard.id);
 		//evalSelected(currentlySelected);
 		// alert(currentlySelected[0].isSet(currentlySelected[1],currentlySelected[2]));
