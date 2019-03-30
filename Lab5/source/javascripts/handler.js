@@ -7,12 +7,12 @@ function cardHandler(id)
 	if (currentlySelected.includes(id))
 	{
 		currentlySelected.splice(currentlySelected.indexOf(id),1);
-		document.getElementById(id).style.borderColor = "transparent";
+		document.getElementById(id).style.borderColor = "black";
 	}
 	else
 	{
 		currentlySelected.push(id);
-		document.getElementById(id).style.border = "medium solid #0000FF";
+		document.getElementById(id).style.borderColor = "red";
 
 	}
 	console.log (currentlySelected.length);
