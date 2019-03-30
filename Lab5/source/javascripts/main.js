@@ -67,10 +67,11 @@ function matchPossible()
       		
     	}
 	  }
+	  alert(current_cards.length);
 }
+
 function addCardsToHand(){
 			//3 more cards will be added"
-          	
 
 
           	if (deck.length > 0)
