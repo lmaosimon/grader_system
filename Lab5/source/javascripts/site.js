@@ -13,8 +13,10 @@ function gameStart (){
     var el = document.getElementById('start-btn');
     el.remove();
 
-    
+
 	//init();
+
+	currentlySelected = [];
 	clearTable();
     drawCards();
 }
