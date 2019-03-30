@@ -45,7 +45,7 @@ function init()
 	});
 
 	//adds 12 random cards to current hand while removing them from the deck
-	for (i = 0; i < 6; i++)
+	for (i = 0; i < 12; i++)
 	 {
 	 	var ri = Math.floor(Math.random() * deck.length); // Random index in array
 		var rs = deck.splice(ri, 1); // Splice out a random card from the deck
