@@ -49,16 +49,29 @@ function eventHandler(id)
 
 function drawCards()
 {
+	/*
 	for (card in current_cards)
 	{
 		//draw
 	}
+
+	*/
+	var el = document.getElementByTag("body")
+	el.innerHTML += '<p>Hello World!</p>';
 }
 function clearTable()
 {
+
     var table = document.getElementById("cardTable");
     console.log(table.id);
-    table.remove(); 
+    if (table != null)
+    {
+    	table.remove(); 
+    }
+    else
+    {
+    	drawCards();
+    }
 }
 function updateTime(time)
 {
