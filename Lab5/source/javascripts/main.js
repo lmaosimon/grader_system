@@ -15,26 +15,21 @@ var each_time; //sets up the array to store the each round time
 var date = new Date()
 var start_time = date.getTime();
 
-init()
+
 //fills deck with cards
 function init()
 {
 	var id = 1;
-	for (var number in numbers)
-	{
-		for (var symbol in symbols)
-		{
-			for (var shade in shading)
-			{
-				for (var color in colors)
-				{
-					deck.push(new Card(number,symbol,shade,color,id));
-					id += 1;
-				}
-			}
-		}
-	}
-
+	
+	numbers.forEach(function(number) {
+  		symbols.forEach(function(symbol) {
+    		shading.forEach(function(shade) {
+      			colors.forEach(function(color) {
+          			deck.push(new Card(number,symbol,shade,color,id));
+      			});
+    		});
+ 		});
+	});
 
 	//adds 12 random cards to current hand while removing them from the deck
 	for (i = 0; i < 12; i++)
@@ -43,14 +38,14 @@ function init()
 		var rs = deck.splice(ri, 1); // Splice out a random card from the deck
 	  	current_cards.push(rs);
 	 }
+	 console.log(current_cards.length);
+	 drawCards();
 }
 
 
 
-//puts "\n\nCurrent Points: #{point_counter} \n"
 
-//game loop continues until deck is empty or game is ended
-function matchPossible(currentlySelected)
+function matchPossible()
 {
 	 new_cards = Card.set_available(current_cards)
 	  if (new_cards)
@@ -135,7 +130,7 @@ function evalSelected(currentlySelected)
 	end
 	*/
 
-	first = currentlySelected[0];
+	first = getCardFromID(currentlySelected[0]);
 	second = currentlySelected[1];
 	third = currentlySelected[2];
 
