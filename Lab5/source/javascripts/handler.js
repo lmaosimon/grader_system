@@ -50,21 +50,34 @@ function cardHandler(id)
 		//console.log(currentlySelected[1]);
 		//console.log(currentlySelected[2]);
 
+
+		//gets card from card id
+		var firstCard;
+		var secondCard;
+		var thirdCard;
 		for (i = 0; i < current_cards.length; i++)
 		{
 			if (current_cards[i].id == currentlySelected[0])
 			{
-				console.log(typeof(current_cards[i]));
-				console.log(current_cards[i]);
+				
+				firstCard = current_cards[i];
+			}
+			if (current_cards[i].id == currentlySelected[1])
+			{
+				secondCard = current_cards[i];
+			}
+			if (current_cards[i].id == currentlySelected[2])
+			{
+				thirdCard = current_cards[i];
 			}
 		}
-
+		alert(firstCard.id + " " + secondCard.id + " " + thirdCard.id);
 		//evalSelected(currentlySelected);
 		// alert(currentlySelected[0].isSet(currentlySelected[1],currentlySelected[2]));
 
 		currentlySelected = [];
 	}
-}
+
 
 function drawCards()
 {
