@@ -63,10 +63,10 @@ function drawCards()
 	var el = document.createElement("table");
 	el.id = "cardTable";
 
-	cardTable.appendChildNode(el);
+	cardTable.appendChild(el);
 
 	el2 = document.createElement("table");
-	el = el.insertAdjacentHTML(el2);
+	el = el.appendChild(el2);
 	//puts cards in table, 4 in a row
 
 
