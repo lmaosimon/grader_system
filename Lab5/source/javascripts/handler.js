@@ -56,7 +56,7 @@ function drawCards()
 	}
 
 	*/
-	var el = document.getElementByTagName("body")
+	var el = document.getElementById("tableDiv")
 	el.insertAdjacentHTML('<p>Hello World!</p>');
 }
 function clearTable()
