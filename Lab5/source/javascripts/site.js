@@ -8,12 +8,12 @@ function gameStarter(){
     $("#match-btn").notify("It's a match!",{className:'success', position:"right", autoHideDelay:1500});
     */
 
-	/*    
+	    
     var el = document.getElementById('start-btn');
     el.remove();
     el = document.getElementsByTagName('body')[0];
     el.insertAdjacentHTML('afterbegin', '<button id = "no-match-btn" onclick = "eventListener($(this).attr(\'id\'))">No Possible Matches</button>');
-    */
+    
 
 	init();
 
