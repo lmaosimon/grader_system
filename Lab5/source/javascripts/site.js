@@ -16,7 +16,7 @@ function eventListener (id){
 	}
 	else if (id == "no-match-btn")
 	{
-		matchPossible()
+		alert(matchPossible());
 	}
 	else
 	{
