@@ -106,7 +106,7 @@ function drawCards()
 	// cardTable.insertAdjacentHTML('beforeend','</table>');
 	
 }
-function setGameStartHTML()
+function setGameStartView()
 {
 	var el = document.getElementById('start-btn');
     el.remove();
@@ -117,23 +117,12 @@ function setGameStartHTML()
 function clearTable()
 {
 	document.getElementById("tableDiv").innerHTML = "";
-
-    // var table = document.getElementById("cardTable");
-    // console.log(table.id);
-    // if (table != null)
-    // {
-    // 	table.remove(); 
-    // }
-    // else
-    // {
-    // 	drawCards();
-    // }
 }
 function updateTime(time)
 {
-	//currently not displayed;
+	//todo: implement
 }
 function updateScore(points)
 {
-	document.getElementById("score").innerHTML = points;
+	document.getElementById("score").innerHTML = "Score: " + points;
 }

@@ -11,7 +11,7 @@ i = 0;
 function eventListener (id){
 	if (id == "start-btn")
 	{
-		setGameStartHTML();
+		setGameStartView();
 		init();
 	}
 	else if (id == "no-match-btn")
