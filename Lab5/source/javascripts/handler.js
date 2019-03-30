@@ -59,22 +59,23 @@ function cardHandler(id)
 
 		for (i = 0; i < current_cards.length; i++)
 		{
-			if (current_cards[i].getId() == currentlySelected[0])
+			if (current_cards[i][0].id == currentlySelected[0])
 			{
 				
-				firstCard = current_cards[i];
+				firstCard = current_cards[i][0];
 			}
-			else if (current_cards[i].getId() == currentlySelected[1])
+			else if (current_cards[i][0].id == currentlySelected[1])
 			{
-				secondCard = current_cards[i];
+				secondCard = current_cards[i][0];
 			}
-			else if (current_cards[i].getId() == currentlySelected[2])
+			else if (current_cards[i][0].id == currentlySelected[2])
 			{
-				thirdCard = current_cards[i];
+				thirdCard = current_cards[i][0];
 			}
 		}
 
 		alert(currentlySelected[0] + " " + currentlySelected[1] + " " + currentlySelected[2]);
+		alert(typeof(firstCard));
 		alert(firstCard.id + " " + secondCard.id + " " + thirdCard.id);
 		//evalSelected(currentlySelected);
 		// alert(currentlySelected[0].isSet(currentlySelected[1],currentlySelected[2]));
