@@ -69,12 +69,12 @@ function drawCards()
 	var tBody = el.appendChild(el2);
 	//puts cards in table, 4 in a row
 
-	el = document.createElement("td");
-	el2 = tBody.appendChild(el);
 	el = document.createElement("tr");
+	el2 = tBody.appendChild(el);
+	el = document.createElement("td");
 	el2 = el.appendChild(el);
 
-	
+
 	el2.insertAdjacentHTML('beforeend','<input type="image" src="images/mock_card.jpg" class = "cards" id = "' + 0 + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
 	for (i = 0; i < current_cards.length; i++)
 	{
