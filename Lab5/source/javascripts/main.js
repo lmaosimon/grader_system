@@ -62,23 +62,23 @@ function init()
 function matchPossible()
 {
 	currentlySelected = [];
-	 new_cards = Card.set_available(current_cards)
-	  if (new_cards)
-	  {
-	  	new_cards = false;
-	    alert("There is a match, look harder.")
-	  }
-	  else
-	  {
-	    if (deck.length<= 0)
-	    {
-	      alert("No More Matches and no more cards in the deck, Game Over!")
-	    }
-	    else
-	    {
-	    	addCardsToHand();
-    	}
-	  }
+	 return new_cards = Card.set_available(current_cards);
+	  // if (new_cards)
+	  // {
+	  // 	new_cards = false;
+	  //   alert("There is a match, look harder.")
+	  // }
+	  // else
+	  // {
+	  //   if (deck.length<= 0)
+	  //   {
+	  //     alert("No More Matches and no more cards in the deck, Game Over!")
+	  //   }
+	  //   else
+	  //   {
+	  //   	addCardsToHand();
+   //  	}
+	  // }
 	  
 }
 
