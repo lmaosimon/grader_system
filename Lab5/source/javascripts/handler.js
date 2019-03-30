@@ -79,7 +79,6 @@ function drawCards()
 
 
 	
-
 	for (i = 0; i < current_cards.length; i++)
 	{
 		if (i % 4 == 0)
@@ -92,7 +91,7 @@ function drawCards()
 			temp  = currentNode.appendChild(element);
 			currentNode = temp;
 		}
-		currentNode.insertAdjacentHTML('beforeend','<input type="image" src="images/mock_card.jpg" class = "cards" id = "' + (i+1) + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
+		currentNode.insertAdjacentHTML('beforeend','<input type="image" src="images/ + ' + (i+1) + '.jpg" class = "cards" id = "' + (i+1) + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
 	}
 
 
