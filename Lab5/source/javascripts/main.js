@@ -51,7 +51,7 @@ function init()
 		var rs = deck.splice(ri, 1); // Splice out a random card from the deck
 	  	current_cards.push(rs);
 	 }
-	 console.log(current_cards.length);
+	 //console.log(current_cards.length);
 
 	 drawCards();
 }
@@ -220,11 +220,26 @@ function evalSelected(currentlySelected)
   {
   		alert("match! +1 point");
         point_counter += 1;
-        removeCardsFromHand(first,second,third);
 
+        var testPrint = ""
+        for (i = 0; i < current_cards.length;i++)
+        {
+        	testPrint += current_cards[i][0].id + " ";
+        }
+        console.log(testPrint);
+
+        removeCardsFromHand(first,second,third);
         addCardsToHand();
         drawCards();
         updateScore(point_counter);
+
+        testPrint = ""
+        for (i = 0; i < current_cards.length;i++)
+        {
+        	testPrint += current_cards[i][0].id + " ";
+        }
+        console.log(testPrint);
+
 
         //stores round time
         //each_time.push(time);
