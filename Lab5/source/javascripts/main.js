@@ -66,7 +66,7 @@ function matchPossible()
 	  if (new_cards)
 	  {
 	  	new_cards = false;
-	    alert("There is a match, look harder. -1 point");
+	    alert("There is a match, look harder! -1 point");
 	    point_counter -= 1;
 	    updateScore(point_counter);
 	  }
