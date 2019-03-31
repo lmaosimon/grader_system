@@ -118,8 +118,11 @@ function removeCardsFromHand(first,second,third){
 			//3 more cards will be added"
           	num_cards = num_cards -= 3
           	
+
+          	alert("type: " + typeof(first));
+
           	var firstLoc = current_cards.indexOf(first);
-          	alert("third: " + thirdLoc);
+          	alert("first: " + firstLoc);
           	current_cards.splice(firstLoc,1);
 
 
