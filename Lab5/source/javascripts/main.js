@@ -139,6 +139,7 @@ function removeCardsFromHand(first,second,third){
           		if (current_cards[i][0].id == first.id)
           		{
           			alert("first: " + i);
+          			current_cards.splice(i,1);
           		}
           	}
 
