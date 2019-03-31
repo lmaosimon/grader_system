@@ -134,12 +134,33 @@ function removeCardsFromHand(first,second,third){
           	// //alert("third: " + thirdLoc);
           	// current_cards.splice(thirdLoc,1);
 
+
+          	//has to be done in three loops because you're removing from the array as you loop through it
           	for (i = 0; i < current_cards.length; i++)
           	{
           		if (current_cards[i][0].id == first.id)
           		{
-          			alert("first: " + i);
+          			
           			current_cards.splice(i,1);
+          			break;
+          		}
+          	}
+          	for (i = 0; i < current_cards.length; i++)
+          	{
+          		if (current_cards[i][0].id == second.id)
+          		{
+          			
+          			current_cards.splice(i,1);
+          			break;
+          		}
+          	}
+          	for (i = 0; i < current_cards.length; i++)
+          	{
+          		if (current_cards[i][0].id == third.id)
+          		{
+          			
+          			current_cards.splice(i,1);
+          			break;
           		}
           	}
 
