@@ -81,6 +81,7 @@ function matchPossible()
 	    {
 	    	alert("There were no possible matches. Adding cards to your hand now.");
 	    	addCardsToHand();
+	    	drawCards();
     	}
 	  }
 	  
@@ -111,7 +112,6 @@ function addCardsToHand(){
 	          	var randCard = Math.floor(Math.random() * Math.floor(deck.length));
 		      	current_cards.push(deck.splice(randCard,1));	
           	}
-          	drawCards();
 }
 
 function removeCardsFromHand(first,second,third){
@@ -119,14 +119,18 @@ function removeCardsFromHand(first,second,third){
           	num_cards = num_cards -= 3
           	
           	var firstLoc = current_cards.indexOf(first);
+
           	current_cards.splice(firstLoc,1);
 
+
           	var secondLoc = current_cards.indexOf(second);
+          	alert("first: " + firstLoc);
           	current_cards.splice(secondLoc,1);
 
           	var thirdLoc = current_cards.indexOf(third);
+          	alert("first: " + firstLoc);
           	current_cards.splice(thirdLoc,1);
-          	drawCards();
+
 
 }
 function evalSelected(currentlySelected)
@@ -171,13 +175,7 @@ function evalSelected(currentlySelected)
 			third = current_cards[i][0];
 		}
 	}
-	if (currentlySelected[0] in current_cards);
-	{
-		alert("test");
-	}
 
-	console.log(currentlySelected[0] + " " + currentlySelected[1] + "" + currentlySelected[2]);
-	console.log(first.id + " " + second.id + "" + third.id);
 	//time
 	/*
 	var end_time = date.getTime();
@@ -192,11 +190,11 @@ function evalSelected(currentlySelected)
         removeCardsFromHand(first,second,third);
 
         addCardsToHand();
-
+        drawCards();
         updateScore(point_counter);
 
         //stores round time
-        each_time.push(time);
+        //each_time.push(time);
     } 
     else
     {
