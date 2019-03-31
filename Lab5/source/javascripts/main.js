@@ -171,8 +171,13 @@ function evalSelected(currentlySelected)
 			third = current_cards[i][0];
 		}
 	}
+	if (currentlySelected[0] in current_cards);
+	{
+		alert("test");
+	}
 
-
+	console.log(currentlySelected[0] + " " + currentlySelected[1] + "" + currentlySelected[2]);
+	console.log(first.id + " " + second.id + "" + third.id);
 	//time
 	/*
 	var end_time = date.getTime();
