@@ -119,16 +119,16 @@ function removeCardsFromHand(first,second,third){
           	num_cards = num_cards -= 3
           	
           	var firstLoc = current_cards.indexOf(first);
-
+          	alert("third: " + thirdLoc);
           	current_cards.splice(firstLoc,1);
 
 
           	var secondLoc = current_cards.indexOf(second);
-          	alert("first: " + firstLoc);
+          	alert("second: " + secondLoc);
           	current_cards.splice(secondLoc,1);
 
           	var thirdLoc = current_cards.indexOf(third);
-          	alert("first: " + firstLoc);
+          	alert("third: " + thirdLoc);
           	current_cards.splice(thirdLoc,1);
 
 
