@@ -54,10 +54,10 @@ function cardHandler(id)
 		//gets card from card id
 		
 
-
+		currentlySelected = [];
 		evalSelected(currentlySelected);
 
-		currentlySelected = [];
+		
 	}
 
 }
