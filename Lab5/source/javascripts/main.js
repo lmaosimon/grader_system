@@ -136,7 +136,7 @@ function removeCardsFromHand(first,second,third){
 
           	for (i = 0; i < current_cards.length; i++)
           	{
-          		alert(current_cards[i].id);
+          		alert(current_cards[i][0].id);
           	}
 
 
