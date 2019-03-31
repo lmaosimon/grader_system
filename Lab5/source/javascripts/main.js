@@ -119,20 +119,25 @@ function removeCardsFromHand(first,second,third){
           	num_cards = num_cards -= 3
           	
 
-          	alert("type: " + typeof(first));
+          	//alert("type: " + typeof(first));
 
-          	var firstLoc = current_cards.indexOf(first);
-          	alert("first: " + firstLoc);
-          	current_cards.splice(firstLoc,1);
+          	// var firstLoc = current_cards.indexOf(first);
+          	// //alert("first: " + firstLoc);
+          	// current_cards.splice(firstLoc,1);
 
 
-          	var secondLoc = current_cards.indexOf(second);
-          	alert("second: " + secondLoc);
-          	current_cards.splice(secondLoc,1);
+          	// var secondLoc = current_cards.indexOf(second);
+          	// //alert("second: " + secondLoc);
+          	// current_cards.splice(secondLoc,1);
 
-          	var thirdLoc = current_cards.indexOf(third);
-          	alert("third: " + thirdLoc);
-          	current_cards.splice(thirdLoc,1);
+          	// var thirdLoc = current_cards.indexOf(third);
+          	// //alert("third: " + thirdLoc);
+          	// current_cards.splice(thirdLoc,1);
+
+          	for (i = 0; i < current_cards.length; i++)
+          	{
+          		alert(current_cards[i].id);
+          	}
 
 
 }
