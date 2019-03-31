@@ -23,7 +23,7 @@ var extra_card_two = 0;
 var point_counter = 0;
 var deck = [];
 var current_cards = [];
-var each_time; //sets up the array to store the each round time
+var each_time = []; //sets up the array to store the each round time
 var date = new Date()
 var start_time = date.getTime();
 
