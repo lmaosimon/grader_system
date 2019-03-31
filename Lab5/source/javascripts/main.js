@@ -221,24 +221,24 @@ function evalSelected(currentlySelected)
   		alert("match! +1 point");
         point_counter += 1;
 
-        var testPrint = ""
-        for (i = 0; i < current_cards.length;i++)
-        {
-        	testPrint += current_cards[i][0].id + " ";
-        }
-        console.log(testPrint);
+        // var testPrint = "Before: "
+        // for (i = 0; i < current_cards.length;i++)
+        // {
+        // 	testPrint += current_cards[i][0].id + " ";
+        // }
+        // console.log(testPrint);
 
         removeCardsFromHand(first,second,third);
         addCardsToHand();
         drawCards();
         updateScore(point_counter);
 
-        testPrint = ""
-        for (i = 0; i < current_cards.length;i++)
-        {
-        	testPrint += current_cards[i][0].id + " ";
-        }
-        console.log(testPrint);
+        // testPrint = "After: "
+        // for (i = 0; i < current_cards.length;i++)
+        // {
+        // 	testPrint += current_cards[i][0].id + " ";
+        // }
+        // console.log(testPrint);
 
 
         //stores round time
