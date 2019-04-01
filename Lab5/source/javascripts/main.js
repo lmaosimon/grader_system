@@ -38,7 +38,16 @@ function init()
     		shading.forEach(function(shade) {
       			colors.forEach(function(color) {
           			deck.push(new Card(number,symbol,shade,color,id));
-          			id += 1;
+								id += 1;
+								/*
+                  Yeet this out later
+                 */
+								console.log(number);
+								console.log(symbol);
+								console.log(shade);
+								console.log(color);
+								console.log(id);
+
       			});
     		});
  		});
