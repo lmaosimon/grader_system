@@ -13,18 +13,23 @@ function eventListener (id){
 	{
 		setGameStartView();
 		init();
-	}else if(id == "load-btn"){
+	}
+	else if(id == "load-btn")
+	{
 		loadCookie();
 	}
 	else if (id == "no-match-btn")
 	{
 		matchPossible();
 	}
+	else if (id == "save-btn")
+	{
+		saveCookie();
+	}
 	else
 	{
 		cardHandler(parseInt(id));
 	}
-    
 }
 
 
