@@ -116,7 +116,9 @@ function drawCards()
 function setGameStartView()
 {
 	var el = document.getElementById('start-btn');
-    el.remove();
+	el.remove();
+	document.getElementById('load-btn').remove();
+	document.getElementById('score').style.visibility = "visible"
     el = document.getElementsByTagName('body')[0];
     el.insertAdjacentHTML('beforeend', '<button id = "no-match-btn" onclick = "eventListener($(this).attr(\'id\'))">No Possible Matches</button>');
     updateScore(0);

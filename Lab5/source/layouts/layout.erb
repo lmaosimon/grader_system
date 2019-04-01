@@ -14,17 +14,16 @@
     <%= javascript_include_tag "card" %>
     <%= javascript_include_tag "handler" %>
     <%= javascript_include_tag "main" %>
+    <%= javascript_include_tag "save" %>
   </head>
   <body>
     <h1>Set: RELOADED</h1>
-    <h2 id = "score">Score: </h2>
-      
     <button id = "start-btn" onclick = "eventListener($(this).attr('id'))">Start Game!</button>
     <button id = "load-btn" onclick = "eventListener($(this).attr('id'))">Load Game!</button>
+    <h2 style = "visibility: hidden;" id = "score">Score: </h2>
     <div id = "tableDiv">
     <%#= yield %>
     </div>
-    
-    
+
   </body>
 </html>

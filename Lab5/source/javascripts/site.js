@@ -14,7 +14,7 @@ function eventListener (id){
 		setGameStartView();
 		init();
 	}else if(id == "load-btn"){
-		console.log("Loading game...")
+		loadCookie();
 	}
 	else if (id == "no-match-btn")
 	{
