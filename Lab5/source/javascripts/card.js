@@ -82,6 +82,9 @@ class Card{
                     if (!(cards_array[i][0] == null) && !(cards_array[k][0] == null) && !(cards_array[m][0] == null)){
 
                       if (cards_array[i][0].isSet(cards_array[k][0], cards_array[m][0])) {
+                        /*
+                          Yeet this out later
+                        */
                         console.log(cards_array[i][0]);
                         console.log(cards_array[k][0]);
                         console.log(cards_array[m][0]);
