@@ -8,14 +8,22 @@
     <!-- Use the title from a page's frontmatter if it has one -->
     <title><%= current_page.data.title || "Middleman" %></title>
     <%= stylesheet_link_tag "site" %>
-    <%= javascript_include_tag "site" %>
     <%= javascript_include_tag "jquery-3.3.1.min" %>
+    <%= javascript_include_tag "site" %>
     <%= javascript_include_tag "notify" %>
+    <%= javascript_include_tag "card" %>
+    <%= javascript_include_tag "handler" %>
+    <%= javascript_include_tag "main" %>
   </head>
   <body>
     <h1>Set: RELOADED</h1>
     <h2 id = "score">Score: </h2>
-    <%= yield %>
-    <button id = "match-btn" onclick = "moo()">Match!</button>
+      
+    <button id = "start-btn" onclick = "eventListener($(this).attr('id'))">Start Game!</button>
+    <div id = "tableDiv">
+    <%#= yield %>
+    </div>
+    
+    
   </body>
 </html>
