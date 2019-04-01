@@ -13,6 +13,8 @@ function eventListener (id){
 	{
 		setGameStartView();
 		init();
+	}else if(id == "load-btn"){
+		console.log("Loading game...")
 	}
 	else if (id == "no-match-btn")
 	{
