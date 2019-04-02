@@ -15,3 +15,5 @@ Implements the Game of Set in Javascript which runs on a single-paged site.
 ![image](./source/images/readme_image.png)
 
 5.) Paste and search the copied URL in a browser of your choice
+
+Note: Save files are saved to the downloads folder on the user's machine
