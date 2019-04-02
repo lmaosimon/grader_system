@@ -16,7 +16,7 @@ function eventListener (id){
 	}
 	else if(id == "load-btn")
 	{
-		loadCookie();
+		setLoadGameView();
 	}
 	else if (id == "no-match-btn")
 	{
@@ -26,7 +26,10 @@ function eventListener (id){
 	{
 		saveCookie();
 	}
-	else
+	else if (id == "back-btn")
+	{
+		setHomeView();
+	}else
 	{
 		cardHandler(parseInt(id));
 	}

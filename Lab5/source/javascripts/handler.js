@@ -118,11 +118,36 @@ function setGameStartView()
 	var el = document.getElementById('start-btn');
 	el.remove();
 	document.getElementById('load-btn').remove();
-	document.getElementById('score').style.visibility = "visible"
+	document.getElementById('score').style.display = "block"
     el = document.getElementsByTagName('body')[0];
 	el.insertAdjacentHTML('beforeend', '<button id = "no-match-btn" onclick = "eventListener($(this).attr(\'id\'))">No Possible Matches</button>');
 	el.insertAdjacentHTML('beforeend', '<button id = "save-btn" onclick = "eventListener($(this).attr(\'id\'))">Save Game</button>');
     updateScore(0);
+}
+/*
+	Updates view after load button is pressed to load game view
+	@author: Vannaroth Ngoc
+*/
+function setLoadGameView()
+{
+	var el = document.getElementById('start-btn');
+	el.remove();
+	document.getElementById('load-btn').remove();
+	el = document.getElementsByTagName('body')[0];
+	el.insertAdjacentHTML('beforeend', '<button id = "back-btn" onclick = "eventListener($(this).attr(\'id\'))">Back</button>');
+	el.insertAdjacentHTML('beforeend', '<input type = "file" id = "input-btn" onclick = "eventListener($(this).attr(\'id\'))"></Input>');
+}
+/*
+	Updates view after back button is pressed to return to the start screen.
+	@author: Vannaroth Ngoc
+*/
+function setHomeView()
+{
+	document.getElementById('back-btn').remove();
+	document.getElementById('input-btn').remove();
+	el = document.getElementsByTagName('body')[0];
+	el.insertAdjacentHTML('beforeend', '<button id = "start-btn" onclick = "eventListener($(this).attr(\'id\'))">Start Game!</button>');
+	el.insertAdjacentHTML('beforeend', '<button id = "load-btn" onclick = "eventListener($(this).attr(\'id\'))">Load Game!</button>');
 }
 function clearTable()
 {
