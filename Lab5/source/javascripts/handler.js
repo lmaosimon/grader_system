@@ -9,7 +9,10 @@
 
 
 currentlySelected = [];
-
+/*
+	@Description: Handles the selected cards in the current hand
+	@author: Enrqiue Rosen
+*/
 function cardHandler(id)
 {
 	//console.log(typeof(id));
@@ -63,6 +66,10 @@ function cardHandler(id)
 
 }
 
+/*
+	@Description: Populates the current hand div
+	@Author: Enrique Rosen
+*/
 function drawCards()
 {
 	/*
@@ -173,6 +180,11 @@ function update_continue_btn()
 		document.getElementById('continue-btn').style.display = "inline";
 	}
 }
+
+/*
+	@Description: clears to current hand div.
+	@Author: Enrique Rosen
+*/
 function clearTable()
 {
 	document.getElementById("tableDiv").innerHTML = "";
@@ -181,6 +193,10 @@ function updateTime(time)
 {
 	//todo: implement
 }
+/*
+	@Description: updates the page to current score
+	@Author: Enrique Rosen
+*/
 function updateScore(points)
 {
 	document.getElementById("score").innerHTML = "Score: " + points;

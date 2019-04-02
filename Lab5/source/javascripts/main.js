@@ -74,7 +74,9 @@ function init()
 
 
 
-
+/*
+	@Author: Enrique Rosen
+*/
 function matchPossible()
 {
 	currentlySelected = [];
@@ -103,6 +105,9 @@ function matchPossible()
 	  
 }
 
+/*
+	@Author: Enrique Rosen
+*/
 function addCardsToHand(){
 			//3 more cards will be added"
 
@@ -130,6 +135,9 @@ function addCardsToHand(){
           	}
 }
 
+/*
+	@Author: Enrique Rosen
+*/
 function removeCardsFromHand(first,second,third){
 			//3 more cards will be added"
           	num_cards = num_cards -= 3
@@ -182,6 +190,10 @@ function removeCardsFromHand(first,second,third){
 
 
 }
+/*
+	@Description: Checks to see if the 3 selected cards is a set.
+	@Author: Enrique Rosen
+*/
 function evalSelected(currentlySelected)
 {
 	
