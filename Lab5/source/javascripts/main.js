@@ -5,12 +5,7 @@
 /*
 * Model
 */
-
-
-
-
-
-var load_data = null;
+load_data = null;
 var new_game = true;
 var numbers = [1, 2, 3];
 var symbols = ["diamond", "squiggle", "oval"];
@@ -31,38 +26,49 @@ var start_time = date.getTime();
 //fills deck with cards
 function init()
 {
+	if(new_game){
 	var id = 1;
-	
-	numbers.forEach(function(number) {
-  		symbols.forEach(function(symbol) {
-    		shading.forEach(function(shade) {
-      			colors.forEach(function(color) {
-          			deck.push(new Card(number,symbol,shade,color,id));
-								id += 1;
-								/*
-                  Yeet this out later
-                 */
-								console.log(number);
-								console.log(symbol);
-								console.log(shade);
-								console.log(color);
-								console.log(id);
 
-      			});
-    		});
- 		});
-	});
+		numbers.forEach(function(number) {
+				symbols.forEach(function(symbol) {
+					shading.forEach(function(shade) {
+							colors.forEach(function(color) {
+									deck.push(new Card(number,symbol,shade,color,id));
+									id += 1;
+							});
+					});
+			});
+		});
 
-	//adds 12 random cards to current hand while removing them from the deck
-	for (i = 0; i < 12; i++)
-	 {
-	 	var ri = Math.floor(Math.random() * deck.length); // Random index in array
-		var rs = deck.splice(ri, 1); // Splice out a random card from the deck
-	  	current_cards.push(rs);
-	 }
-	 //console.log(current_cards.length);
+		//adds 12 random cards to current hand while removing them from the deck
+		for (i = 0; i < 12; i++)
+		{
+			var ri = Math.floor(Math.random() * deck.length); // Random index in array
+			var rs = deck.splice(ri, 1); // Splice out a random card from the deck
+				current_cards.push(rs);
+		}
+		//console.log(current_cards.length);
 
-	 drawCards();
+		drawCards();
+	}else{
+		point_counter = load_data.score;
+		deck = load_data.load_deck;
+		console.log(deck);
+		/*
+		load_data.load_deck.forEach(function(card){
+			deck.push(new Card(card[0].number,card[0].symbol,card[0].shade,card[0].color,card[0].id))
+		});
+		*/
+		load_data.load_hand.forEach(function(card){
+				current_cards.push([new Card(card[0].number,card[0].symbol,card[0].shade,card[0].color,card[0].id)]);
+		});
+
+		each_time = load_data.times;
+		load_data.times.forEach(function(time){
+			each_time.push(time);
+		});
+		setGameStartView(false);
+	}
 }
 
 
@@ -267,6 +273,8 @@ function evalSelected(currentlySelected)
 
 	//start_time = date.getTime();	        
 }
+
+
 
 
 /*

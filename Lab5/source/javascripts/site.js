@@ -11,25 +11,35 @@ i = 0;
 function eventListener (id){
 	if (id == "start-btn")
 	{
-		setGameStartView();
+		setGameStartView(true);
 		init();
 	}
 	else if(id == "load-btn")
 	{
 		setLoadGameView();
 	}
+	else if (id == "save-btn")
+	{
+		saveFile();
+	}
 	else if (id == "no-match-btn")
 	{
 		matchPossible();
 	}
-	else if (id == "save-btn")
+	else if (id == "load-file-field")
 	{
-		saveCookie();
+		update_continue_btn();
+	}
+	else if (id == "continue-btn")
+	{
+		loadFile();
+		drawCards();
 	}
 	else if (id == "back-btn")
 	{
 		setHomeView();
-	}else
+	}
+	else
 	{
 		cardHandler(parseInt(id));
 	}
