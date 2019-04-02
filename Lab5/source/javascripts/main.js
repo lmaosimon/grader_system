@@ -22,8 +22,10 @@ var each_time = []; //sets up the array to store the each round time
 var date = new Date()
 var start_time = date.getTime();
 
-
-//fills deck with cards
+/*
+	@Description: fills deck with cards and updates model if loading a game.
+	@Authors: Enrique Rosen & Vannaroth Ngoc
+*/
 function init()
 {
 	if(new_game){
@@ -53,7 +55,6 @@ function init()
 	}else{
 		point_counter = load_data.score;
 		deck = load_data.load_deck;
-		console.log(deck);
 		/*
 		load_data.load_deck.forEach(function(card){
 			deck.push(new Card(card[0].number,card[0].symbol,card[0].shade,card[0].color,card[0].id))

@@ -111,12 +111,17 @@ function drawCards()
 	// cardTable.insertAdjacentHTML('beforeend','</table>');
 	
 }
+
+/*
+	@Description:  Updates the view to the game after loading or starting a new game.
+	@authors: Enrique Rosen & Vannaroth Ngoc
+*/
 function setGameStartView(load_game)
 {
 	document.getElementById('score').style.display = "block"
    	var el = document.getElementsByTagName('body')[0];
 	el.insertAdjacentHTML('beforeend', '<button id = "no-match-btn" onclick = "eventListener($(this).attr(\'id\'))">No Possible Matches</button>');
-	el.insertAdjacentHTML('beforeend', '<button id = "save-btn" onclick = "eventListener($(this).attr(\'id\'))">Save Game</button>');
+	el.insertAdjacentHTML('beforeend', '<div><input type = "text" id = "save-name-field"></input><button id = "save-btn" onclick = "eventListener($(this).attr(\'id\'))">Save Game</button></div>');
 	updateScore(point_counter);
 	if(load_game){
 		document.getElementById('start-btn').remove();
@@ -129,7 +134,7 @@ function setGameStartView(load_game)
 	}
 }
 /*
-	Updates view after load button is pressed to load game view
+	@Description: Updates view after load button is pressed to load game view
 	@author: Vannaroth Ngoc
 */
 function setLoadGameView()
@@ -143,8 +148,8 @@ function setLoadGameView()
 	el.insertAdjacentHTML('beforeend', '<input type = "file" id = "load-file-field" onchange = "eventListener($(this).attr(\'id\'))"></Input>');
 }
 /*
-	Updates view after back button is pressed to return to the start screen.
-	@author: Vannaroth Ngoc
+	@Description: Updates view after back button is pressed to return to the start screen.
+	@Author: Vannaroth Ngoc
 */
 function setHomeView()
 {
@@ -155,6 +160,11 @@ function setHomeView()
 	el.insertAdjacentHTML('beforeend', '<button id = "start-btn" onclick = "eventListener($(this).attr(\'id\'))">Start Game!</button>');
 	el.insertAdjacentHTML('beforeend', '<button id = "load-btn" onclick = "eventListener($(this).attr(\'id\'))">Load Game!</button>');
 }
+
+/*
+	@Description: hides/shows the continue button if there is no/a selected save file.
+	@Author: Vannaroth Ngoc
+*/
 function update_continue_btn()
 {
 	if ($('#load-file-field').get(0).files.length === 0) {
