@@ -1,13 +1,8 @@
-i = 0;
-
-
 
 /*
-* Controller
+	@Description: Acts as the controller for the program.
+	@Authors: Vannaroth Ngoc & Enrique Rosen
 */
-
-
-
 function eventListener (id){
 	if (id == "start-btn")
 	{
@@ -30,10 +25,13 @@ function eventListener (id){
 	{
 		update_continue_btn();
 	}
+	else if(id == "save-name-field")
+	{
+		update_save_btn();
+	}
 	else if (id == "continue-btn")
 	{
 		loadFile();
-		drawCards();
 	}
 	else if (id == "back-btn")
 	{
