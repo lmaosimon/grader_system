@@ -9,11 +9,12 @@
 
 
 currentlySelected = [];
-
+/*
+	@Description: Handles the selected cards in the current hand
+	@author: Enrqiue Rosen
+*/
 function cardHandler(id)
 {
-	//console.log(typeof(id));
-
 	if (currentlySelected.includes(id))
 	{
 		currentlySelected.splice(currentlySelected.indexOf(id),1);
@@ -25,53 +26,28 @@ function cardHandler(id)
 		document.getElementById(id).style.borderColor = "red";
 
 	}
-	//console.log (currentlySelected.length);
 
-	// //for some reason this has to be done
-	// var aryLength = 0;
-	// for (var idd in currentlySelected)
-	// {
-	// 	if (typeof(idd) == typeof(5))
-	// 	{
-	// 		aryLength +=1;
-	// 	}
-	// }
-	// console.log (aryLength);
 
 	if (currentlySelected.length >= 3)
 	{
-		
+
 		document.getElementById(currentlySelected[0]).style.borderColor = "black";
 		document.getElementById(currentlySelected[1]).style.borderColor = "black";
 		document.getElementById(currentlySelected[2]).style.borderColor = "black";
-		
-
-		//console.log(currentlySelected[0]);
-		//console.log(currentlySelected[1]);
-		//console.log(currentlySelected[2]);
-
-
-		//gets card from card id
-		
-
 
 		evalSelected(currentlySelected);
 		currentlySelected = [];
 
-		
 	}
 
 }
 
+/*
+	@Description: Populates the current hand div
+	@Author: Enrique Rosen
+*/
 function drawCards()
 {
-	/*
-	for (card in current_cards)
-	{
-		//draw
-	}
-
-	*/
 	clearTable();
 
 	var element = document.createElement("table");
@@ -101,15 +77,6 @@ function drawCards()
 		}
 		currentNode.insertAdjacentHTML('beforeend','<input type="image" src="images/' + current_cards[i][0].id + '.jpg" class = "cards" id = "' + current_cards[i][0].id + '" onclick = "eventListener($(this).attr(\'id\'))"/>');
 	}
-
-
-
-	// console.log("end");
-	// cardTable.insertAdjacentHTML('beforeend','</td></tr>');
-	// //end html table
-	// cardTable.insertAdjacentHTML('beforeend',"</tbody>");
-	// cardTable.insertAdjacentHTML('beforeend','</table>');
-	
 }
 
 /*
@@ -173,6 +140,11 @@ function update_continue_btn()
 		document.getElementById('continue-btn').style.display = "inline";
 	}
 }
+
+/*
+	@Description: clears to current hand div.
+	@Author: Enrique Rosen
+*/
 function clearTable()
 {
 	document.getElementById("tableDiv").innerHTML = "";
@@ -181,6 +153,10 @@ function updateTime(time)
 {
 	//todo: implement
 }
+/*
+	@Description: updates the page to current score
+	@Author: Enrique Rosen
+*/
 function updateScore(points)
 {
 	document.getElementById("score").innerHTML = "Score: " + points;
