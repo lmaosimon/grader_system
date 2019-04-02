@@ -114,14 +114,14 @@ function drawCards()
 
 /*
 	@Description:  Updates the view to the game after loading or starting a new game.
-	@authors: Enrique Rosen & Vannaroth Ngoc
+	@authors: Enrique Rosen & Vannaroth Ngoc & Ben  Brucoli
 */
 function setGameStartView(load_game)
 {
 	document.getElementById('score').style.display = "block"
    	var el = document.getElementsByTagName('body')[0];
-	el.insertAdjacentHTML('beforeend', '<button id = "no-match-btn" onclick = "eventListener($(this).attr(\'id\'))">No Possible Matches</button>');
-	el.insertAdjacentHTML('beforeend', '<div><input type = "text" id = "save-name-field"></input><button id = "save-btn" onclick = "eventListener($(this).attr(\'id\'))">Save Game</button></div>');
+	el.insertAdjacentHTML('beforeend', '<button id = "no-match-btn" class = "no-match" onclick = "eventListener($(this).attr(\'id\'))">No Possible Matches</button>');
+	el.insertAdjacentHTML('beforeend', '<div><input type = "text" id = "save-name-field" class ="savegame"></input><button id = "save-btn" onclick = "eventListener($(this).attr(\'id\'))">Save Game</button></div>');
 	updateScore(point_counter);
 	if(load_game){
 		document.getElementById('start-btn').remove();
@@ -135,7 +135,7 @@ function setGameStartView(load_game)
 }
 /*
 	@Description: Updates view after load button is pressed to load game view
-	@author: Vannaroth Ngoc
+	@author: Vannaroth Ngoc & Ben Brucoli
 */
 function setLoadGameView()
 {
@@ -143,13 +143,13 @@ function setLoadGameView()
 	el.remove();
 	document.getElementById('load-btn').remove();
 	el = document.getElementsByTagName('body')[0];
-	el.insertAdjacentHTML('beforeend', '<button id = "back-btn" onclick = "eventListener($(this).attr(\'id\'))">Back</button>');
+	el.insertAdjacentHTML('beforeend', '<button id = "back-btn" class = "strtbutton" onclick = "eventListener($(this).attr(\'id\'))">Back</button>');
 	el.insertAdjacentHTML('beforeend', '<button type="button" id = "continue-btn" onclick = "eventListener($(this).attr(\'id\'))" style = "display: none">Continue</button>');
 	el.insertAdjacentHTML('beforeend', '<input type = "file" id = "load-file-field" onchange = "eventListener($(this).attr(\'id\'))"></Input>');
 }
 /*
 	@Description: Updates view after back button is pressed to return to the start screen.
-	@Author: Vannaroth Ngoc
+	@Author: Vannaroth Ngoc & Ben Brucoli
 */
 function setHomeView()
 {
@@ -157,7 +157,7 @@ function setHomeView()
 	document.getElementById('load-file-field').remove();
 	document.getElementById('continue-btn').remove();
 	el = document.getElementsByTagName('body')[0];
-	el.insertAdjacentHTML('beforeend', '<button id = "start-btn" onclick = "eventListener($(this).attr(\'id\'))">Start Game!</button>');
+	el.insertAdjacentHTML('beforeend', '<button id = "start-btn" class = "strtbutton" onclick = "eventListener($(this).attr(\'id\'))">Start Game!</button>');
 	el.insertAdjacentHTML('beforeend', '<button id = "load-btn" onclick = "eventListener($(this).attr(\'id\'))">Load Game!</button>');
 }
 
