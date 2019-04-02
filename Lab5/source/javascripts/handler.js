@@ -87,8 +87,6 @@ function drawCards()
 	currentNode = temp;
 	var tBody = temp;
 
-
-	
 	for (i = 0; i < current_cards.length; i++)
 	{
 		if (i % 4 == 0)
@@ -113,16 +111,22 @@ function drawCards()
 	// cardTable.insertAdjacentHTML('beforeend','</table>');
 	
 }
-function setGameStartView()
+function setGameStartView(load_game)
 {
-	var el = document.getElementById('start-btn');
-	el.remove();
-	document.getElementById('load-btn').remove();
 	document.getElementById('score').style.display = "block"
-    el = document.getElementsByTagName('body')[0];
+   	var el = document.getElementsByTagName('body')[0];
 	el.insertAdjacentHTML('beforeend', '<button id = "no-match-btn" onclick = "eventListener($(this).attr(\'id\'))">No Possible Matches</button>');
 	el.insertAdjacentHTML('beforeend', '<button id = "save-btn" onclick = "eventListener($(this).attr(\'id\'))">Save Game</button>');
-    updateScore(0);
+	updateScore(point_counter);
+	if(load_game){
+		document.getElementById('start-btn').remove();
+		document.getElementById('load-btn').remove();
+	}else{
+		document.getElementById('back-btn').remove();
+		document.getElementById('load-file-field').remove();
+		document.getElementById('continue-btn').remove();
+		drawCards();
+	}
 }
 /*
 	Updates view after load button is pressed to load game view
@@ -135,7 +139,8 @@ function setLoadGameView()
 	document.getElementById('load-btn').remove();
 	el = document.getElementsByTagName('body')[0];
 	el.insertAdjacentHTML('beforeend', '<button id = "back-btn" onclick = "eventListener($(this).attr(\'id\'))">Back</button>');
-	el.insertAdjacentHTML('beforeend', '<input type = "file" id = "input-btn" onclick = "eventListener($(this).attr(\'id\'))"></Input>');
+	el.insertAdjacentHTML('beforeend', '<button type="button" id = "continue-btn" onclick = "eventListener($(this).attr(\'id\'))" style = "display: none">Continue</button>');
+	el.insertAdjacentHTML('beforeend', '<input type = "file" id = "load-file-field" onchange = "eventListener($(this).attr(\'id\'))"></Input>');
 }
 /*
 	Updates view after back button is pressed to return to the start screen.
@@ -144,10 +149,19 @@ function setLoadGameView()
 function setHomeView()
 {
 	document.getElementById('back-btn').remove();
-	document.getElementById('input-btn').remove();
+	document.getElementById('load-file-field').remove();
+	document.getElementById('continue-btn').remove();
 	el = document.getElementsByTagName('body')[0];
 	el.insertAdjacentHTML('beforeend', '<button id = "start-btn" onclick = "eventListener($(this).attr(\'id\'))">Start Game!</button>');
 	el.insertAdjacentHTML('beforeend', '<button id = "load-btn" onclick = "eventListener($(this).attr(\'id\'))">Load Game!</button>');
+}
+function update_continue_btn()
+{
+	if ($('#load-file-field').get(0).files.length === 0) {
+		document.getElementById('continue-btn').style.display = "none";
+	}else{
+		document.getElementById('continue-btn').style.display = "inline";
+	}
 }
 function clearTable()
 {

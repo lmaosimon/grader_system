@@ -90,7 +90,6 @@ class Card{
                         console.log(cards_array[m][0]);
                         possible_set = true
                         return possible_set
-                        
                       }
                     }
                   }
@@ -102,7 +101,6 @@ class Card{
       }
     }
     return possible_set
-    
    }
 
 }
