@@ -37,7 +37,11 @@ function downloadFile(save_blob,filename){
     const a = document.createElement("a");
     a.href = url;
     a.download = filename;
+    document.body.appendChild(a);
     a.click();
-    a.remove();
-    document.addEventListener("focus", w=>{window.URL.revokeObjectURL(save_blob)});
+
+    setTimeout(function(){
+        a.remove();
+        document.addEventListener("focus", w=>{window.URL.revokeObjectURL(save_blob)});
+    },100)
 }
