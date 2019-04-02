@@ -143,9 +143,9 @@ function setLoadGameView()
 	el.remove();
 	document.getElementById('load-btn').remove();
 	el = document.getElementsByTagName('body')[0];
+	el.insertAdjacentHTML('beforeend', '<div><input type = "file" id = "load-file-field" onchange = "eventListener($(this).attr(\'id\'))"></Input></div>');
 	el.insertAdjacentHTML('beforeend', '<button id = "back-btn" class = "strtbutton" onclick = "eventListener($(this).attr(\'id\'))">Back</button>');
 	el.insertAdjacentHTML('beforeend', '<button type="button" id = "continue-btn" onclick = "eventListener($(this).attr(\'id\'))" style = "display: none">Continue</button>');
-	el.insertAdjacentHTML('beforeend', '<input type = "file" id = "load-file-field" onchange = "eventListener($(this).attr(\'id\'))"></Input>');
 }
 /*
 	@Description: Updates view after back button is pressed to return to the start screen.
