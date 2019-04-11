@@ -83,6 +83,9 @@ class Card{
 
                       if (cards_array[i][0].isSet(cards_array[k][0], cards_array[m][0])) {
                         possible_set = true
+                        console.log(cards_array[i][0]);
+                        console.log(cards_array[k][0]);
+                        console.log(cards_array[m][0]);
                         return possible_set
                       }
                     }
