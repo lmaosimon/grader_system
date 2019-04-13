@@ -19,10 +19,10 @@ Team Nexus is tasked to create a TA hiring hub more info [here](http://web.cse.o
 >bundle update
 >
 
-5.) Create the development DB by running the following in the terminal.
->sudo -u postgres createuser team_nexus
+5.) Create the development DB by running the following in the terminal with name_of_user replaced with VM user name.
+>sudo -u postgres createuser name_of_user
 
->sudo -u postgres createdb -O team_nexus FinalProject_development
+>sudo -u postgres createdb -O name_of_user FinalProject_development
 >
 
 6.)Run
