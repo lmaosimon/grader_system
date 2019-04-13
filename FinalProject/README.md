@@ -1,1 +1,32 @@
+# DESCRITPION
 
+Team Nexus is tasked to create a TA hiring hub more info [here](http://web.cse.ohio-state.edu/~sharkey.30/3901/labs/project6.html "Final Project Info").
+
+# SET-UP
+1.) Make sure you have the latest version of ruby 
+> rbenv install 2.6.0
+>
+
+2.) install Postgres by running the following in the terminal.
+>sudo apt-get install postgresql-10
+>
+
+3.) Change to the FinalProject directory and run in the terminal 
+>bundle install
+>
+
+4.) Run
+>bundle update
+>
+
+5.) Create the development DB by running the following in the terminal.
+>sudo -u postgres createuser team_nexus
+
+>sudo -u postgres createdb -O team_nexus FinalProject_development
+>
+
+6.)Run
+>rails s
+>
+
+7.) Go to the specified port in a web browser (usually localhost:3000)
