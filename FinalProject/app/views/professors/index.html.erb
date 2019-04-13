@@ -16,6 +16,7 @@
       <tr>
         <td><%= professor.fName %></td>
         <td><%= professor.lName %></td>
+        <td><%= professor.email %></td>
         <td><%= link_to 'Show', professor %></td>
         <td><%= link_to 'Edit', edit_professor_path(professor) %></td>
         <td><%= link_to 'Destroy', professor, method: :delete, data: { confirm: 'Are you sure?' } %></td>
