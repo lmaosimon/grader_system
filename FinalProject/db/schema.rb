@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_04_13_070440) do
+ActiveRecord::Schema.define(version: 2019_04_13_074259) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -19,6 +19,22 @@ ActiveRecord::Schema.define(version: 2019_04_13_070440) do
     t.string "className"
     t.integer "courseNum"
     t.string "term"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "professors", force: :cascade do |t|
+    t.string "fName"
+    t.string "lName"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "sections", force: :cascade do |t|
+    t.integer "sectionNum"
+    t.integer "courseID"
+    t.integer "profID"
+    t.integer "studentID"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end

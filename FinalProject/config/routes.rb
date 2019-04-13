@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resources :professors
+  resources :sections
   resources :courses
   resources :students
   root "application#hello"
