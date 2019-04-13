@@ -1,0 +1,11 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  className: MyString
+  courseNum: 1
+  term: MyString
+
+two:
+  className: MyString
+  courseNum: 1
+  term: MyString
