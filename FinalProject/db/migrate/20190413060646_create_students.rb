@@ -4,7 +4,6 @@ class CreateStudents < ActiveRecord::Migration[5.2]
       t.string :lName
       t.string :fName
       t.integer :buckID
-
       t.timestamps
     end
   end
