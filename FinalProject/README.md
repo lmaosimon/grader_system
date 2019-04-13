@@ -26,6 +26,8 @@ Team Nexus is tasked to create a TA hiring hub more info [here](http://web.cse.o
 >
 
 6.)Run
+>rails db:migrate
+>
 >rails s
 >
 
