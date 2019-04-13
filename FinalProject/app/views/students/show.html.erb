@@ -1,0 +1,19 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Lname:</strong>
+  <%= @student.lName %>
+</p>
+
+<p>
+  <strong>Fname:</strong>
+  <%= @student.fName %>
+</p>
+
+<p>
+  <strong>Buckid:</strong>
+  <%= @student.buckID %>
+</p>
+
+<%= link_to 'Edit', edit_student_path(@student) %> |
+<%= link_to 'Back', students_path %>
