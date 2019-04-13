@@ -1,0 +1,2 @@
+class QualifiedStudent < ApplicationRecord
+end
