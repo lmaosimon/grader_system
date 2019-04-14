@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :admins
   resources :student_applications
   resources :qualified_students
   resources :professors
