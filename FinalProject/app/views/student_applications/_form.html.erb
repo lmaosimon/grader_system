@@ -1,0 +1,32 @@
+<%= form_with(model: student_application, local: true) do |form| %>
+  <% if student_application.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(student_application.errors.count, "error") %> prohibited this student_application from being saved:</h2>
+
+      <ul>
+      <% student_application.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :phone %>
+    <%= form.number_field :phone %>
+  </div>
+
+  <div class="field">
+    <%= form.label :intrested %>
+    <%= form.text_field :intrested %>
+  </div>
+
+  <div class="field">
+    <%= form.label :studentID %>
+    <%= form.number_field :studentID %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>
