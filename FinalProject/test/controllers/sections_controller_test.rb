@@ -17,7 +17,7 @@ class SectionsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create section" do
     assert_difference('Section.count') do
-      post sections_url, params: { section: { courseID: @section.courseID, profID: @section.profID, sectionNum: @section.sectionNum, studentID: @section.studentID } }
+      post sections_url, params: { section: { course_id: @section.course_id, professor_id: @section.professor_id, section_num: @section.section_num, student_id: @section.student_id } }
     end
 
     assert_redirected_to section_url(Section.last)
@@ -34,7 +34,7 @@ class SectionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update section" do
-    patch section_url(@section), params: { section: { courseID: @section.courseID, profID: @section.profID, sectionNum: @section.sectionNum, studentID: @section.studentID } }
+    patch section_url(@section), params: { section: { course_id: @section.course_id, professor_id: @section.professor_id, section_num: @section.section_num, student_id: @section.student_id } }
     assert_redirected_to section_url(@section)
   end
 
