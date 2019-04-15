@@ -69,6 +69,6 @@ class QualifiedStudentsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def qualified_student_params
-      params.require(:qualified_student).permit(:CourseNum, :StudentID)
+      params.require(:qualified_student).permit(:course_id, :student_id, :student_id, :course_id)
     end
 end
