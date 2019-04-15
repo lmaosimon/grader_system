@@ -1,0 +1,24 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Sectionnum:</strong>
+  <%= @section.sectionNum %>
+</p>
+
+<p>
+  <strong>Courseid:</strong>
+  <%= @section.courseID %>
+</p>
+
+<p>
+  <strong>Profid:</strong>
+  <%= @section.profID %>
+</p>
+
+<p>
+  <strong>Studentid:</strong>
+  <%= @section.studentID %>
+</p>
+
+<%= link_to 'Edit', edit_section_path(@section) %> |
+<%= link_to 'Back', sections_path %>

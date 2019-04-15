@@ -1,0 +1,13 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  sectionNum: 1
+  courseID: 1
+  profID: 1
+  studentID: 1
+
+two:
+  sectionNum: 1
+  courseID: 1
+  profID: 1
+  studentID: 1

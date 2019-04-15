@@ -1,0 +1,27 @@
+<%= form_with(model: qualified_student, local: true) do |form| %>
+  <% if qualified_student.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(qualified_student.errors.count, "error") %> prohibited this qualified_student from being saved:</h2>
+
+      <ul>
+      <% qualified_student.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :CourseNum %>
+    <%= form.text_field :CourseNum %>
+  </div>
+
+  <div class="field">
+    <%= form.label :StudentID %>
+    <%= form.text_field :StudentID %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>
