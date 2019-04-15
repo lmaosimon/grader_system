@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_04_13_095241) do
+ActiveRecord::Schema.define(version: 2019_04_15_050519) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -42,19 +42,24 @@ ActiveRecord::Schema.define(version: 2019_04_13_095241) do
   end
 
   create_table "qualified_students", force: :cascade do |t|
-    t.string "CourseNum"
-    t.string "StudentID"
+    t.bigint "student_id"
+    t.bigint "course_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["course_id"], name: "index_qualified_students_on_course_id"
+    t.index ["student_id"], name: "index_qualified_students_on_student_id"
   end
 
   create_table "sections", force: :cascade do |t|
-    t.integer "sectionNum"
-    t.integer "courseID"
-    t.integer "profID"
-    t.integer "studentID"
+    t.integer "section_num"
+    t.bigint "course_id"
+    t.bigint "student_id"
+    t.bigint "professor_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["course_id"], name: "index_sections_on_course_id"
+    t.index ["professor_id"], name: "index_sections_on_professor_id"
+    t.index ["student_id"], name: "index_sections_on_student_id"
   end
 
   create_table "student_applications", force: :cascade do |t|
@@ -75,4 +80,9 @@ ActiveRecord::Schema.define(version: 2019_04_13_095241) do
     t.string "password"
   end
 
+  add_foreign_key "qualified_students", "courses"
+  add_foreign_key "qualified_students", "students"
+  add_foreign_key "sections", "courses"
+  add_foreign_key "sections", "professors"
+  add_foreign_key "sections", "students"
 end

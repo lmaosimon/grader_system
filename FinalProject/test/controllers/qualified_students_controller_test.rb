@@ -17,7 +17,7 @@ class QualifiedStudentsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create qualified_student" do
     assert_difference('QualifiedStudent.count') do
-      post qualified_students_url, params: { qualified_student: { CourseNum: @qualified_student.CourseNum, StudentID: @qualified_student.StudentID } }
+      post qualified_students_url, params: { qualified_student: { course_id: @qualified_student.course_id, student_id: @qualified_student.student_id } }
     end
 
     assert_redirected_to qualified_student_url(QualifiedStudent.last)
@@ -34,7 +34,7 @@ class QualifiedStudentsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update qualified_student" do
-    patch qualified_student_url(@qualified_student), params: { qualified_student: { CourseNum: @qualified_student.CourseNum, StudentID: @qualified_student.StudentID } }
+    patch qualified_student_url(@qualified_student), params: { qualified_student: { course_id: @qualified_student.course_id, student_id: @qualified_student.student_id } }
     assert_redirected_to qualified_student_url(@qualified_student)
   end
 
