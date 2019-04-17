@@ -1,15 +1,10 @@
-<% if user_signed_in?%>
-    <%= link_to "Sign out", destroy_user_session_path, :method => :delete %>
-    <%= current_user.email%>
-    <% if current_user.role_id == 1%>
-        <p>hello useless student</p>
+<%if user_signed_in?%>
+    <h1>Welcome <%=current_user.first_name%> <%=current_user.last_name %>!</h1>
+    <%if current_user.role_id == 1%>
+        <p>Role type: Student</p>
     <%elsif current_user.role_id == 2%>
-        <p>yo teach</p>
+        <p>Role type: Professor</p>
     <%elsif current_user.role_id == 3%>
-        <p>what up boss</p>
+        <p>Role type: Admin</p>
+    <%end%>
 <%end%>
-<%else%>
-    <%= link_to "Sign Up", new_user_registration_path%>
-    <%= link_to "Log In", new_user_session_path%>
-<%end%>
-<h1>Welcome!</h1>
