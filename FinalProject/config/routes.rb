@@ -1,9 +1,8 @@
 Rails.application.routes.draw do
   get "welcome/index"
-  devise_for :users
+  devise_for :users, :controllers => { registrations: "registrations" }
   resources :qualified_students
   resources :sections
-  resources :admins
   resources :student_applications
   resources :professors
   resources :courses
