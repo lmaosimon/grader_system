@@ -14,8 +14,8 @@ class QualifiedStudentsTest < ApplicationSystemTestCase
     visit qualified_students_url
     click_on "New Qualified Student"
 
-    fill_in "Coursenum", with: @qualified_student.CourseNum
-    fill_in "Studentid", with: @qualified_student.StudentID
+    fill_in "Course", with: @qualified_student.course_id
+    fill_in "Student", with: @qualified_student.student_id
     click_on "Create Qualified student"
 
     assert_text "Qualified student was successfully created"
@@ -26,8 +26,8 @@ class QualifiedStudentsTest < ApplicationSystemTestCase
     visit qualified_students_url
     click_on "Edit", match: :first
 
-    fill_in "Coursenum", with: @qualified_student.CourseNum
-    fill_in "Studentid", with: @qualified_student.StudentID
+    fill_in "Course", with: @qualified_student.course_id
+    fill_in "Student", with: @qualified_student.student_id
     click_on "Update Qualified student"
 
     assert_text "Qualified student was successfully updated"
