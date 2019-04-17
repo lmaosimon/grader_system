@@ -10,6 +10,7 @@
   </head>
 
   <body>
+	
     <nav class="navbar navbar-light bg-light">
       <a href="/">home</a>
       <div class="nav-item dropdown">
@@ -23,8 +24,8 @@
           <div class="dropdown-divider"></div>
           <a class="dropdown-item" href="<%=courses_path%>">All Courses</a>
         </div>
-      </div>
-      <form class="form-inline">
+    </div>
+      <form class="form">
         <div style="padding-left: 10px;">
           <% if user_signed_in?%>
             <%= link_to "Sign out", destroy_user_session_path, :method => :delete %>
@@ -41,4 +42,5 @@
     </nav>
     <%= yield %>
   </body>
+</div>
 </html>

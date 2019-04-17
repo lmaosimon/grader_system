@@ -1,10 +1,20 @@
+<div class="comtainer">
+<div class="card">
 <%if user_signed_in?%>
     <h1>Welcome <%=current_user.first_name%> <%=current_user.last_name %>!</h1>
     <%if current_user.role_id == 1%>
         <p>Role type: Student</p>
     <%elsif current_user.role_id == 2%>
         <p>Role type: Professor</p>
+	<div style="text-left">
+	<a class = "btn btn-outline-primary" href = "<%new_user_session_path%>" role = "buttom">
+	  Make a Recommendation
+	</a>
+	</div>
     <%elsif current_user.role_id == 3%>
         <p>Role type: Admin</p>
     <%end%>
 <%end%>
+</div>
+</div>
+
