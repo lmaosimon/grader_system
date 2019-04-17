@@ -10,8 +10,35 @@
   </head>
 
   <body>
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
+    <nav class="navbar navbar-light bg-light">
+      <a href="/">home</a>
+      <div class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          View
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <a class="dropdown-item" href="<%=students_path%>">Students</a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="<%=professors_path%>">Professors_path</a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="<%=courses_path%>">All Courses</a>
+        </div>
+      </div>
+      <form class="form-inline">
+        <div style="padding-left: 10px;">
+          <% if user_signed_in?%>
+            <%= link_to "Sign out", destroy_user_session_path, :method => :delete %>
+          <%else%>
+            <a class="btn btn-outline-primary" href="<%=new_user_session_path%>" role="button">
+              Login
+            </a>
+            <a class="btn btn-outline-success" href="<%=new_user_registration_path%>" role="button">
+              Sign Up
+            </a>
+          <%end%>
+        </div>
+      </form>
+    </nav>
     <%= yield %>
   </body>
 </html>
