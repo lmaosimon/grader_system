@@ -10,19 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_04_13_095241) do
+ActiveRecord::Schema.define(version: 2019_04_17_020948) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
-
-  create_table "admins", force: :cascade do |t|
-    t.string "fName"
-    t.string "lName"
-    t.string "email"
-    t.string "password"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
 
   create_table "courses", force: :cascade do |t|
     t.string "className"
@@ -42,19 +33,30 @@ ActiveRecord::Schema.define(version: 2019_04_13_095241) do
   end
 
   create_table "qualified_students", force: :cascade do |t|
-    t.string "CourseNum"
-    t.string "StudentID"
+    t.bigint "student_id"
+    t.bigint "course_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["course_id"], name: "index_qualified_students_on_course_id"
+    t.index ["student_id"], name: "index_qualified_students_on_student_id"
+  end
+
+  create_table "roles", force: :cascade do |t|
+    t.string "role_title"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
   create_table "sections", force: :cascade do |t|
-    t.integer "sectionNum"
-    t.integer "courseID"
-    t.integer "profID"
-    t.integer "studentID"
+    t.integer "section_num"
+    t.bigint "course_id"
+    t.bigint "student_id"
+    t.bigint "professor_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["course_id"], name: "index_sections_on_course_id"
+    t.index ["professor_id"], name: "index_sections_on_professor_id"
+    t.index ["student_id"], name: "index_sections_on_student_id"
   end
 
   create_table "student_applications", force: :cascade do |t|
@@ -75,4 +77,27 @@ ActiveRecord::Schema.define(version: 2019_04_13_095241) do
     t.string "password"
   end
 
+  create_table "users", force: :cascade do |t|
+    t.bigint "role_id", default: 1
+    t.string "first_name", default: "", null: false
+    t.string "last_name", default: "", null: false
+    t.string "buck_id"
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["role_id"], name: "index_users_on_role_id"
+  end
+
+  add_foreign_key "qualified_students", "courses"
+  add_foreign_key "qualified_students", "students"
+  add_foreign_key "sections", "courses"
+  add_foreign_key "sections", "professors"
+  add_foreign_key "sections", "students"
+  add_foreign_key "users", "roles"
 end

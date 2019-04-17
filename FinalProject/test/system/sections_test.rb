@@ -14,10 +14,10 @@ class SectionsTest < ApplicationSystemTestCase
     visit sections_url
     click_on "New Section"
 
-    fill_in "Courseid", with: @section.courseID
-    fill_in "Profid", with: @section.profID
-    fill_in "Sectionnum", with: @section.sectionNum
-    fill_in "Studentid", with: @section.studentID
+    fill_in "Course", with: @section.course_id
+    fill_in "Professor", with: @section.professor_id
+    fill_in "Section num", with: @section.section_num
+    fill_in "Student", with: @section.student_id
     click_on "Create Section"
 
     assert_text "Section was successfully created"
@@ -28,10 +28,10 @@ class SectionsTest < ApplicationSystemTestCase
     visit sections_url
     click_on "Edit", match: :first
 
-    fill_in "Courseid", with: @section.courseID
-    fill_in "Profid", with: @section.profID
-    fill_in "Sectionnum", with: @section.sectionNum
-    fill_in "Studentid", with: @section.studentID
+    fill_in "Course", with: @section.course_id
+    fill_in "Professor", with: @section.professor_id
+    fill_in "Section num", with: @section.section_num
+    fill_in "Student", with: @section.student_id
     click_on "Update Section"
 
     assert_text "Section was successfully updated"
