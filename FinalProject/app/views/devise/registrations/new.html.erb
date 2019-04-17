@@ -4,6 +4,18 @@
   <%= render "devise/shared/error_messages", resource: resource %>
 
   <div class="field">
+    <%= f.label :first_name %><br />
+    <%= f.text_field :first_name, autofocus: true%>
+  </div>
+  <div class="field">
+    <%= f.label :last_name %><br />
+    <%= f.text_field :last_name, autofocus: true%>
+  </div>
+  <div class="field">
+    <%= f.label :buck_id %><br />
+    <%= f.text_field :buck_id, autofocus: true%>
+  </div>
+  <div class="field">
     <%= f.label :email %><br />
     <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
   </div>
@@ -20,6 +32,12 @@
     <%= f.label :password_confirmation %><br />
     <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
   </div>
+
+  <p>
+    <b>Role</b><br />
+    <%= f.radio_button :role_id, "1" %> student<br />
+    <%= f.radio_button :role_id, "2" %> professor<br />
+</p>
 
   <div class="actions">
     <%= f.submit "Sign up" %>
