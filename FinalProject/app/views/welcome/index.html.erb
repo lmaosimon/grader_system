@@ -11,9 +11,9 @@
         <%elsif current_user.role_id == 2%>
             <p>Role type: Professor</p>
         <div style="text-left">
-        <a class = "btn btn-outline-primary" href = "<%new_user_session_path%>" role = "button">
-        Make a Recommendation
-        </a>
+        <input type="button" onclick="location.href='./student_applications/new';" value="Create New Application" />
+        <input type="button" onclick="location.href='./student_applications';" value="Update Submission" />
+        <input type="button" onclick="alert('Application Pending')"; value = "Check Application Status" />
         </div>
         <%elsif current_user.role_id == 3%>
             <p>Role type: Admin</p>
