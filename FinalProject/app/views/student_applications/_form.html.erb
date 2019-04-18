@@ -1,6 +1,6 @@
 <body class="bg">
 <div class = "card text-center my-5 mx-auto rounded" style="width: 50rem;">
-<div class="card-header h2">Student Recommendation </div>
+<div class="card-header h2">Submit Application </div>
 
 <%= form_with(model: student_application, local: true) do |form| %>
   <% if student_application.errors.any? %>
@@ -21,16 +21,17 @@
     <br>
     <%= form.label :Phone %>
     <%= form.number_field :phone, autofocus: true %>
+    <br>
   </div>
 
   <div class="field">
-    <%= form.label :intrested %>
-    <%= form.text_field :intrested, autofocus: true  %>
     Enter CSE Classes Interested In:
     <br>
     <%= form.label :interested %>
     <%= form.text_field :interested, autofocus: true  %>
+    <br>
     Example: 2221, 2222
+    <br>
   </div>
 
   <div class="field">
