@@ -3,7 +3,7 @@ class CreateStudentApplications < ActiveRecord::Migration[5.2]
     create_table :student_applications do |t|
       t.integer :phone
       t.string :intrested
-      t.integer :studentID
+      t.integer :BuckID
 
       t.timestamps
     end
