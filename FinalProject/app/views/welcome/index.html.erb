@@ -2,6 +2,10 @@
     <div class="card">
     <%if user_signed_in?%>
         <h1>Welcome <%=current_user.first_name%> <%=current_user.last_name %>!</h1>
+        <p><%=current_user.first_name%></p>
+        <p><%=current_user.last_name%></p>
+        <p><%=current_user.buck_id%></p>
+        <div class="card">
         <%if current_user.role_id == 1%>
             <p>Role type: Student</p>
             <div style="text-left">
@@ -10,11 +14,11 @@
             </div>
         <%elsif current_user.role_id == 2%>
             <p>Role type: Professor</p>
-        <div style="text-left">
-        <input type="button" onclick="location.href='./student_applications/new';" value="Create New Application" />
-        <input type="button" onclick="location.href='./student_applications';" value="Update Submission" />
-        <input type="button" onclick="alert('Application Pending')"; value = "Check Application Status" />
-        </div>
+            <div style="text-left">
+            <input type="button" onclick="location.href='./student_applications/new';" value="Create New Application" />
+            <input type="button" onclick="location.href='./student_applications';" value="Update Submission" />
+            <input type="button" onclick="alert('Application Pending')"; value = "Check Application Status" />
+            </div>
         <%elsif current_user.role_id == 3%>
             <p>Role type: Admin</p>
         <%end%>
