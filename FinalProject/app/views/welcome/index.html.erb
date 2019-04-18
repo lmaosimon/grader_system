@@ -1,10 +1,18 @@
+
+
 <%if user_signed_in?%>
-    <h1>Welcome <%=current_user.first_name%> <%=current_user.last_name %>!</h1>
+    <div class = header>
+    <h1 >Welcome <%=current_user.first_name%> <%=current_user.last_name %>!</h1></div>
     <%if current_user.role_id == 1%>
+        <link rel="stylesheet" href="students.scss" >
         <p>Role type: Student</p>
     <%elsif current_user.role_id == 2%>
+        <link rel="stylesheet" href="professors.scss" >
         <p>Role type: Professor</p>
     <%elsif current_user.role_id == 3%>
+        <link rel="stylesheet" href="welcome.scss" >
         <p>Role type: Admin</p>
+        <%=image_tag("admin.png", alt: "admin")%>
     <%end%>
 <%end%>
+
