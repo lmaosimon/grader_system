@@ -13,7 +13,8 @@
 	
     <nav class="navbar navbar-light bg-light">
       <a href="/">home</a>
-      <div class="nav-item dropdown">
+          <% if user_signed_in?%>
+                <div class="nav-item dropdown">
         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
           View
         </a>
@@ -25,11 +26,12 @@
           <a class="dropdown-item" href="<%=courses_path%>">All Courses</a>
         </div>
     </div>
-      <form class="form">
+    <form class="form">
         <div style="padding-left: 10px;">
-          <% if user_signed_in?%>
             <%= link_to "Sign out", destroy_user_session_path, :method => :delete %>
           <%else%>
+          <form class="form">
+        <div style="padding-left: 10px;">
             <a class="btn btn-outline-primary" href="<%=new_user_session_path%>" role="button">
               Login
             </a>
