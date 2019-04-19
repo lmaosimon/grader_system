@@ -25,10 +25,23 @@ Team Nexus is tasked to create a TA hiring hub more info [here](http://web.cse.o
 >sudo -u postgres createdb -O name_of_user FinalProject_development
 >
 
-6.)Run
->rails db:migrate
+6.) open up psql
+>sudo -u postgres -i
+>
+>psql
+>
+
+
+7.) Grant additional permissions by running in the postgres CLI (replace name_of_user with name in step 5).
+>ALTER USER name_of_user CREATEDB;
+>
+
+8.)Open up another terminal window to the FinalProject directory
+
+9.)Run
+>rails db:setup
 >
 >rails s
 >
 
-7.) Go to the specified port in a web browser (usually localhost:3000)
+9.) Go to the specified port in a web browser (usually localhost:3000)
