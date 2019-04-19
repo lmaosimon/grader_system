@@ -44,4 +44,4 @@ Team Nexus is tasked to create a TA hiring hub more info [here](http://web.cse.o
 >rails s
 >
 
-9.) Go to the specified port in a web browser (usually localhost:3000)
+10.) Go to the specified port in a web browser (usually localhost:3000)
