@@ -1,0 +1,50 @@
+<body class="bg">
+<div class = "card text-center my-5 mx-auto rounded" style="width: 50rem;">
+<div class="card-header h2">Submit Application </div>
+
+<%= form_with(model: student_application, local: true) do |form| %>
+  <% if student_application.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(student_application.errors.count, "error") %> prohibited this student_application from being saved:</h2>
+
+      <ul>
+      <% student_application.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+ <div class="field">
+    <%= form.label :phone %>
+    Enter Phone Number:
+    <br>
+    <%= form.label :Phone %>
+    <%= form.number_field :phone, autofocus: true %>
+    <br>
+  </div>
+
+  <div class="field">
+    Enter CSE Classes Interested In:
+    <br>
+    <%= form.label :interested %>
+    <%= form.text_field :interested, autofocus: true  %>
+    <br>
+    Example: 2221, 2222
+    <br>
+  </div>
+
+  <div class="field">
+    Enter  BuckID:
+    <br>
+    <%= form.label :buckID %>
+    <%= form.number_field :buckID, autofocus: true  %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+  </div>
+  </div>
+</body>
+<% end %>
