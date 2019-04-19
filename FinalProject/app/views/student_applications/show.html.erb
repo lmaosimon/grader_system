@@ -1,0 +1,19 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Phone:</strong>
+  <%= @student_application.phone %>
+</p>
+
+<p>
+  <strong>Intrested:</strong>
+  <%= @student_application.intrested %>
+</p>
+
+<p>
+  <strong>Studentid:</strong>
+  <%= @student_application.studentID %>
+</p>
+
+<%= link_to 'Edit', edit_student_application_path(@student_application) %> |
+<%= link_to 'Back', student_applications_path %>
