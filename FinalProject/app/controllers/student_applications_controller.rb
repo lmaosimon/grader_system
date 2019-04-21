@@ -25,10 +25,10 @@ class StudentApplicationsController < ApplicationController
   # POST /student_applications.json
   def create
     @student_application = StudentApplication.new(student_application_params)
-
+    @student_application.user_id = current_user.id
     respond_to do |format|
       if @student_application.save
-        format.html { redirect_to @student_application, notice: 'Student application was successfully created.' }
+        format.html { redirect_to @student_application, notice: "Student application was successfully created." }
         format.json { render :show, status: :created, location: @student_application }
       else
         format.html { render :new }
@@ -42,7 +42,7 @@ class StudentApplicationsController < ApplicationController
   def update
     respond_to do |format|
       if @student_application.update(student_application_params)
-        format.html { redirect_to @student_application, notice: 'Student application was successfully updated.' }
+        format.html { redirect_to @student_application, notice: "Student application was successfully updated." }
         format.json { render :show, status: :ok, location: @student_application }
       else
         format.html { render :edit }
@@ -56,19 +56,20 @@ class StudentApplicationsController < ApplicationController
   def destroy
     @student_application.destroy
     respond_to do |format|
-      format.html { redirect_to student_applications_url, notice: 'Student application was successfully destroyed.' }
+      format.html { redirect_to student_applications_url, notice: "Student application was successfully destroyed." }
       format.json { head :no_content }
     end
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_student_application
-      @student_application = StudentApplication.find(params[:id])
-    end
 
-    # Never trust parameters from the scary internet, only allow the white list through.
-    def student_application_params
-      params.require(:student_application).permit(:phone, :intrested, :studentID)
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_student_application
+    @student_application = StudentApplication.find(params[:id])
+  end
+
+  # Never trust parameters from the scary internet, only allow the white list through.
+  def student_application_params
+    params.require(:student_application).permit(:phone, :interested, :user_id)
+  end
 end
