@@ -14,9 +14,9 @@ class StudentApplicationsTest < ApplicationSystemTestCase
     visit student_applications_url
     click_on "New Student Application"
 
-    fill_in "Intrested", with: @student_application.intrested
+    fill_in "interested", with: @student_application.interested
     fill_in "Phone", with: @student_application.phone
-    fill_in "Studentid", with: @student_application.studentID
+    fill_in "user_id", with: @student_application.user_id
     click_on "Create Student application"
 
     assert_text "Student application was successfully created"
@@ -27,9 +27,9 @@ class StudentApplicationsTest < ApplicationSystemTestCase
     visit student_applications_url
     click_on "Edit", match: :first
 
-    fill_in "Intrested", with: @student_application.intrested
+    fill_in "interested", with: @student_application.interested
     fill_in "Phone", with: @student_application.phone
-    fill_in "Studentid", with: @student_application.studentID
+    fill_in "user_id", with: @student_application.user_id
     click_on "Update Student application"
 
     assert_text "Student application was successfully updated"
