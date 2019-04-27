@@ -5,9 +5,6 @@
 #
 #   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
 #   Character.create(name: 'Luke', movie: movies.first)
-
-Role.create(role_title: "student")
-Role.create(role_title: "professor")
-Role.create(role_title: "admin")
-
-user = User.create! :first_name => "Admin", :last_name => "Admin", :buck_id => 000000000000, :role_id => 3, :email => "admin@admin.com", :password => "123456", :password_confirmation => "123456"
+admin = User.create! :first_name => "Admin", :last_name => "Admin", :buck_id => 000000000000, :role => "ADMIN", :email => "admin@admin.com", :password => "123456", :password_confirmation => "123456"
+student = User.create! :first_name => "Student", :last_name => "Student", :buck_id => 11111111111, :role => "STUDENT", :email => "student@student.com", :password => "123456", :password_confirmation => "123456"
+teacher = User.create! :first_name => "Teacher", :last_name => "Teacher", :buck_id => 22222222222, :role => "TEACHER", :email => "teacher@teacher.com", :password => "123456", :password_confirmation => "123456"
