@@ -1,4 +1,24 @@
 <p id="notice"><%= notice %></p>
+<h1>Your Application</h1>
+<p>
+  <strong>first_name:</strong>
+  <%=current_user.first_name%>
+</p>
+
+<p>
+  <strong>last_name:</strong>
+  <%=current_user.last_name%>
+</p>
+
+<p>
+  <strong>buck_id:</strong>
+  <%=current_user.buck_id%>
+</p>
+
+<p>
+  <strong>email:</strong>
+  <%=current_user.email%>
+</p>
 
 <p>
   <strong>Phone:</strong>
@@ -6,14 +26,13 @@
 </p>
 
 <p>
-  <strong>Intrested:</strong>
-  <%= @student_application.intrested %>
+  <strong>interested:</strong>
+  <%= @student_application.interested %>
 </p>
 
 <p>
-  <strong>Studentid:</strong>
-  <%= @student_application.studentID %>
+  <strong>Status:</strong>
+  <%=@student_application.status%>
 </p>
 
-<%= link_to 'Edit', edit_student_application_path(@student_application) %> |
-<%= link_to 'Back', student_applications_path %>
+<%= link_to 'Edit', edit_student_application_path(@student_application) %>
