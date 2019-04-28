@@ -70,6 +70,6 @@ class SectionsController < ApplicationController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def section_params
-    params.require(:section).permit(:section_num, :course_id, :student_id, :professor_id, :start_time, :end_time)
+    params.require(:section).permit(:section_num, :course_id, :student_id, :professor_id, :start_time, :end_time, :days)
   end
 end
