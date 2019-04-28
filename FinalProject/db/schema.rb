@@ -10,38 +10,38 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_04_21_062559) do
+ActiveRecord::Schema.define(version: 2019_04_28_055620) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
   create_table "courses", force: :cascade do |t|
-    t.string "className"
-    t.integer "courseNum"
+    t.string "class_name"
+    t.integer "course_num"
     t.string "term"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
   create_table "qualified_students", force: :cascade do |t|
-    t.bigint "student_id"
+    t.bigint "user_id"
     t.bigint "course_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["course_id"], name: "index_qualified_students_on_course_id"
-    t.index ["student_id"], name: "index_qualified_students_on_student_id"
+    t.index ["user_id"], name: "index_qualified_students_on_user_id"
   end
 
   create_table "sections", force: :cascade do |t|
     t.integer "section_num"
+    t.integer "student_id"
+    t.integer "professor_id"
     t.bigint "course_id"
-    t.bigint "student_id"
-    t.bigint "professor_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.time "start_time"
+    t.time "end_time"
     t.index ["course_id"], name: "index_sections_on_course_id"
-    t.index ["professor_id"], name: "index_sections_on_professor_id"
-    t.index ["student_id"], name: "index_sections_on_student_id"
   end
 
   create_table "student_applications", force: :cascade do |t|
@@ -55,7 +55,7 @@ ActiveRecord::Schema.define(version: 2019_04_21_062559) do
   end
 
   create_table "users", force: :cascade do |t|
-    t.string "role", default: "STUDENT"
+    t.string "role", default: "STUDENT", null: false
     t.string "first_name", default: "", null: false
     t.string "last_name", default: "", null: false
     t.string "buck_id"
@@ -71,6 +71,7 @@ ActiveRecord::Schema.define(version: 2019_04_21_062559) do
   end
 
   add_foreign_key "qualified_students", "courses"
+  add_foreign_key "qualified_students", "users"
   add_foreign_key "sections", "courses"
   add_foreign_key "student_applications", "users"
 end
