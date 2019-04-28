@@ -17,6 +17,7 @@
   </div>
 
   <div class="field">
+    <%= form.label :course_id %>
    <%=select("section", "course_id", Course.all.collect {|c| [ c.course_num, c.id ] }, { :include_blank => true })%>
   </div>
 
@@ -30,10 +31,15 @@
     <%= form.number_field :professor_id %>
   </div>
 
-   <div class="field">
+  <div class="field">
     <%= form.label :time %>
     <%= form.time_field :start_time %> to <%= form.time_field :end_time %>
   </div>
+
+ <div class="field">
+    <%= form.label :days%>
+    <%= form.text_field :days%>
+</div>
 
   <div class="actions">
     <%= form.submit %>

@@ -7,7 +7,7 @@
     <tr>
       <th>Section num</th>
       <th>Course</th>
-      <th>Student</th>
+      <th>TA</th>
       <th>Professor</th>
       <th>Time</th>
       <th colspan="5"></th>
@@ -18,9 +18,9 @@
     <% @sections.each do |section| %>
       <tr>
         <td><%= section.section_num %></td>
-        <td><%= section.course_id %></td>
-        <td><%= section.student_id %></td>
-        <td><%= section.professor_id %></td>
+        <td>CSE<%= Course.find_by(id: section.course_id).course_num%></td>
+        <td><%= User.find_by(id: section.student_id).first_name%> <%= User.find_by(id: section.student_id).last_name %></td>
+        <td><%= User.find_by(id: section.professor_id).first_name%> <%= User.find_by(id: section.professor_id).last_name %></td>
         <td><%= section.start_time.to_s.match(/\d\d:\d\d/)%> - <%= section.end_time.to_s.match(/\d\d:\d\d/)%> </td>
         <td><%= link_to 'Show', section %></td>
         <td><%= link_to 'Edit', edit_section_path(section) %></td>
