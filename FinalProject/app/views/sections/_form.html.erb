@@ -17,8 +17,7 @@
   </div>
 
   <div class="field">
-    <%= form.label :course_id %>
-    <%= form.number_field :course_id %>
+   <%=select("section", "course_id", Course.all.collect {|c| [ c.course_num, c.id ] }, { :include_blank => true })%>
   </div>
 
   <div class="field">
