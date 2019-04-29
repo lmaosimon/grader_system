@@ -1,10 +1,18 @@
 Rails.application.routes.draw do
   get "welcome/index"
   devise_for :users, :controllers => { registrations: "registrations" }
+
+  resources :student_applications do
+    collection do
+      get "pending" # generate  get "/products/most_popular"
+    end
+  end
+
   resources :qualified_students
   resources :sections
   resources :student_applications
   resources :courses
+
   resources :student_applications do
     member do
       get "approve"

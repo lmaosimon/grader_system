@@ -1,0 +1,30 @@
+<p id="notice"><%= notice %></p>
+
+<h1>Student Applications</h1>
+<table>
+  <thead>
+    <tr>
+      <th>Phone</th>
+      <th>interested</th>
+      <th>user_id</th>
+      <th>status</th>
+      <th colspan="4"></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @student_applications.each do |student_application| %>
+      <tr>
+        <%if current_user.role == "ADMIN"%>
+          <td><%= student_application.phone %></td>
+          <td><%= student_application.interested %></td>
+          <td><%= User.find_by(id: student_application.user_id).buck_id %></td>
+          <td><%= student_application.status %></td>
+          <td><%= link_to 'Show', student_application %></td>
+          <td><%= link_to 'Approve', approve_student_application_path(:id => student_application.id) %></td>
+          <td><%= link_to 'Reject', reject_student_application_path(:id => student_application.id) %></td>
+        <%end%>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<br>
