@@ -75,12 +75,16 @@ class StudentApplicationsController < ApplicationController
     end
   end
 
+  def pending
+    @student_applications = StudentApplication.all.where("status = 'PENDING'")
+  end
+
   # DELETE /student_applications/1
   # DELETE /student_applications/1.json
   def destroy
     @student_application.destroy
     respond_to do |format|
-      format.html { redirect_to student_applications_url, notice: "Student application was successfully destroyed." }
+      format.html { redirect_to student_applications_url, notice: "application was successfully destroyed." }
       format.json { head :no_content }
     end
   end

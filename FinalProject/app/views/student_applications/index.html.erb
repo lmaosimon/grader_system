@@ -14,7 +14,7 @@
   <tbody>
     <% @student_applications.each do |student_application| %>
       <tr>
-        <%if current_user.role == "ADMIN" %>
+        <%if current_user.role == "ADMIN"%>
           <td><%= student_application.phone %></td>
           <td><%= student_application.interested %></td>
           <td><%= User.find_by(id: student_application.user_id).buck_id %></td>
