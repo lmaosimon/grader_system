@@ -17,6 +17,8 @@
           <td><%= student_application.phone %></td>
           <td><%= student_application.interested %></td>
           <td><%= User.find_by(id: student_application.user_id).buck_id %></td>
+          <td><%= link_to 'Approve', approve_student_application_path(:id => student_application.id) %></td>
+          <td><%= link_to 'Reject', reject_student_application_path(:id => student_application.id) %></td>
           <td><%= link_to 'Show', student_application %></td>
           <td><%= link_to 'Destroy', student_application, method: :delete, data: { confirm: 'Are you sure?' } %></td>
         <%elsif current_user.role == "STUDENT" && student_application.user_id == current_user.id%>
