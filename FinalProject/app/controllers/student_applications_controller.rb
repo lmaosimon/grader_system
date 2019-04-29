@@ -51,6 +51,30 @@ class StudentApplicationsController < ApplicationController
     end
   end
 
+  def approve
+    if (current_user.role == "ADMIN")
+      @student_application = StudentApplication.find(params[:id])
+      @student_application.status = "APPROVED"
+      @student_application.save
+      respond_to do |format|
+        format.html { redirect_to student_applications_url, notice: "Student Application Approved" }
+        format.json { head :no_content }
+      end
+    end
+  end
+
+  def reject
+    if (current_user.role == "ADMIN")
+      @student_application = StudentApplication.find(params[:id])
+      @student_application.status = "REJECTED"
+      @student_application.save
+      respond_to do |format|
+        format.html { redirect_to student_applications_url, notice: "Student Application Rejected" }
+        format.json { head :no_content }
+      end
+    end
+  end
+
   # DELETE /student_applications/1
   # DELETE /student_applications/1.json
   def destroy
@@ -70,6 +94,6 @@ class StudentApplicationsController < ApplicationController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def student_application_params
-    params.require(:student_application).permit(:phone, :interested, :user_id)
+    params.require(:student_application).permit(:phone, :interested, :user_id, :id, :status)
   end
 end
