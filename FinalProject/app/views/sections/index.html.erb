@@ -1,62 +1,68 @@
 <p id="notice"><%= notice %></p>
 
-<h1>Sections</h1>
+<body class="bg">
+<div class = "card text-center my-5 mx-auto rounded" style="width: 100rem;">
+<div class="card-header h2">Sections </div>
 
-<table>
-  <thead>
-    <tr>
-      <th>Section</th>
-      <th>Course</th>
-      <%if current_user.role == "ADMIN"%>
-        <th>TA</th>
-      <%end%>
-      <th>Professor</th>
-      <th>Time</th>
-      <th>Days</th>
-      <th colspan="5"></th>
-    </tr>
-  </thead>
+	<table>
+  	<thead>
+  	  <tr>
+  	    <th>Section</th>
+  	    <th>Course</th>
+  	    <%if current_user.role == "ADMIN"%>
+  	      <th>TA</th>
+  	    <%end%>
+  	    <th>Professor</th>
+  	    <th>Time</th>
+  	    <th>Days</th>
+  	    <th colspan="7"></th>
+  	  </tr>
+  	</thead>
 
-  <tbody>
-    <% @sections.each do |section| %>
-      <%if current_user.role == "ADMIN"%>
-        <tr>
-          <td><%= section.section_num %></td>
-          <td>CSE<%= Course.find_by(id: section.course_id).course_num%></td>
-          <%if section.student_id.nil?%>
-          <td></td>
-          <%else%>
-            <td><%= User.find_by(id: section.student_id).first_name%> <%= User.find_by(id: section.student_id).last_name %></td>
-          <%end%>
-          <%if section.professor_id.nil?%>
-          <td>N/A</td>
-          <%else%>
-            <td><%= User.find_by(id: section.professor_id).first_name%> <%= User.find_by(id: section.professor_id).last_name %></td>
-          <%end%>
-          <td><%= section.start_time.to_s.match(/\d\d:\d\d/)%> - <%= section.end_time.to_s.match(/\d\d:\d\d/)%> </td>
-          <td><%=section.days%> </td>
-          <td><%= link_to 'Show', section %></td>
-          <td><%= link_to 'Edit', edit_section_path(section) %></td>
-          <td><%= link_to 'Destroy', section, method: :delete, data: { confirm: 'Are you sure?' } %></td>
-        </tr>
-      <%elsif current_user.role = "STUDENT" && section.student_id.nil?%>
-        <tr>
-          <td><%= section.section_num %></td>
-          <td>CSE<%= Course.find_by(id: section.course_id).course_num%></td>
-          <%if section.professor_id.nil?%>
-          <td>N/A</td>
-          <%else%>
-            <td><%= User.find_by(id: section.professor_id).first_name%> <%= User.find_by(id: section.professor_id).last_name %></td>
-          <%end%>
-          <td><%= section.start_time.to_s.match(/\d\d:\d\d/)%> - <%= section.end_time.to_s.match(/\d\d:\d\d/)%> </td>
-          <td><%=section.days%> </td>
-        </tr>
-      <%end%>
-    <% end %>
-  </tbody>
-</table>
-<br>
+  	<tbody>
+  	  <% @sections.each do |section| %>
+  	    <%if current_user.role == "ADMIN"%>
+  	      <tr>
+  	        <td><%= section.section_num %></td>
+  	        <td>CSE<%= Course.find_by(id: section.course_id).course_num%></td>
+  	        <%if section.student_id.nil?%>
+  	        <td></td>
+  	        <%else%>
+  	          <td><%= User.find_by(id: section.student_id).first_name%> <%= User.find_by(id: section.student_id).last_name %></td>
+  	        <%end%>
+  	        <%if section.professor_id.nil?%>
+  	        <td>N/A</td>
+  	        <%else%>
+  	          <td><%= User.find_by(id: section.professor_id).first_name%> <%= User.find_by(id: section.professor_id).last_name %></td>
+  	        <%end%>
+  	        <td><%= section.start_time.to_s.match(/\d\d:\d\d/)%> - <%= section.end_time.to_s.match(/\d\d:\d\d/)%> </td>
+  	        <td><%=section.days%> </td>
+  	        <td><%= link_to 'Show', section %></td>
+  	        <td><%= link_to 'Edit', edit_section_path(section) %></td>
+  	        <td><%= link_to 'Destroy', section, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+  	      </tr>
+  	    <%elsif current_user.role = "STUDENT" && section.student_id.nil?%>
+  	      <tr>
+  	        <td><%= section.section_num %></td>
+  	        <td>CSE<%= Course.find_by(id: section.course_id).course_num%></td>
+  	        <%if section.professor_id.nil?%>
+  	        <td>N/A</td>
+  	        <%else%>
+  	          <td><%= User.find_by(id: section.professor_id).first_name%> <%= User.find_by(id: section.professor_id).last_name %></td>
+  	        <%end%>
+  	        <td><%= section.start_time.to_s.match(/\d\d:\d\d/)%> - <%= section.end_time.to_s.match(/\d\d:\d\d/)%> </td>
+  	        <td><%=section.days%> </td>
+  	      </tr>
+  	    <%end%>
+  	  <% end %>
+  	</tbody>
+	</table>
+  <br>
 
 <%if current_user.role == "ADMIN"%>
-  <%= link_to 'New Section', new_section_path %>
+  <div class = "card-footer">
+    <%= link_to 'New Section', new_section_path %>
+  </div>
 <%end%>
+</div>
+</body>

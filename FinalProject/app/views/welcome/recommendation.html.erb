@@ -28,7 +28,7 @@
   <% if devise_mapping.rememberable? %>
     <div class="field">
       <%= f.label :Notes %>
-      <%= f.text_field :Notes, autofocus: true %>
+      <%= f.text_area :Notes, autofocus: true, size: '50x10' %>
     </div>
   <% end %>
 

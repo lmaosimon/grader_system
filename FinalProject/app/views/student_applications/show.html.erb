@@ -1,38 +1,43 @@
 <p id="notice"><%= notice %></p>
-<h1>Your Application</h1>
-<p>
-  <strong>first_name:</strong>
-  <%=current_user.first_name%>
-</p>
+<body class="bg">
+<div class = "card text-center my-5 mx-auto rounded" style="width: 25rem;">
+<div class="card-header h1">Your Application </div>
+	<p>
+	  <strong>first_name:</strong>
+	  <%=current_user.first_name%>
+	</p>
 
-<p>
-  <strong>last_name:</strong>
-  <%=current_user.last_name%>
-</p>
+	<p>
+	  <strong>last_name:</strong>
+	  <%=current_user.last_name%>
+	</p>
 
-<p>
-  <strong>buck_id:</strong>
-  <%=current_user.buck_id%>
-</p>
+	<p>
+	  <strong>buck_id:</strong>
+	  <%=current_user.buck_id%>
+	</p>
 
-<p>
-  <strong>email:</strong>
-  <%=current_user.email%>
-</p>
+	<p>
+	  <strong>email:</strong>
+	  <%=current_user.email%>
+	</p>
 
-<p>
-  <strong>Phone:</strong>
-  <%= @student_application.phone %>
-</p>
+	<p>
+	  <strong>Phone:</strong>
+	  <%= @student_application.phone %>
+	</p>
 
-<p>
-  <strong>interested:</strong>
-  <%= @student_application.interested %>
-</p>
+	<p>
+	  <strong>interested:</strong>
+	  <%= @student_application.interested %>
+	</p>
 
-<p>
-  <strong>Status:</strong>
-  <%=@student_application.status%>
-</p>
-
-<%= link_to 'Edit', edit_student_application_path(@student_application) %>
+	<p>
+	  <strong>Status:</strong>
+	  <%=@student_application.status%>
+	</p>
+	<div class = "card-footer">
+		<%= link_to 'Edit', edit_student_application_path(@student_application) %>
+	</div>
+</div>
+</body>
