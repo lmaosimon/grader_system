@@ -2,6 +2,8 @@
 
 Team Nexus is tasked to create a TA hiring hub more info [here](http://web.cse.ohio-state.edu/~sharkey.30/3901/labs/project6.html "Final Project Info").
 
+While our version on heroku is [here](https://secure-citadel-39480.herokuapp.com/).
+
 # SET-UP
 1.) Make sure you have the latest version of ruby 
 > rbenv install 2.6.0
