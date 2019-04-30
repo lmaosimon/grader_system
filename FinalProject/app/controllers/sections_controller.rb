@@ -21,6 +21,10 @@ class SectionsController < ApplicationController
   def edit
   end
 
+  def approval
+    @section = Section.find(params[:id])
+  end
+
   # POST /sections
   # POST /sections.json
   def create
