@@ -1,0 +1,25 @@
+Grade for Project 3 Team Nexus
+============================
+98/100
+
+## Implementation ##
+Graded based on how well your project works. Takes into account things such as amount of features, useability of the program, and a lack of bugs.
+
+* Very good implementation with high usablility.
+* Works intuitively and as intended without any noticable bugs.
+* Grabs useful info and displays it well.
+* Downloading the syllabus is a nice feature
+* Not immediently apparent when each section is for the get section command
+
+## Style ##
+Includes cleanliness of code, organization of code, and efficient use of the language.
+* Code is split into logical classes and files
+* Code is highly readable
+* Ruby language is used well
+
+## Documentation ##
+How well your code is documented. Includes things such as comments, file headers describing who wrote what and what the file is, and a useful readme.
+
+* Good comments contribute to readability
+* File heads with info and authors
+* ReadMe is decent but could use more info such as a general project description and gems used.
