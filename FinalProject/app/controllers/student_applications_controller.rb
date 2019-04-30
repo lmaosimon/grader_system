@@ -26,6 +26,7 @@ class StudentApplicationsController < ApplicationController
   def create
     @student_application = StudentApplication.new(student_application_params)
     @student_application.user_id = current_user.id
+    @student_application.phone = current_user.phone
     respond_to do |format|
       if @student_application.save
         format.html { redirect_to @student_application, notice: "Student application was successfully created." }
@@ -98,6 +99,6 @@ class StudentApplicationsController < ApplicationController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def student_application_params
-    params.require(:student_application).permit(:phone, :interested, :user_id, :id, :status)
+    params.require(:student_application).permit(:phone, :section_id, :user_id, :id, :status)
   end
 end

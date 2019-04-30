@@ -48,6 +48,16 @@
           <%end%>
           <td><%= section.start_time.to_s.match(/\d\d:\d\d/)%> - <%= section.end_time.to_s.match(/\d\d:\d\d/)%> </td>
           <td><%=section.days%> </td>
+          <%if !(StudentApplication.all.where(["user_id = :user_id and section_id = :section_id", {user_id: current_user.id, section_id: section.id }]).length == 1)%>
+          <td><%= link_to 'Apply', new_student_application_path(
+            :class_name => Course.find_by(id: section.course_id).class_name,
+            :section_id => section.id, :section_num => section.section_num,
+            :start_time => section.start_time.to_s.match(/\d\d:\d\d/),
+            :end_time => section.end_time.to_s.match(/\d\d:\d\d/),
+            :days => section.days)%></td>>
+          <%else%>
+            <td>Applied</td>
+          <%end%>
         </tr>
       <%end%>
     <% end %>

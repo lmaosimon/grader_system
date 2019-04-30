@@ -10,6 +10,7 @@ class DeviseCreateUsers < ActiveRecord::Migration[5.2]
       t.string :last_name, null: false, default: ""
       t.string :buck_id
       t.string :email, null: false, default: ""
+      t.string :phone, default: ""
       t.string :encrypted_password, null: false, default: ""
 
       ## Recoverable
