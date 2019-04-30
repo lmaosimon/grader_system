@@ -20,5 +20,15 @@
   <%= @section.professor_id %>
 </p>
 
+<p>
+  <strong>Time:</strong>
+  <%= @section.start_time.to_s.match(/\d\d:\d\d/)%> - <%= @section.end_time.to_s.match(/\d\d:\d\d/)%>
+</p>
+
+<p>
+  <strong>Days:</strong>
+  <%=@section.days%>
+</p>
+
 <%= link_to 'Edit', edit_section_path(@section) %> |
 <%= link_to 'Back', sections_path %>

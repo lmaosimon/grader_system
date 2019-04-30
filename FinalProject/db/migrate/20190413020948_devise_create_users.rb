@@ -5,7 +5,7 @@ class DeviseCreateUsers < ActiveRecord::Migration[5.2]
     drop_table :users, if_exists: true
     create_table :users do |t|
       ## Database authenticatable
-      t.references :role, foreign_key: true, default: 1
+      t.string :role, null: false, default: "STUDENT"
       t.string :first_name, null: false, default: ""
       t.string :last_name, null: false, default: ""
       t.string :buck_id

@@ -1,18 +1,38 @@
-
-
-<%if user_signed_in?%>
-    <div class = header>
-    <h1 >Welcome <%=current_user.first_name%> <%=current_user.last_name %>!</h1></div>
-    <%if current_user.role_id == 1%>
-        <link rel="stylesheet" href="students.scss" >
-        <p>Role type: Student</p>
-    <%elsif current_user.role_id == 2%>
-        <link rel="stylesheet" href="professors.scss" >
-        <p>Role type: Professor</p>
-    <%elsif current_user.role_id == 3%>
-        <link rel="stylesheet" href="welcome.scss" >
-        <p>Role type: Admin</p>
-        <%=image_tag("admin.png", alt: "admin")%>
-    <%end%>
-<%end%>
-
+ <div class="card">
+        <%if user_signed_in?%>
+            <h1>Welcome <%=current_user.first_name%> <%=current_user.last_name %>!</h1>
+            <p>Role: <%=current_user.role%></p>
+            <div class="card1">
+            <%if current_user.role == "STUDENT"%>
+                <div style="text-left">
+                <%if !StudentApplication.find_by(user_id: current_user).nil?%>
+                    <input type="button" onclick="location.href='./student_applications/<%=StudentApplication.find_by(user_id: current_user).id%>';"value="View Application" />
+                    </br>
+                    <p>Application status: <%=StudentApplication.find_by(user_id: current_user).status%></p>
+                <%else%>
+                    <input type="button" onclick="location.href='./student_applications/new';" value="Create New Application" />
+                <%end%>
+                </div>
+            <%elsif current_user.role == "PROFESSOR"%>
+                <div style="text-left">
+                <input type="button" onclick="location.href='./student_applications/new';" value="Create New Application" />
+                <input type="button" onclick="location.href='./student_applications';" value="View Application" />
+                </div>
+            <%elsif current_user.role == "ADMIN"%>
+            <%end%>
+            </div>
+        <%elsif !user_signed_in?%>
+     <div class="container">
+          <h1> The CSE Grader's Portal</h1>
+          </br>
+          <div class = "home">
+            Welcome to the OSU CSE Grader's Portal! This portal helps current students at the Ohio State to seek a CSE grader
+            position. By this portal, CSE students can apply to grader positions for courses which are actively seeking graders.
+            The available courses are added per semester and specific to each section of the course. Recommendation system from
+            professors is functional. Professors recommend a student position with a specific section. </br></br>
+            The portal also supports the built-in administrator feature. Administrator can see all courses seeking a grader, all
+            application submitted by students and all recommendations submitted by professors. The administrator assigns a student
+            to a specific grading position.
+          </div>
+        <%end%>
+</div>

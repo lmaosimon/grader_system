@@ -1,9 +1,12 @@
-<h2>Sign up</h2>
+<body class="bg">
+<div class = "card text-center my-5 mx-auto rounded" style="width: 50rem;">
+<div class="card-header h1">Sign Up! </div>
+
 
 <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
   <%= render "devise/shared/error_messages", resource: resource %>
-
   <div class="field">
+    <br />
     <%= f.label :first_name %><br />
     <%= f.text_field :first_name, autofocus: true%>
   </div>
@@ -13,6 +16,7 @@
   </div>
   <div class="field">
     <%= f.label :buck_id %><br />
+
     <%= f.text_field :buck_id, autofocus: true%>
   </div>
   <div class="field">
@@ -35,13 +39,19 @@
 
   <p>
     <b>Role</b><br />
-    <%= f.radio_button :role_id, "1" %> student<br />
-    <%= f.radio_button :role_id, "2" %> professor<br />
+    <%= f.radio_button :role, "STUDENT" %> student<br />
+    <%= f.radio_button :role, "PROFESSOR" %> professor<br />
 </p>
 
   <div class="actions">
     <%= f.submit "Sign up" %>
   </div>
+
+  <br />
 <% end %>
 
-<%= render "devise/shared/links" %>
+<div class = "card-footer">
+  <%= render "devise/shared/links" %>
+</div>
+</div>
+</body>

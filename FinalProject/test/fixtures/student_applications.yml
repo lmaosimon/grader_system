@@ -2,10 +2,10 @@
 
 one:
   phone: 1
-  intrested: MyString
-  studentID: 1
+  interested: MyString
+  user_id: 1
 
 two:
   phone: 1
-  intrested: MyString
-  studentID: 1
+  interested: MyString
+  user_id: 1
