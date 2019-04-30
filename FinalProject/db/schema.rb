@@ -15,6 +15,15 @@ ActiveRecord::Schema.define(version: 2019_04_28_075652) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
+  create_table "admins", force: :cascade do |t|
+    t.string "fName"
+    t.string "lName"
+    t.string "email"
+    t.string "password"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "courses", force: :cascade do |t|
     t.string "class_name"
     t.integer "course_num"
