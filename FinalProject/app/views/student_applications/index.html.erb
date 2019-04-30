@@ -23,7 +23,7 @@
           <td><%= Section.find_by(:id => student_application.section_id).start_time.to_s.match(/\d\d:\d\d/)%> - <%=Section.find_by(:id => student_application.section_id).end_time.to_s.match(/\d\d:\d\d/)%></td>
           <td><%= Section.find_by(:id => student_application.section_id).days%></td>
           <td><%= student_application.status %></td>
-          <td><%= link_to 'Approve', approve_student_application_path(:id => student_application.id) %></td>
+          <td><%= link_to 'Approve', approve_student_application_path(:id => student_application.id, :section_id => student_application.section_id) %></td>
           <td><%= link_to 'Reject', reject_student_application_path(:id => student_application.id) %></td>
           <td><%= link_to 'Show', student_application %></td>
           <td><%= link_to 'Destroy', student_application, method: :delete, data: { confirm: 'Are you sure?' } %></td>

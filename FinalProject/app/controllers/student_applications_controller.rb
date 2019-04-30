@@ -57,10 +57,7 @@ class StudentApplicationsController < ApplicationController
       @student_application = StudentApplication.find(params[:id])
       @student_application.status = "APPROVED"
       @student_application.save
-      respond_to do |format|
-        format.html { redirect_to student_applications_url, notice: "Student Application Approved" }
-        format.json { head :no_content }
-      end
+      redirect_to approval_section_url(:id => @student_application.section_id, :student_id => @student_application.user_id)
     end
   end
 

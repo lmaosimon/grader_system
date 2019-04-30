@@ -34,6 +34,11 @@ Rails.application.routes.draw do
       get "apply"
     end
   end
+  resources :sections do
+    member do
+      get "approval"
+    end
+  end
 
   root "welcome#index"
 
