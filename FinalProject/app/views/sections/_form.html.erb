@@ -28,7 +28,7 @@
 
   <div class="field">
     <label>Professor's Buck ID</label>
-    <%=select("section", "professor_id", User.where("role = 'TEACHER'").collect{|u| [ u.buck_id, u.id ] }, { :include_blank => true })%>
+    <%=select("section", "professor_id", User.where("role = 'PROFESSOR'").collect{|u| [ u.buck_id, u.id ] }, { :include_blank => true })%>
   </div>
 
   <div class="field">
