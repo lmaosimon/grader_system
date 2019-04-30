@@ -10,94 +10,59 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_04_17_020948) do
+ActiveRecord::Schema.define(version: 2019_04_30_062558) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
-  create_table "admins", force: :cascade do |t|
-    t.string "fName"
-    t.string "lName"
-    t.string "email"
-    t.string "password"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
   create_table "courses", force: :cascade do |t|
-    t.string "className"
-    t.integer "courseNum"
+    t.string "class_name"
+    t.integer "course_num"
     t.string "term"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
-  create_table "professors", force: :cascade do |t|
-    t.string "fName"
-    t.string "lName"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "password"
-    t.string "email"
-  end
-
   create_table "qualified_students", force: :cascade do |t|
-    t.bigint "student_id"
+    t.bigint "user_id"
     t.bigint "course_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["course_id"], name: "index_qualified_students_on_course_id"
-    t.index ["student_id"], name: "index_qualified_students_on_student_id"
-  end
-
-  create_table "roles", force: :cascade do |t|
-    t.string "role_title"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_qualified_students_on_user_id"
   end
 
   create_table "sections", force: :cascade do |t|
     t.integer "section_num"
+    t.integer "student_id"
+    t.integer "professor_id"
     t.bigint "course_id"
-    t.bigint "student_id"
-    t.bigint "professor_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.time "start_time"
+    t.time "end_time"
+    t.string "days"
     t.index ["course_id"], name: "index_sections_on_course_id"
-    t.index ["professor_id"], name: "index_sections_on_professor_id"
-    t.index ["student_id"], name: "index_sections_on_student_id"
   end
 
   create_table "student_applications", force: :cascade do |t|
-    t.integer "phone"
-    t.string "intrested"
-    t.integer "studentID"
+    t.string "phone"
+    t.string "interested"
+    t.bigint "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-  end
-
-  create_table "student_reccomendations", force: :cascade do |t|
-    t.integer "studentID"
-    t.bigint "course_id"
-    t.string "notes"
-  end
-
-  create_table "students", force: :cascade do |t|
-    t.string "lName"
-    t.string "fName"
-    t.integer "buckID"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "email"
-    t.string "password"
+    t.string "status", default: "PENDING"
+    t.integer "section_id"
+    t.index ["user_id"], name: "index_student_applications_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
-    t.bigint "role_id", default: 1
+    t.string "role", default: "STUDENT", null: false
     t.string "first_name", default: "", null: false
     t.string "last_name", default: "", null: false
     t.string "buck_id"
     t.string "email", default: "", null: false
+    t.string "phone", default: ""
     t.string "encrypted_password", default: "", null: false
     t.string "reset_password_token"
     t.datetime "reset_password_sent_at"
@@ -106,13 +71,10 @@ ActiveRecord::Schema.define(version: 2019_04_17_020948) do
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
-    t.index ["role_id"], name: "index_users_on_role_id"
   end
 
   add_foreign_key "qualified_students", "courses"
-  add_foreign_key "qualified_students", "students"
+  add_foreign_key "qualified_students", "users"
   add_foreign_key "sections", "courses"
-  add_foreign_key "sections", "professors"
-  add_foreign_key "sections", "students"
-  add_foreign_key "users", "roles"
+  add_foreign_key "student_applications", "users"
 end

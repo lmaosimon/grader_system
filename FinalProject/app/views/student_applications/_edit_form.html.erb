@@ -1,0 +1,36 @@
+<body class="bg">
+<div class = "card text-center my-5 mx-auto rounded" style="width: 50rem;">
+<div class="card-header h2">Edit Student Application </div>
+
+<%= form_with(model: student_application, local: true) do |form| %>
+  <% if student_application.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(student_application.errors.count, "error") %> prohibited this student_application from being saved:</h2>
+
+      <ul>
+      <% student_application.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <br>
+    <label>Phone:</label>
+    <%= form.text_field :phone, required: true, class: 'form-control', value: current_user.phone  %>
+    <br>
+  </div>
+
+   <div class = "section-info">
+    <p>COURSE NAME: <%= Course.find_by(:id => Section.find_by(:id => student_application.section_id).course_id).class_name%></p>
+    <p>SECTION NUMBER: <%= Section.find_by(:id => student_application.section_id).section_num%></p>
+    <p>TIME: <%=Section.find_by(:id => student_application.section_id).start_time.to_s.match(/\d\d:\d\d/)%>-<%=Section.find_by(:id => student_application.section_id).end_time.to_s.match(/\d\d:\d\d/)%></p>
+    <p>DAYS: <%= Section.find_by(:id => student_application.section_id).days%></p>
+   </div>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+</body>
+<% end %>

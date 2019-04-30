@@ -1,4 +1,4 @@
-require 'test_helper'
+require "test_helper"
 
 class StudentApplicationsControllerTest < ActionDispatch::IntegrationTest
   setup do
@@ -16,8 +16,8 @@ class StudentApplicationsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create student_application" do
-    assert_difference('StudentApplication.count') do
-      post student_applications_url, params: { student_application: { intrested: @student_application.intrested, phone: @student_application.phone, studentID: @student_application.studentID } }
+    assert_difference("StudentApplication.count") do
+      post student_applications_url, params: { student_application: { interested: @student_application.interested, phone: @student_application.phone, user_id: @student_application.user_id } }
     end
 
     assert_redirected_to student_application_url(StudentApplication.last)
@@ -34,12 +34,12 @@ class StudentApplicationsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update student_application" do
-    patch student_application_url(@student_application), params: { student_application: { intrested: @student_application.intrested, phone: @student_application.phone, studentID: @student_application.studentID } }
+    patch student_application_url(@student_application), params: { student_application: { interested: @student_application.interested, phone: @student_application.phone, user_id: @student_application.user_id } }
     assert_redirected_to student_application_url(@student_application)
   end
 
   test "should destroy student_application" do
-    assert_difference('StudentApplication.count', -1) do
+    assert_difference("StudentApplication.count", -1) do
       delete student_application_url(@student_application)
     end
 

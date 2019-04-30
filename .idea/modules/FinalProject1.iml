@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="RUBY_MODULE" version="4">
+  <component name="FacetManager">
+    <facet type="RailsFacetType" name="Ruby on Rails">
+      <configuration>
+        <RAILS_FACET_CONFIG_ID NAME="RAILS_FACET_SUPPORT_REMOVED" VALUE="false" />
+        <RAILS_FACET_CONFIG_ID NAME="RAILS_TESTS_SOURCES_PATCHED" VALUE="true" />
+        <RAILS_FACET_CONFIG_ID NAME="RAILS_FACET_APPLICATION_ROOT" VALUE="$MODULE_DIR$/../../FinalProject" />
+      </configuration>
+    </facet>
+  </component>
+  <component name="NewModuleRootManager">
+    <content url="file://$MODULE_DIR$/../../FinalProject">
+      <sourceFolder url="file://$MODULE_DIR$/../../FinalProject/test" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/../../FinalProject/spec" isTestSource="true" />
+      <excludeFolder url="file://$MODULE_DIR$/../../FinalProject/.bundle" />
+      <excludeFolder url="file://$MODULE_DIR$/../../FinalProject/components" />
+      <excludeFolder url="file://$MODULE_DIR$/../../FinalProject/log" />
+      <excludeFolder url="file://$MODULE_DIR$/../../FinalProject/public/packs" />
+      <excludeFolder url="file://$MODULE_DIR$/../../FinalProject/public/system" />
+      <excludeFolder url="file://$MODULE_DIR$/../../FinalProject/tmp" />
+      <excludeFolder url="file://$MODULE_DIR$/../../FinalProject/vendor/bundle" />
+      <excludeFolder url="file://$MODULE_DIR$/../../FinalProject/vendor/cache" />
+    </content>
+    <orderEntry type="jdk" jdkName="rbenv: 2.5.0" jdkType="RUBY_SDK" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+  <component name="RubyModuleProperties">
+    <option name="autoCreated" value="true" />
+  </component>
+</module>

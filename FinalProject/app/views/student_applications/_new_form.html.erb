@@ -1,0 +1,38 @@
+<body class="bg">
+<div class = "card text-center my-5 mx-auto rounded" style="width: 50rem;">
+<div class="card-header h2">Student Application </div>
+
+<%= form_with(model: student_application, local: true) do |form| %>
+  <% if student_application.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(student_application.errors.count, "error") %> prohibited this student_application from being saved:</h2>
+
+      <ul>
+      <% student_application.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <br>
+    <label>Phone:</label>
+    <%= form.text_field :phone, required: true, class: 'form-control', value: current_user.phone  %>
+    <br>
+  </div>
+
+  <%= form.hidden_field :section_id, value: CGI.parse(URI.parse(request.url).query)["section_id"] %>
+
+   <div class = "section-info">
+    <p>COURSE NAME: <%= CGI.parse(URI.parse(request.url).query)["class_name"].to_s.match(/[\w+\s*]+/)%></p>
+    <p>SECTION NUMBER: <%= CGI.parse(URI.parse(request.url).query)["section_num"].to_s.match(/\d+/) %></p>
+    <p>TIME: <%= CGI.parse(URI.parse(request.url).query)["start_time"].to_s.match(/\d\d:\d\d/)%></p>
+    <p>DAYS: <%= CGI.parse(URI.parse(request.url).query)["days"].to_s.match(/\w+/)%></p>
+   </div>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+</body>
+<% end %>
