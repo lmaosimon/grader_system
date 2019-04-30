@@ -29,6 +29,11 @@ Rails.application.routes.draw do
       get "reject"
     end
   end
+  resources :sections do
+    member do
+      get "apply"
+    end
+  end
 
   root "welcome#index"
 

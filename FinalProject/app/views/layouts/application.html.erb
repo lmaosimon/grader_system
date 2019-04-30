@@ -19,8 +19,10 @@
           </a>
           <div class="dropdown-menu" aria-labelledby="navbarDropdown">
             <a class="dropdown-item" href="<%=student_applications_path%>">All Applications</a>
-            <a class="dropdown-item" href="<%=pending_student_applications_path%>">Pending Applications</a>
-            <a class="dropdown-item" href="<%=courses_path%>">Courses</a>
+            <% if current_user.role == "ADMIN"%>
+                <a class="dropdown-item" href="<%=pending_student_applications_path%>">Pending Applications</a>
+                <a class="dropdown-item" href="<%=courses_path%>">Courses</a>
+            <%end%>
             <a class="dropdown-item" href="<%=sections_path%>">Sections</a>
           </div>
         </div>

@@ -15,28 +15,24 @@
     </div>
   <% end %>
 
- <div class="field">
-    Enter Phone Number:
+  <div class="field">
     <br>
-    <%= form.label :Phone %>
-    <%= form.telephone_field :phone, autofocus: true %>
+    <label>Phone:</label>
+    <%= form.text_field :phone, required: true, class: 'form-control', value: current_user.phone  %>
     <br>
   </div>
 
-  <div class="field">
-    Enter CSE Classes Interested In:
-    <br>
-    <%= form.label :interested %>
-    <%= form.text_field :interested, autofocus: true  %>
-    <br>
-    Example: 2221, 2222
-    <br>
-  </div>
+  <%= form.hidden_field :section_id, value: CGI.parse(URI.parse(request.url).query)["section_id"] %>
+
+   <div class = "section-info">
+    <p>COURSE NAME: <%= CGI.parse(URI.parse(request.url).query)["class_name"].to_s.match(/[\w+\s*]+/)%></p>
+    <p>SECTION NUMBER: <%= CGI.parse(URI.parse(request.url).query)["section_num"].to_s.match(/\d+/) %></p>
+    <p>TIME: <%= CGI.parse(URI.parse(request.url).query)["start_time"].to_s.match(/\d\d:\d\d/)%></p>
+    <p>DAYS: <%= CGI.parse(URI.parse(request.url).query)["days"].to_s.match(/\w+/)%></p>
+   </div>
 
   <div class="actions">
     <%= form.submit %>
-  </div>
-  </div>
   </div>
 </body>
 <% end %>

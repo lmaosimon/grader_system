@@ -1,11 +1,8 @@
-<p id="notice"><%= notice %></p>
-
 <h1>Student Applications</h1>
 <table>
   <thead>
     <tr>
       <th>Phone</th>
-      <th>interested</th>
       <th>user_id</th>
       <th>status</th>
       <th colspan="4"></th>
@@ -16,7 +13,6 @@
       <tr>
         <%if current_user.role == "ADMIN"%>
           <td><%= student_application.phone %></td>
-          <td><%= student_application.interested %></td>
           <td><%= User.find_by(id: student_application.user_id).buck_id %></td>
           <td><%= student_application.status %></td>
           <td><%= link_to 'Show', student_application %></td>
