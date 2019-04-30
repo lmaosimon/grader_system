@@ -47,3 +47,21 @@ While our version on heroku is [here](https://secure-citadel-39480.herokuapp.com
 >
 
 10.) Go to the specified port in a web browser (usually localhost:3000)
+
+# LOG-IN INFORMATION
+
+## login credential for admin
+email: admin@admin.com
+
+password: 123456
+
+## login credential for professor
+email: teacher@teacher.com
+
+password: 123456
+
+
+## login credential for student
+email: student@student.com
+
+password: 123456
