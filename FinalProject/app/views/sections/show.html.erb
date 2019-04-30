@@ -1,24 +1,41 @@
-<p id="notice"><%= notice %></p>
 
-<p>
-  <strong>Section num:</strong>
-  <%= @section.section_num %>
-</p>
 
-<p>
-  <strong>Course:</strong>
-  <%= @section.course_id %>
-</p>
+<body class="bg">
+<div class = "card text-center my-5 mx-auto rounded" style="width: 25rem;">
+<div class="card-header h2" >Showing Section </div>
 
-<p>
-  <strong>Student:</strong>
-  <%= @section.student_id %>
-</p>
+	<p align="left">
+ 	  <strong>Section num:</strong>
+	  <%= @section.section_num %>
+	</p>
 
-<p>
-  <strong>Professor:</strong>
-  <%= @section.professor_id %>
-</p>
+	<p align="left">
+	  <strong>Course:</strong>
+	  <%= @section.course_id %>
+	</p>
 
-<%= link_to 'Edit', edit_section_path(@section) %> |
-<%= link_to 'Back', sections_path %>
+	<p align="left">
+	  <strong>Student:</strong>
+	  <%= @section.student_id %>
+	</p>
+
+	<p align="left">
+	  <strong>Professor:</strong>
+	  <%= @section.professor_id %>
+	</p>
+
+	<p align="left">
+	  <strong>Time:</strong>
+	  <%= @section.start_time.to_s.match(/\d\d:\d\d/)%> - <%= @section.end_time.to_s.match(/\d\d:\d\d/)%>
+	</p>
+
+	<p align="left">
+	  <strong>Days:</strong>
+	  <%=@section.days%>
+	</p>
+	<div class = "card-footer">
+		<%= link_to 'Edit', edit_section_path(@section) %> |
+		<%= link_to 'Back', sections_path %>
+	</div>
+</div>
+</body>

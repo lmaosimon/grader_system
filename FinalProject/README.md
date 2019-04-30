@@ -2,6 +2,8 @@
 
 Team Nexus is tasked to create a TA hiring hub more info [here](http://web.cse.ohio-state.edu/~sharkey.30/3901/labs/project6.html "Final Project Info").
 
+While our version on heroku is [here](https://secure-citadel-39480.herokuapp.com/).
+
 # SET-UP
 1.) Make sure you have the latest version of ruby 
 > rbenv install 2.6.0
@@ -45,3 +47,21 @@ Team Nexus is tasked to create a TA hiring hub more info [here](http://web.cse.o
 >
 
 10.) Go to the specified port in a web browser (usually localhost:3000)
+
+# LOG-IN INFORMATION
+
+## login credential for admin
+email: admin@admin.com
+
+password: 123456
+
+## login credential for professor
+email: teacher@teacher.com
+
+password: 123456
+
+
+## login credential for student
+email: student@student.com
+
+password: 123456

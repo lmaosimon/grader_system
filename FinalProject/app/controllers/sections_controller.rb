@@ -21,6 +21,10 @@ class SectionsController < ApplicationController
   def edit
   end
 
+  def approval
+    @section = Section.find(params[:id])
+  end
+
   # POST /sections
   # POST /sections.json
   def create
@@ -28,7 +32,7 @@ class SectionsController < ApplicationController
 
     respond_to do |format|
       if @section.save
-        format.html { redirect_to @section, notice: 'Section was successfully created.' }
+        format.html { redirect_to @section, notice: "Section was successfully created." }
         format.json { render :show, status: :created, location: @section }
       else
         format.html { render :new }
@@ -42,7 +46,7 @@ class SectionsController < ApplicationController
   def update
     respond_to do |format|
       if @section.update(section_params)
-        format.html { redirect_to @section, notice: 'Section was successfully updated.' }
+        format.html { redirect_to @section, notice: "Section was successfully updated." }
         format.json { render :show, status: :ok, location: @section }
       else
         format.html { render :edit }
@@ -56,19 +60,20 @@ class SectionsController < ApplicationController
   def destroy
     @section.destroy
     respond_to do |format|
-      format.html { redirect_to sections_url, notice: 'Section was successfully destroyed.' }
+      format.html { redirect_to sections_url, notice: "Section was successfully destroyed." }
       format.json { head :no_content }
     end
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_section
-      @section = Section.find(params[:id])
-    end
 
-    # Never trust parameters from the scary internet, only allow the white list through.
-    def section_params
-      params.require(:section).permit(:section_num, :course_id, :student_id, :professor_id)
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_section
+    @section = Section.find(params[:id])
+  end
+
+  # Never trust parameters from the scary internet, only allow the white list through.
+  def section_params
+    params.require(:section).permit(:section_num, :course_id, :student_id, :professor_id, :start_time, :end_time, :days)
+  end
 end

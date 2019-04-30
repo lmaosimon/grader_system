@@ -18,18 +18,28 @@
 
   <div class="field">
     <%= form.label :course_id %>
-    <%= form.number_field :course_id %>
+   <%=select("section", "course_id", Course.all.collect {|c| [ c.course_num, c.id ] }, { :include_blank => true })%>
   </div>
 
   <div class="field">
-    <%= form.label :student_id %>
-    <%= form.number_field :student_id %>
+    <label>TA's Buck ID</label>
+    <%=select("section", "student_id", User.where("role = 'STUDENT'").collect{|u| [ u.buck_id, u.id ] }, { :include_blank => true })%>
   </div>
 
   <div class="field">
-    <%= form.label :professor_id %>
-    <%= form.number_field :professor_id %>
+    <label>Professor's Buck ID</label>
+    <%=select("section", "professor_id", User.where("role = 'PROFESSOR'").collect{|u| [ u.buck_id, u.id ] }, { :include_blank => true })%>
   </div>
+
+  <div class="field">
+    <%= form.label :time %>
+    <%= form.time_field :start_time %> to <%= form.time_field :end_time %>
+  </div>
+
+ <div class="field">
+    <%= form.label :days%>
+    <%= form.text_field :days%>
+</div>
 
   <div class="actions">
     <%= form.submit %>

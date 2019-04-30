@@ -1,4 +1,4 @@
-require 'test_helper'
+require "test_helper"
 
 class CoursesControllerTest < ActionDispatch::IntegrationTest
   setup do
@@ -16,8 +16,8 @@ class CoursesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create course" do
-    assert_difference('Course.count') do
-      post courses_url, params: { course: { className: @course.className, courseNum: @course.courseNum, term: @course.term } }
+    assert_difference("Course.count") do
+      post courses_url, params: { course: { class_name: @course.class_name, course_num: @course.course_num, term: @course.term } }
     end
 
     assert_redirected_to course_url(Course.last)
@@ -34,12 +34,12 @@ class CoursesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update course" do
-    patch course_url(@course), params: { course: { className: @course.className, courseNum: @course.courseNum, term: @course.term } }
+    patch course_url(@course), params: { course: { class_name: @course.class_name, course_num: @course.course_num, term: @course.term } }
     assert_redirected_to course_url(@course)
   end
 
   test "should destroy course" do
-    assert_difference('Course.count', -1) do
+    assert_difference("Course.count", -1) do
       delete course_url(@course)
     end
 

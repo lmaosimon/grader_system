@@ -14,8 +14,8 @@ class CoursesTest < ApplicationSystemTestCase
     visit courses_url
     click_on "New Course"
 
-    fill_in "Classname", with: @course.className
-    fill_in "Coursenum", with: @course.courseNum
+    fill_in "class_name", with: @course.class_name
+    fill_in "course_num", with: @course.course_num
     fill_in "Term", with: @course.term
     click_on "Create Course"
 
@@ -27,8 +27,8 @@ class CoursesTest < ApplicationSystemTestCase
     visit courses_url
     click_on "Edit", match: :first
 
-    fill_in "Classname", with: @course.className
-    fill_in "Coursenum", with: @course.courseNum
+    fill_in "class_name", with: @course.class_name
+    fill_in "course_num", with: @course.course_num
     fill_in "Term", with: @course.term
     click_on "Update Course"
 
