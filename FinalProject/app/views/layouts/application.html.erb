@@ -18,7 +18,9 @@
             View
           </a>
           <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <a class="dropdown-item" href="<%=student_applications_path%>">All Applications</a>
+            <% if current_user.role == "ADMIN" || current_user.role == "STUDENT"%>
+                <a class="dropdown-item" href="<%=student_applications_path%>">All Applications</a>
+            <%end%>
             <% if current_user.role == "ADMIN"%>
                 <a class="dropdown-item" href="<%=pending_student_applications_path%>">Pending Applications</a>
                 <a class="dropdown-item" href="<%=courses_path%>">Courses</a>

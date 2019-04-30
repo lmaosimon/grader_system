@@ -2,13 +2,10 @@
         <%if user_signed_in?%>
             <h1>Welcome <%=current_user.first_name%> <%=current_user.last_name %>!</h1>
             <p>Role: <%=current_user.role%></p>
+            <input type="button" onclick="location.href='./users/edit';" value="Edit Profile" />
             <div class="card1">
             <%if current_user.role == "STUDENT"%>
             <%elsif current_user.role == "PROFESSOR"%>
-                <div style="text-left">
-                <input type="button" onclick="location.href='./student_applications/new';" value="Create New Application" />
-                <input type="button" onclick="location.href='./student_applications';" value="View Application" />
-                </div>
             <%elsif current_user.role == "ADMIN"%>
             <%end%>
             </div>
