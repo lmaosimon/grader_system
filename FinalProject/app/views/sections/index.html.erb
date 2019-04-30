@@ -1,5 +1,4 @@
 <h1>Sections</h1>
-
 <table>
   <thead>
     <tr>
@@ -54,7 +53,7 @@
             :section_id => section.id, :section_num => section.section_num,
             :start_time => section.start_time.to_s.match(/\d\d:\d\d/),
             :end_time => section.end_time.to_s.match(/\d\d:\d\d/),
-            :days => section.days)%></td>>
+            :days => section.days)%></td>
           <%else%>
             <td>Applied</td>
           <%end%>
