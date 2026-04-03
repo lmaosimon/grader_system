@@ -1,0 +1,12 @@
+<p>
+  <strong>Student:</strong>
+  <%= @qualified_student.student %>
+</p>
+
+<p>
+  <strong>Course:</strong>
+  <%= @qualified_student.course %>
+</p>
+
+<%= link_to 'Edit', edit_qualified_student_path(@qualified_student) %> |
+<%= link_to 'Back', qualified_students_path %>

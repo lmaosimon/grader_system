@@ -1,0 +1,25 @@
+ <div class="card">
+        <%if user_signed_in?%>
+            <h1>Welcome <%=current_user.first_name%> <%=current_user.last_name %>!</h1>
+            <p>Role: <%=current_user.role%></p>
+            <input type="button" onclick="location.href='./users/edit';" value="Edit Profile" />
+            <div class="card1">
+            <%if current_user.role == "STUDENT"%>
+            <%elsif current_user.role == "PROFESSOR"%>
+            <%elsif current_user.role == "ADMIN"%>
+            <%end%>
+            </div>
+        <%elsif !user_signed_in?%>
+     <div class="container">
+          <h1> The CSE Grader's Portal</h1>
+          </br>
+          <div class = "home">
+            Welcome to the OSU CSE Grader's Portal! This portal helps current students at the Ohio State to seek a CSE grader
+            position. By this portal, CSE students can apply to grader positions for courses which are actively seeking graders.
+            The available courses are added per semester and specific to each section of the course.</br></br>
+            The portal also supports the built-in administrator feature. Administrator can see all courses seeking a grader, all
+            application submitted by students. The administrator assigns a student
+            to a specific grading position.
+          </div>
+        <%end%>
+</div>

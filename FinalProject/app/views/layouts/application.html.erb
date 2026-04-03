@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>FinalProject</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-light bg-light">
+      <a href="/">Home</a>
+      <% if user_signed_in?%>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            View
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <% if current_user.role == "ADMIN" || current_user.role == "STUDENT"%>
+                <a class="dropdown-item" href="<%=student_applications_path%>">All Applications</a>
+            <%end%>
+            <% if current_user.role == "ADMIN"%>
+                <a class="dropdown-item" href="<%=pending_student_applications_path%>">Pending Applications</a>
+                <a class="dropdown-item" href="<%=courses_path%>">Courses</a>
+            <%end%>
+            <a class="dropdown-item" href="<%=sections_path%>">Sections</a>
+          </div>
+        </div>
+        <form class="form">
+          <div style="padding-left: 10px;">
+            <%= link_to "Sign out", destroy_user_session_path, :method => :delete %>
+          </div>
+        </form>
+      <%else%>
+        <form class="form">
+          <div style="padding-left: 10px;">
+            <a class="btn btn-outline-primary" href="<%=new_user_session_path%>" role="button">
+              Login
+            </a>
+            <a class="btn btn-outline-success" href="<%=new_user_registration_path%>" role="button">
+              Sign Up
+            </a>
+          </div>
+        </form>
+      <%end%>
+    </nav>
+    <p class= "notice">
+      <%=notice %></p>
+    <p class="alert">
+    <%=alert %></p>
+    <%= yield %>
+  </body>
+</div>
+</html>

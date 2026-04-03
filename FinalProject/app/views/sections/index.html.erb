@@ -1,0 +1,83 @@
+<h1>Sections</h1>
+<table>
+  <thead>
+    <tr>
+      <th>Section</th>
+      <th>Course</th>
+      <%if current_user.role == "ADMIN" || current_user.role == "PROFESSOR"%>
+        <th>TA</th>
+      <%end%>
+      <th>Professor</th>
+      <th>Time</th>
+      <th>Days</th>
+      <th colspan="5"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @sections.each do |section| %>
+      <%if current_user.role == "ADMIN"%>
+        <tr>
+          <td><%= section.section_num %></td>
+          <td>CSE<%= Course.find_by(id: section.course_id).course_num%></td>
+          <%if section.student_id.nil?%>
+            <td></td>
+          <%else%>
+            <td><%= User.find_by(id: section.student_id).first_name%> <%= User.find_by(id: section.student_id).last_name %></td>
+          <%end%>
+          <%if section.professor_id.nil?%>
+            <td>N/A</td>
+          <%else%>
+            <td><%= User.find_by(id: section.professor_id).first_name%> <%= User.find_by(id: section.professor_id).last_name %></td>
+          <%end%>
+          <td><%= section.start_time.to_s.match(/\d\d:\d\d/)%> - <%= section.end_time.to_s.match(/\d\d:\d\d/)%> </td>
+          <td><%=section.days%> </td>
+          <td><%= link_to 'Show', section %></td>
+          <td><%= link_to 'Edit', edit_section_path(section) %></td>
+          <td><%= link_to 'Destroy', section, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        </tr>
+      <%elsif current_user.role = "PROFESSOR" && section.professor_id == current_user.id%>
+        <tr>
+          <td><%= section.section_num %></td>
+          <td>CSE<%= Course.find_by(id: section.course_id).course_num%></td>
+          <%if section.student_id.nil?%>
+            <td>N/A</td>
+          <%else%>
+            <td><%= User.find_by(id: section.student_id).first_name%> <%= User.find_by(id: section.student_id).last_name %></td>
+          <%end%>
+          <td><%= User.find_by(id: section.professor_id).first_name%> <%= User.find_by(id: section.professor_id).last_name %></td>
+          <td><%= section.start_time.to_s.match(/\d\d:\d\d/)%> - <%= section.end_time.to_s.match(/\d\d:\d\d/)%> </td>
+          <td><%=section.days%> </td>
+          <td><%= link_to 'Show', section %></td>
+        </tr>
+      <%elsif current_user.role = "STUDENT" && section.student_id.nil?%>
+        <tr>
+          <td><%= section.section_num %></td>
+          <td>CSE<%= Course.find_by(id: section.course_id).course_num%></td>
+          <%if section.professor_id.nil?%>
+            <td>N/A</td>
+          <%else%>
+            <td><%= User.find_by(id: section.professor_id).first_name%> <%= User.find_by(id: section.professor_id).last_name %></td>
+          <%end%>
+          <td><%= section.start_time.to_s.match(/\d\d:\d\d/)%> - <%= section.end_time.to_s.match(/\d\d:\d\d/)%> </td>
+          <td><%=section.days%> </td>
+          <%if !(StudentApplication.all.where(["user_id = :user_id and section_id = :section_id", {user_id: current_user.id, section_id: section.id }]).length == 1)%>
+            <td><%= link_to 'Apply', new_student_application_path(
+              :class_name => Course.find_by(id: section.course_id).class_name,
+              :section_id => section.id, :section_num => section.section_num,
+              :start_time => section.start_time.to_s.match(/\d\d:\d\d/),
+              :end_time => section.end_time.to_s.match(/\d\d:\d\d/),
+              :days => section.days)%></td>
+          <%else%>
+              <td>Applied</td>
+          <%end%>
+        </tr>
+      <%end%>
+    <% end %>
+  </tbody>
+</table>
+<br>
+
+<%if current_user.role == "ADMIN"%>
+  <%= link_to 'New Section', new_section_path %>
+<%end%>

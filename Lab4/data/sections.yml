@@ -1,0 +1,177 @@
+#Author: Vannaroth Ngoc
+section:
+- course_num: 
+    "CSE 5349"
+  name: 
+    "Program Analysis and Runtime Systems for Reliable, Scalable Parallelism"
+  num_sections: 
+    1
+  semester:
+    "Spring 2018"
+  link:
+    "https://piazza.com/osu/spring2018/cse5349/home"
+
+- course_num: 
+    "CSE 3341"
+  name: 
+    "Principles of Programming Languages"
+  num_sections: 
+    2
+  semester:
+    "Autumn 2017"
+  link:
+    "https://piazza.com/osu/autumn2017/cse3341/home"
+
+- course_num: 
+    "CSE 6349"
+  name: 
+    "Program Analyses and Systems for Reliable Parallelism"
+  num_sections: 
+    1
+  semester:
+    "Autumn 2017"
+  link:
+    "https://piazza.com/osu/autumn2017/cse6349/home"
+
+- course_num: 
+    "CSE 3341"
+  name: 
+    "Principles of Programming Languages"
+  num_sections: 
+    2
+  semester:
+    "Autumn 2016"
+  link:
+    ""
+
+- course_num: 
+    "CSE 3341"
+  name: 
+    "Principles of Programming Languages"
+  num_sections: 
+    1
+  semester:
+    "Autumn 2015"
+  link:
+    ""
+
+- course_num: 
+    "CSE 5349"
+  name: 
+    "Parallelism in Modern Programming Language Implementations"
+  num_sections: 
+    1
+  semester:
+    "Autumn 2015"
+  link:
+    ""
+
+- course_num: 
+    "CSE 3341"
+  name: 
+    "Principles of Programming Languages"
+  num_sections: 
+    1
+  semester:
+    "Spring 2015"
+  link:
+    ""
+
+- course_num: 
+    "CSE 6341"
+  name: 
+    "Foundations of Programming Languages"
+  num_sections: 
+    1
+  semester:
+    "Autumn 2014"
+  link:
+    "http://web.cse.ohio-state.edu/~mikebond/6341/"
+
+- course_num: 
+    "CSE 5349"
+  name: 
+    "Dynamic Program Analysis and Runtime Systems for Reliable Concurrent Software"
+  num_sections: 
+    1
+  semester:
+    "Spring 2014"
+  link:
+    ""
+
+- course_num: 
+    "CSE 6341"
+  name: 
+    "Foundations of Programming Languages"
+  num_sections: 
+    1
+  semester:
+    "Autumn 2013"
+  link:
+    ""
+
+- course_num: 
+    "CSE 3341"
+  name: 
+    "Principles of Programming Languages"
+  num_sections: 
+    1
+  semester:
+    "Spring 2013"
+  link:
+    ""
+
+- course_num: 
+    "CSE 6341"
+  name: 
+    "Foundations of Programming Languages"
+  num_sections: 
+    1
+  semester:
+    "Autumn 2012"
+  link:
+    ""
+
+- course_num: 
+    "CSE 755"
+  name: 
+    "Programming Languages"
+  num_sections: 
+    1
+  semester:
+    "Spring 2012"
+  link:
+    ""
+
+- course_num: 
+    "CSE 788.07"
+  name: 
+    "Dynamic Program Analysis and Runtime Systems for Reliable Concurrent Software"
+  num_sections: 
+    1
+  semester:
+    "Autumn 2011"
+  link:
+    ""
+
+- course_num: 
+    "CSE 888.07"
+  name: 
+    "Algorithms and Implementation Strategies for Efficient Dynamic Analysis for Deployed Concurrent Software"
+  num_sections: 
+    1
+  semester:
+    "Spring 2011"
+  link:
+    ""
+
+- course_num: 
+    "CSE 788.07"
+  name: 
+    "Dynamic Program Analysis for Reliable Concurrent Software"
+  num_sections: 
+    1
+  semester:
+    "Winter 2011"
+  link:
+    ""

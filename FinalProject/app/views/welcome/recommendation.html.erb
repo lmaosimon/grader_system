@@ -1,0 +1,45 @@
+<body class="bg">
+<div class = "card text-center my-5 mx-auto rounded" style="width: 50rem;">
+<div class="card-header h2">Student Recommendation </div>
+
+<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+  
+  <div class="field">
+    <br />
+    <%= f.label :fName %><br />
+    <%= f.text_field :fName, autofocus: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :lName %><br />
+    <%= f.text_field :lName, autofocus: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :BuckID %><br />
+    <%= f.text_field :BuckID, autofocus: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :Course %><br />
+    <%= f.text_field :Course, autofocus: true %>
+  </div>
+
+  <% if devise_mapping.rememberable? %>
+    <div class="field">
+      <%= f.label :Notes %>
+      <%= f.text_field :Notes, autofocus: true %>
+    </div>
+  <% end %>
+
+  <div class="actions">
+    <%= f.submit "Log in" %>
+  </div>
+  <br />
+<% end %>
+
+<div class = "card-footer">
+  <%= render "devise/shared/links" %>
+</div>
+</div>
+</body>
