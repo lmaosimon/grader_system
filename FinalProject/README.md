@@ -15,8 +15,20 @@ The original class project assumed a custom Postgres setup. This version simplif
 ```bash
 bundle install
 rails db:setup
-rails test
+bin/test
 rails server
+```
+
+## Container Setup
+
+```bash
+docker compose up --build
+```
+
+In a separate shell, initialize the demo database once:
+
+```bash
+docker compose run --rm web bundle exec rails db:setup
 ```
 
 ## Demo Accounts
@@ -29,3 +41,9 @@ The application ships with generic seeded demo users in [`db/seeds.rb`](./db/see
 - student applications
 - qualified student tracking
 - section scheduling and assignment workflows
+
+## Environment Notes
+
+- local development and test use SQLite for a low-friction setup
+- the included `Dockerfile` and `docker-compose.yml` provide a reproducible review environment
+- `bin/test` runs the controller and model suite that backs the CI workflow

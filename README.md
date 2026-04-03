@@ -6,6 +6,8 @@ This repository now presents a small collection of academic workflow experiments
 
 - [`FinalProject`](./FinalProject): Rails-based academic hiring workflow platform for student applications, course demand intake, and section assignments
 
+The flagship app now includes a containerized workflow so reviewers can boot the platform without reconstructing the original classroom environment.
+
 ## Archived Prototypes
 
 - [`Lab3`](./Lab3): course scraper command-line prototype
