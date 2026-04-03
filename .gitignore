@@ -26,7 +26,8 @@ config/master.key
 ## Environment normalization:
 /.bundle
 /vendor/bundle
-Gemfile.lock
+FinalProject/vendor/bundle
+FinalProject/.bundle
 
 # these should all be checked in to normalize the environment:
 # Gemfile.lock, .ruby-version, .ruby-gemset
@@ -47,6 +48,8 @@ bower.json
 
 # Ignore node_modules
 node_modules/
+.DS_Store
+.idea/
 
 # Ignores generated saves directory for lab #2 when creating a save file
 saves/

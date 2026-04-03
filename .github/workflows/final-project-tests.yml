@@ -1,0 +1,27 @@
+name: FinalProject Tests
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - codex/**
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: FinalProject
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 2.6
+          bundler: 2.4.22
+          bundler-cache: true
+      - name: Prepare database
+        run: bundle exec rails db:setup
+      - name: Run tests
+        run: bundle exec rails test test/models test/controllers
